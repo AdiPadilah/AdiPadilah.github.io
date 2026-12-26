@@ -160,6 +160,28 @@
   var heroWelcome = document.getElementById('heroWelcome');
   var giantPortfolio = document.getElementById('giantPortfolio');
   var portfolioBand = document.getElementById('portfolio');
+  var aboutSection = document.getElementById('about');
+  var portraitStage = document.getElementById('portraitStage');
+  var isPortraitHovered = false;
+
+  if (portraitStage) {
+    portraitStage.addEventListener('mouseenter', function () {
+      isPortraitHovered = true;
+      portraitStage.classList.add('is-hovering');
+    });
+    portraitStage.addEventListener('mouseleave', function () {
+      isPortraitHovered = false;
+      portraitStage.classList.remove('is-hovering');
+      updateScrollEffects();
+    });
+    portraitStage.addEventListener('mousemove', function (e) {
+      var rect = portraitStage.getBoundingClientRect();
+      var pct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+      portraitStage.style.setProperty('--scan', pct.toFixed(1) + '%');
+      portraitStage.style.setProperty('--aura-strength', '0.95');
+      portraitStage.style.setProperty('--hero-opacity', '1');
+    });
+  }
 
   function positionNavPill(activeLink) {
     if (!floatingNav || !navPillBg || !activeLink) return;
@@ -204,6 +226,21 @@
         var gScale = 0.94 + Math.max(0, Math.min(progress, 1)) * 0.09;
         giantPortfolio.style.transform = 'scale(' + gScale.toFixed(3) + ')';
       }
+    }
+
+    // Video-matched Scroll-Driven Hero Alter-Ego Morph over About Me Portrait
+    if (portraitStage && !isPortraitHovered) {
+      var pRect = portraitStage.getBoundingClientRect();
+      var vHeight = window.innerHeight || 800;
+      // Map vertical viewport travel of portrait (entering bottom -> exiting top) to scan sweep -10%..125%
+      var travel = (vHeight - pRect.top) / (vHeight + pRect.height);
+      var clamped = Math.max(0, Math.min(1, travel));
+      var scanPct = -10 + clamped * 138;
+      // Peak aura when sweep passes across head & chest (travel ~0.22..0.82)
+      var bell = Math.sin(Math.min(1, Math.max(0, (clamped - 0.08) / 0.84)) * Math.PI);
+      portraitStage.style.setProperty('--scan', scanPct.toFixed(1) + '%');
+      portraitStage.style.setProperty('--hero-opacity', (0.25 + bell * 0.75).toFixed(2));
+      portraitStage.style.setProperty('--aura-strength', (0.15 + bell * 0.8).toFixed(2));
     }
 
     if (floatingNav && portfolioBand) {
@@ -278,6 +315,34 @@
 
   renderTimelineList('educationList', data.education, true);
   renderTimelineList('experienceList', data.experiences, false);
+
+  // Smooth Scroll Reveal Observer for About, Timeline Columns, Folders & Deck
+  var revealTargets = Array.prototype.slice.call(
+    document.querySelectorAll('.reveal-el, #educationList, #experienceList, .highlights-deck-section')
+  );
+  if ('IntersectionObserver' in window && revealTargets.length) {
+    revealTargets.forEach(function (el) {
+      if (!el.classList.contains('reveal-el')) el.classList.add('reveal-el');
+    });
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    revealTargets.forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    revealTargets.forEach(function (el) {
+      el.classList.add('is-visible');
+    });
+  }
 
   // =========================================================
   // PORTFOLIO CAROUSEL + TABS + 3 GLASS FOLDERS LINKING
