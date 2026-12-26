@@ -13,7 +13,7 @@
     school: 'SMKN 1 Padaherang',
     major: 'Pengembangan Perangkat Lunak dan Gim (PPLG)',
     period: '2024 – 2027',
-    grade: '88,23 / 100 (Rata-rata Rapor Smt 1–5)',
+    grade: '88,23 / 100',
     location: 'Padaherang, Kab. Pangandaran, Jawa Barat, Indonesia',
     email: 'ppadilah608@gmail.com',
     github: 'https://github.com/AdiPadilah',
@@ -21,16 +21,76 @@
     siteUrl: SITE_URL
   };
 
+  var education = [
+    {
+      school: 'SMKN 1 Padaherang',
+      program: 'Pengembangan Perangkat Lunak dan Gim (PPLG)',
+      period: '2024 – 2027',
+      meta: 'Vocational High School • Rata-rata Rapor Smt 1–5: 88,23 / 100'
+    },
+    {
+      school: 'SMPN 2 Padaherang',
+      program: 'Sekolah Menengah Pertama',
+      period: '2021 – 2024',
+      meta: 'Lulus'
+    },
+    {
+      school: 'SDN 2 Padaherang',
+      program: 'Sekolah Dasar',
+      period: '2015 – 2021',
+      meta: 'Lulus'
+    }
+  ];
+
+  var experiences = [
+    {
+      org: 'Dicoding Indonesia',
+      role: 'Sertifikat Industri — Junior Software Engineer (Kompeten)',
+      period: 'Okt 2026',
+      meta: 'SKKNI Bidang Programmer • ID: DCD-SMK/2026/X/107'
+    },
+    {
+      org: 'Braindicator Indonesia · FOSPAN 2026',
+      role: 'Peraih Medali Emas — Pendidikan Pancasila (Predikat A+)',
+      period: 'Apr 2026',
+      meta: 'Kompetisi Tingkat Nasional (SMA/MA/SMK)'
+    },
+    {
+      org: 'Senopati Academy · Polri · Kemendikdasmen',
+      role: 'Program Paham AI — Literasi Kecerdasan Artifisial',
+      period: 'Agu 2026',
+      meta: 'Sertifikat Kompetensi • Nilai Akhir: 95'
+    },
+    {
+      org: 'Proyek UKK RPL · SMKN 1 Padaherang',
+      role: 'Full-Stack Web Developer — Peminjaman Alat Lab',
+      period: 'Sep 2026',
+      meta: 'Laravel 12, PHP 8.2, MySQL, Bootstrap 5, DomPDF'
+    },
+    {
+      org: 'Proyek Indie Game Unity',
+      role: 'Game Developer — Born After the End (BATH)',
+      period: '2026',
+      meta: 'Unity, C#, Hero & Skill Mechanics, UI'
+    },
+    {
+      org: 'Proyek Mandiri UI/UX',
+      role: 'UI/UX Designer — Prototipe Aplikasi Litera',
+      period: '2026',
+      meta: 'Figma Wireframe & Interactive Prototype'
+    }
+  ];
+
   var projects = [
     {
       id: 'peminjaman-alat-ukk',
-      title: 'Aplikasi Peminjaman Alat Laboratorium (Proyek UKK RPL)',
+      title: 'Aplikasi Peminjaman Alat Lab (UKK RPL)',
       category: 'web',
       categoryLabel: 'Web App',
       year: '2026',
       image: 'assets/projects/peminjaman-alat-ukk.jpg',
       summary:
-        'Sistem manajemen sirkulasi peminjaman dan pengembalian alat laboratorium/bengkel dengan 3 level hak akses (Admin, Petugas, Peminjam), upload foto/kamera bukti kondisi, verifikasi denda, log aktivitas, serta cetak laporan PDF.',
+        'Sistem manajemen peminjaman dan pengembalian alat laboratorium dengan 3 role (Admin, Petugas, Peminjam), upload foto/kamera bukti kondisi, verifikasi denda, log aktivitas, dan cetak laporan PDF.',
       tags: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Bootstrap 5', 'DomPDF'],
       links: [
         { label: 'Kode GitHub', url: 'https://github.com/AdiPadilah/peminjaman-alat-adi', primary: true }
@@ -38,13 +98,13 @@
     },
     {
       id: 'game-bath',
-      title: 'Born After the End (BATH) — Game RPG Petualangan',
+      title: 'Born After the End (BATH) — RPG',
       category: 'game',
       categoryLabel: 'Game Unity',
       year: '2026',
       image: 'assets/projects/game-bath.jpg',
       summary:
-        'Game RPG petualangan berbasis Unity dengan fitur sistem hero, skill, pertarungan, dan gameplay interaktif. Bertanggung jawab pada pengembangan mekanik permainan, UI, serta logika pemrograman.',
+        'Game RPG petualangan berbasis Unity dengan sistem hero, skill, pertarungan, dan gameplay interaktif. Fokus pada mekanik permainan, UI, serta logika pemrograman C#.',
       tags: ['Unity', 'C#', 'Game Mechanics', 'UI Design'],
       links: [
         { label: 'Kode GitHub', url: 'https://github.com/AdiPadilah/Project-Game-BATH', primary: true }
@@ -66,13 +126,13 @@
     },
     {
       id: 'invnadi-inventaris',
-      title: 'Invnadi — Sistem Informasi Inventaris Barang',
+      title: 'Invnadi — Sistem Inventaris & QR Scan',
       category: 'web',
       categoryLabel: 'Web App',
       year: '2026',
       image: 'assets/projects/invnadi-inventaris.jpg',
       summary:
-        'Aplikasi inventaris berbasis Laravel dan MySQL dengan dashboard statistik, CRUD barang/kategori/lokasi, pemindaian QR Code detail barang via ponsel tanpa login, Stock Opname, cetak laporan, dan activity log.',
+        'Aplikasi inventaris berbasis Laravel dan MySQL dengan dashboard statistik, CRUD barang/kategori/lokasi, pemindaian QR Code detail barang via ponsel tanpa login, Stock Opname, dan cetak laporan.',
       tags: ['Laravel', 'MySQL', 'QR Code', 'Stock Opname'],
       links: [
         { label: 'Kode GitHub', url: 'https://github.com/AdiPadilah/inventaris', primary: true }
@@ -86,7 +146,7 @@
       year: '2026',
       image: 'assets/projects/pingpong-game.jpg',
       summary:
-        'Game arcade klasik Ping Pong berbasis Unity WebGL dengan tema visual neon modern dan gameplay refleks cepat yang dapat dimainkan langsung melalui browser.',
+        'Game arcade klasik Ping Pong berbasis Unity WebGL dengan visual neon modern dan gameplay refleks cepat yang dapat dimainkan langsung melalui browser.',
       tags: ['Unity WebGL', 'C#', 'Arcade 2D'],
       links: [
         { label: 'Mainkan Live', url: 'https://dylaa969.github.io/pingponggame/', primary: true },
@@ -95,7 +155,7 @@
     },
     {
       id: 'game-pilah-sampah',
-      title: 'Game Pilah Sampah — Edukasi Unity WebGL',
+      title: 'Game Pilah Sampah — Edukasi WebGL',
       category: 'game',
       categoryLabel: 'Game Unity',
       year: '2026',
@@ -109,13 +169,13 @@
     },
     {
       id: 'biodata-siswa',
-      title: 'Aplikasi Biodata Siswa (SMKN 1 Padaherang)',
+      title: 'Aplikasi Biodata Siswa (Mobile)',
       category: 'uiux',
       categoryLabel: 'Mobile & Data',
       year: '2026',
       image: 'assets/projects/biodata-siswa.jpg',
       summary:
-        'Aplikasi manajemen data siswa berbasis mobile dengan fitur CRUD lengkap, pencarian cepat, serta sistem ekspor dan impor data untuk efisiensi administrasi sekolah.',
+        'Aplikasi manajemen data siswa berbasis mobile dengan fitur CRUD lengkap, pencarian cepat, serta sistem ekspor dan impor data untuk administrasi SMKN 1 Padaherang.',
       tags: ['Mobile UI', 'CRUD', 'Ekspor & Impor Data'],
       links: [
         { label: 'Kode GitHub', url: 'https://github.com/AdiPadilah/Biodata-Sederhana', primary: true }
@@ -143,7 +203,7 @@
       year: '2026',
       image: 'assets/projects/litera-figma.jpg',
       summary:
-        'Proyek mandiri perancangan wireframe, user flow, dan prototipe interaktif untuk aplikasi baca komik digital "Litera" di Figma dengan fokus pada antarmuka yang intuitif.',
+        'Proyek mandiri perancangan wireframe, user flow, dan prototipe interaktif untuk aplikasi baca komik digital Litera di Figma dengan fokus pada antarmuka yang intuitif.',
       tags: ['Figma', 'UI/UX Design', 'Wireframing', 'Prototyping'],
       links: [
         {
@@ -155,7 +215,7 @@
     },
     {
       id: 'game-animals',
-      title: 'Game Animals — Game Edukasi Unity WebGL',
+      title: 'Game Animals — Edukasi Unity WebGL',
       category: 'game',
       categoryLabel: 'Game Unity',
       year: '2025',
@@ -175,6 +235,7 @@
       title: 'Peraih Medali Emas — Bidang Pendidikan Pancasila (Predikat A+)',
       shortTitle: 'Medali Emas FOSPAN 2026 (Predikat A+)',
       issuer: 'Braindicator Indonesia',
+      portfolioGroup: 'awards',
       category: 'award',
       categoryLabel: 'Penghargaan Nasional',
       isGold: true,
@@ -192,6 +253,7 @@
       title: 'Sertifikat Industri — Uji Kompetensi Junior Software Engineer (Kompeten)',
       shortTitle: 'Sertifikat Industri: Junior Software Engineer',
       issuer: 'Dicoding Indonesia',
+      portfolioGroup: 'certificates',
       category: 'industry',
       categoryLabel: 'Sertifikat Industri',
       isGold: false,
@@ -201,7 +263,7 @@
       image: 'assets/cert/dicoding-junior-software-engineer.jpg',
       officialUrl: '',
       description:
-        'Lulus Uji Kompetensi pada Kompetensi Keahlian Junior Software Engineer pada judul penugasan "Mengenal, Memahami, dan Menelaah Dasar-Dasar Pemrograman Berstandar Industri" dengan predikat Kompeten (nomor NISN disamarkan pada gambar publik untuk menjaga privasi).',
+        'Lulus Uji Kompetensi pada Kompetensi Keahlian Junior Software Engineer pada judul penugasan Mengenal, Memahami, dan Menelaah Dasar-Dasar Pemrograman Berstandar Industri dengan predikat Kompeten (NISN disamarkan pada versi publik).',
       details: [
         'J.620100.001.01 — Menganalisis Tools (SKKNI Bidang Programmer)',
         'J.620100.026.01 — Menggunakan Source Code Versioning (SKKNI Bidang Programmer)',
@@ -214,6 +276,7 @@
       title: 'Program Paham AI · Literasi Kecerdasan Artifisial untuk Pelajar (Nilai 95)',
       shortTitle: 'Program Paham AI · Literasi AI (Nilai: 95)',
       issuer: 'Senopati Academy · Polri · Kemendikdasmen',
+      portfolioGroup: 'certificates',
       category: 'ai',
       categoryLabel: 'AI & Literasi Digital',
       isGold: false,
@@ -237,6 +300,7 @@
       title: 'Belajar Penggunaan Generative AI',
       shortTitle: 'Belajar Penggunaan Generative AI',
       issuer: 'Dicoding Indonesia',
+      portfolioGroup: 'certificates',
       category: 'ai',
       categoryLabel: 'AI & Literasi Digital',
       isGold: false,
@@ -254,6 +318,7 @@
       title: 'Belajar Dasar Pemrograman Web',
       shortTitle: 'Belajar Dasar Pemrograman Web',
       issuer: 'Dicoding Indonesia',
+      portfolioGroup: 'certificates',
       category: 'programming',
       categoryLabel: 'Pemrograman & Engineering',
       isGold: false,
@@ -271,6 +336,7 @@
       title: 'Belajar Prinsip Pemrograman SOLID',
       shortTitle: 'Belajar Prinsip Pemrograman SOLID',
       issuer: 'Dicoding Indonesia',
+      portfolioGroup: 'certificates',
       category: 'programming',
       categoryLabel: 'Pemrograman & Engineering',
       isGold: false,
@@ -280,7 +346,7 @@
       image: 'assets/cert/dicoding-prinsip-solid.jpg',
       officialUrl: 'https://www.dicoding.com/certificates/53XE1GN8KZRN',
       description:
-        'Sertifikat kompetensi kelulusan kelas Belajar Prinsip Pemrograman SOLID di Dicoding Academy (prinsip OOP, Single Responsibility, Open-Closed, Liskov, Interface Segregation, Dependency Inversion).',
+        'Sertifikat kompetensi kelulusan kelas Belajar Prinsip Pemrograman SOLID di Dicoding Academy (OOP, Single Responsibility, Open-Closed, Liskov, Interface Segregation, Dependency Inversion).',
       details: []
     },
     {
@@ -288,6 +354,7 @@
       title: 'Memulai Pemrograman Dengan Java',
       shortTitle: 'Memulai Pemrograman Dengan Java',
       issuer: 'Dicoding Indonesia',
+      portfolioGroup: 'certificates',
       category: 'programming',
       categoryLabel: 'Pemrograman & Engineering',
       isGold: false,
@@ -305,6 +372,7 @@
       title: 'Belajar Dasar Manajemen Proyek',
       shortTitle: 'Belajar Dasar Manajemen Proyek',
       issuer: 'Dicoding Indonesia',
+      portfolioGroup: 'certificates',
       category: 'programming',
       categoryLabel: 'Pemrograman & Engineering',
       isGold: false,
@@ -322,6 +390,7 @@
       title: 'Memulai Pemrograman Dengan C',
       shortTitle: 'Memulai Pemrograman Dengan C',
       issuer: 'Dicoding Indonesia',
+      portfolioGroup: 'certificates',
       category: 'programming',
       categoryLabel: 'Pemrograman & Engineering',
       isGold: false,
@@ -339,6 +408,7 @@
       title: 'Memulai Pemrograman dengan Haskell',
       shortTitle: 'Memulai Pemrograman dengan Haskell',
       issuer: 'Dicoding Indonesia',
+      portfolioGroup: 'certificates',
       category: 'programming',
       categoryLabel: 'Pemrograman & Engineering',
       isGold: false,
@@ -355,6 +425,8 @@
 
   return {
     profile: profile,
+    education: education,
+    experiences: experiences,
     projects: projects,
     certificates: certificates
   };

@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adi Padilah A — Game Developer (Unity) &amp; Web Developer (Laravel) | Portofolio &amp; Sertifikat</title>
-  <meta name="description" content="Portofolio resmi, proyek pemrograman, penghargaan nasional FOSPAN 2026, Sertifikat Industri Junior Software Engineer, dan sertifikasi kompetensi milik Adi Padilah A (Siswa PPLG SMKN 1 Padaherang)." />
+  <title>Adi Padilah A | Portfolio</title>
+  <meta name="description" content="Portofolio resmi Adi Padilah A — Game Developer (Unity &amp; WebGL), Web Developer (Laravel &amp; MySQL), serta UI/UX Designer (Figma) dari SMKN 1 Padaherang. Lengkap dengan 10 proyek, Medali Emas FOSPAN 2026, Sertifikat Industri Junior Software Engineer, dan 8 sertifikat lainnya." />
   <meta name="keywords" content="Adi Padilah, Adi Padilah A, Game Developer Unity, Web Developer Laravel, SMKN 1 Padaherang, PPLG, Portofolio Adi Padilah, Sertifikat Dicoding, Medali Emas FOSPAN" />
   <meta name="author" content="Adi Padilah A" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://adipadilah.github.io/" />
 
   <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Adi Padilah A — Game Developer (Unity) &amp; Web Developer (Laravel)" />
-  <meta property="og:description" content="Portofolio proyek Unity, Laravel, MySQL, UI/UX Figma, Medali Emas FOSPAN 2026, Sertifikat Industri Junior Software Engineer, dan 8 sertifikat kompetensi lainnya." />
+  <meta property="og:title" content="Adi Padilah A | Portfolio" />
+  <meta property="og:description" content="Game Developer (Unity) &amp; Web Developer (Laravel) • Siswa PPLG SMKN 1 Padaherang • 10 Proyek, Medali Emas FOSPAN 2026, &amp; Sertifikat Industri." />
   <meta property="og:url" content="https://adipadilah.github.io/" />
   <meta property="og:image" content="https://adipadilah.github.io/assets/img/adi-padilah-profile.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Adi Padilah A — Game &amp; Web Developer" />
-  <meta name="twitter:description" content="Portofolio &amp; Sertifikat Terverifikasi Adi Padilah A — Siswa PPLG SMKN 1 Padaherang." />
+  <meta name="twitter:title" content="Adi Padilah A | Portfolio" />
+  <meta name="twitter:description" content="Portofolio, Proyek &amp; Sertifikat Terverifikasi Adi Padilah A — SMKN 1 Padaherang." />
   <meta name="twitter:image" content="https://adipadilah.github.io/assets/img/adi-padilah-profile.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 
   <script type="application/ld+json">
@@ -54,191 +54,277 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark">AP</span>
-        <span>Adi Padilah A</span>
-      </a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi">Menu</button>
-      <nav class="nav-links" id="navLinks">
-        <a href="#tentang">Tentang</a>
-        <a href="#proyek">Proyek</a>
-        <a href="#sertifikat">Sertifikat</a>
-        <a href="#kontak">Kontak</a>
-        <a class="btn btn-primary btn-sm" href="https://github.com/AdiPadilah" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
+  <!-- Sticky Floating Pill Nav with Sliding Blue Pill & Companion Mascot -->
+  <div class="floating-nav-wrap">
+    <nav class="floating-nav" id="floatingNav" aria-label="Navigasi utama">
+      <div class="nav-pill-bg" id="navPillBg"></div>
+      <div class="nav-mascot" id="navMascot" aria-hidden="true">
+        <svg viewBox="0 0 40 28" fill="none">
+          <path d="M9 24 C9 12, 13 5, 20 5 C27 5, 31 12, 31 24 Z" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.6"/>
+          <circle class="mascot-eye" cx="16" cy="14.5" r="2.2" fill="#0f172a"/>
+          <circle class="mascot-eye" cx="24" cy="14.5" r="2.2" fill="#0f172a"/>
+          <path d="M17.5 18.5 Q20 20.5 22.5 18.5" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="8" cy="22" r="3" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.4"/>
+          <circle cx="32" cy="22" r="3" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.4"/>
+        </svg>
+      </div>
+      <a href="#home" data-section="home" class="active">Home</a>
+      <a href="#about" data-section="about">About</a>
+      <a href="#portfolio" data-section="portfolio">Portfolio</a>
+      <a href="#contact" data-section="contact">Contact</a>
+    </nav>
+  </div>
+
+  <!-- 1. Fullscreen Parallax Mountain Hero Intro -->
+  <section class="hero-intro" id="home">
+    <img class="hero-bg-img" id="heroParallaxImg" src="assets/img/hero-mountain.jpg" alt="Pemandangan pegunungan saat fajar" />
+    <div class="hero-vignette"></div>
+    <div class="hero-welcome-wrap" id="heroWelcome">
+      <h1 class="hero-welcome-title">WELCOME TO MY<br />PORTFOLIO</h1>
+      <p class="hero-welcome-sub">Adi Padilah A • Game &amp; Web Developer</p>
     </div>
-  </header>
+    <a class="scroll-cue" href="#about">Scroll ke bawah &darr;</a>
+  </section>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <div class="hero-card">
-          <div class="hero-content">
-            <div class="hero-eyebrow">Siswa PPLG • SMKN 1 Padaherang (2024–2027)</div>
-            <h1>Adi Padilah A</h1>
-            <p class="hero-role">Game Developer (Unity &amp; WebGL) &amp; Web Developer (Laravel &amp; MySQL)</p>
-            <p class="hero-desc">
-              Mengubah ide menjadi aplikasi web yang fungsional dan game yang interaktif. Aktif membangun aplikasi Laravel, game 2D/WebGL dengan Unity &amp; C#, serta merancang prototipe UI/UX di Figma.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#sertifikat">Lihat 10 Sertifikat</a>
-              <a class="btn btn-ghost" href="#proyek">Jelajahi Proyek</a>
-              <a class="btn btn-ghost" href="https://www.linkedin.com/in/adi-padilah-a-543767458" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a class="btn btn-ghost" href="https://github.com/AdiPadilah" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
+  <!-- 2. Dark Topographic World: About Me, Education, Experience & 3 Interactive Glass Folders -->
+  <section class="dark-world" id="about">
+    <div class="container">
+      <h2 class="section-heading-center">About Me</h2>
+
+      <div class="about-stage">
+        <div>
+          <span class="about-hi">Hi, I'm</span>
+          <h3 class="about-name">Adi Padilah A</h3>
+          <div class="about-cta-row">
+            <button type="button" class="btn-pill btn-outline-blue" id="openCvBtn">&#128196; View CV</button>
+            <a class="btn-pill btn-blue" href="#portfolio">&rsaquo; View Projects</a>
           </div>
-          <div class="hero-photo-wrap">
+        </div>
+
+        <div class="portrait-frame" data-preview-src="assets/img/adi-padilah-profile.jpg" data-preview-title="Adi Padilah A — Game &amp; Web Developer">
+          <div class="portrait-inner">
             <img src="assets/img/adi-padilah-profile.jpg" alt="Foto Profil Adi Padilah A" />
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-value">88,23 / 100</div>
-            <div class="stat-label">Rata-rata Rapor Smt 1–5 (PPLG)</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">10 Kredensial</div>
-            <div class="stat-label">Medali Emas, Industri &amp; Dicoding</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">10 Proyek</div>
-            <div class="stat-label">Laravel, Unity WebGL, &amp; Figma UI/UX</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">Nilai 95</div>
-            <div class="stat-label">Program Paham AI (Senopati · Polri)</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="tentang">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-tag">Profil &amp; Latar Belakang</div>
-            <h2 class="section-title">Tentang Saya, Pendidikan &amp; Keahlian</h2>
-          </div>
-        </div>
-
-        <div class="two-col">
-          <div class="panel">
-            <h3>Tentang &amp; Pendidikan</h3>
-            <p style="margin-top:0;color:var(--text-muted);font-size:0.93rem;">
-              Saya adalah siswa jurusan <strong>Pengembangan Perangkat Lunak dan Gim (PPLG)</strong> di <strong>SMKN 1 Padaherang</strong> yang memiliki minat kuat pada pengembangan aplikasi web, game interaktif, serta perancangan antarmuka pengguna. Terbiasa bekerja mandiri maupun kolaborasi tim dengan GitHub.
-            </p>
-            <div class="edu-item">
-              <div class="edu-school">SMKN 1 Padaherang</div>
-              <div class="edu-meta">Pengembangan Perangkat Lunak dan Gim (PPLG) • 2024 – 2027</div>
-              <span class="grade-badge">Rata-rata Rapor Smt 1–5: 88,23 / 100</span>
-            </div>
-            <div class="edu-item">
-              <div class="edu-school">SMPN 2 Padaherang</div>
-              <div class="edu-meta">2021 – 2024 • Lulus</div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h3>Keahlian &amp; Teknologi</h3>
-            <div class="chips">
-              <span class="chip chip-primary">Unity</span>
-              <span class="chip chip-primary">Unity WebGL</span>
-              <span class="chip chip-primary">C#</span>
-              <span class="chip chip-primary">Laravel (10 / 12)</span>
-              <span class="chip chip-primary">PHP</span>
-              <span class="chip chip-primary">MySQL</span>
-              <span class="chip">HTML &amp; CSS</span>
-              <span class="chip">JavaScript</span>
-              <span class="chip">Bootstrap 5</span>
-              <span class="chip">Figma &amp; UI/UX Design</span>
-              <span class="chip">Java</span>
-              <span class="chip">C</span>
-              <span class="chip">Haskell</span>
-              <span class="chip">Prinsip SOLID</span>
-              <span class="chip">Generative AI</span>
-              <span class="chip">Git &amp; GitHub</span>
-              <span class="chip">Manajemen Proyek</span>
+            <div class="portrait-glow-overlay"></div>
+            <div class="portrait-badge-float">
+              <span>SMKN 1 Padaherang</span>
+              <span>Nilai 88,23</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="section" id="sertifikat">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-tag">Penghargaan &amp; Kredensial</div>
-            <h2 class="section-title">Sertifikat &amp; Prestasi Terverifikasi</h2>
-            <p class="section-sub">
-              Setiap sertifikat memiliki halaman web tersendiri (siap dibagikan &amp; otomatis menampilkan gambar di pratinjau LinkedIn). Klik gambar untuk memperbesar, atau klik <strong>Salin Link</strong> untuk ditempelkan ke LinkedIn.
-            </p>
-          </div>
-          <div class="filter-bar" id="certFilters">
-            <button type="button" class="filter-btn active" data-filter="all">Semua (10)</button>
-            <button type="button" class="filter-btn" data-filter="award">Penghargaan</button>
-            <button type="button" class="filter-btn" data-filter="industry">Industri</button>
-            <button type="button" class="filter-btn" data-filter="ai">AI</button>
-            <button type="button" class="filter-btn" data-filter="programming">Pemrograman</button>
-          </div>
-        </div>
-
-        <div class="cards-grid" id="certsGrid"></div>
-      </div>
-    </section>
-
-    <section class="section" id="proyek">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-tag">Karya &amp; Portofolio</div>
-            <h2 class="section-title">Proyek Pilihan</h2>
-            <p class="section-sub">
-              Kumpulan proyek aplikasi web Laravel, game Unity &amp; WebGL, serta prototipe UI/UX Figma yang telah dikerjakan dan dipublikasikan.
-            </p>
-          </div>
-          <div class="filter-bar" id="projectFilters">
-            <button type="button" class="filter-btn active" data-filter="all">Semua (10)</button>
-            <button type="button" class="filter-btn" data-filter="web">Web App</button>
-            <button type="button" class="filter-btn" data-filter="game">Game Unity</button>
-            <button type="button" class="filter-btn" data-filter="uiux">UI/UX &amp; Mobile</button>
-          </div>
-        </div>
-
-        <div class="cards-grid" id="projectsGrid"></div>
-      </div>
-    </section>
-
-    <section class="section" id="kontak">
-      <div class="container">
-        <div class="contact-box">
-          <div>
-            <div class="section-tag">Mari Terhubung</div>
-            <h2 class="section-title" style="margin-bottom:6px;">Siap Berkolaborasi &amp; Belajar</h2>
-            <p style="margin:0;color:var(--text-muted);font-size:0.93rem;">
-              Padaherang, Kabupaten Pangandaran, Jawa Barat • <strong>ppadilah608@gmail.com</strong>
-            </p>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;">
-            <a class="btn btn-primary" href="mailto:ppadilah608@gmail.com">Kirim Email</a>
-            <a class="btn btn-secondary" href="https://www.linkedin.com/in/adi-padilah-a-543767458" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn btn-secondary" href="https://github.com/AdiPadilah" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="about-right">
+          <p class="about-bio">
+            Sebagai siswa jurusan <strong>Pengembangan Perangkat Lunak dan Gim (PPLG)</strong> di SMKN 1 Padaherang, saya aktif mengembangkan aplikasi web berbasis Laravel &amp; MySQL, game 2D/WebGL di Unity &amp; C#, serta merancang prototipe UI/UX di Figma yang fungsional, intuitif, dan berdampak.
+          </p>
+          <div class="skill-pills-dark">
+            <span class="skill-pill-dark">Unity &amp; WebGL</span>
+            <span class="skill-pill-dark">C#</span>
+            <span class="skill-pill-dark">Laravel 10/12</span>
+            <span class="skill-pill-dark">PHP</span>
+            <span class="skill-pill-dark">MySQL</span>
+            <span class="skill-pill-dark">Figma UI/UX</span>
+            <span class="skill-pill-dark">Git &amp; GitHub</span>
           </div>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
+      <!-- Education & Experience 2-Column Numbered Timeline -->
+      <div class="timeline-grid">
+        <div>
+          <h3 class="timeline-col-title">Education</h3>
+          <div class="timeline-list" id="educationList"></div>
+        </div>
+        <div>
+          <h3 class="timeline-col-title">Experience &amp; Highlights</h3>
+          <div class="timeline-list scrollable" id="experienceList"></div>
+        </div>
+      </div>
+
+      <!-- 3 Interactive Stacked-Preview Glass Folders -->
+      <div class="folders-row" aria-label="Kategori Portofolio">
+        <button type="button" class="folder-card" data-jump-tab="projects">
+          <div class="folder-back"><div class="folder-tab"></div></div>
+          <div class="folder-thumbs">
+            <div class="folder-mini"><img src="assets/projects/peminjaman-alat-ukk.jpg" alt="" /></div>
+            <div class="folder-mini"><img src="assets/projects/game-bath.jpg" alt="" /></div>
+            <div class="folder-mini"><img src="assets/projects/pingpong-game.jpg" alt="" /></div>
+          </div>
+          <div class="folder-front">
+            <div>
+              <div class="folder-count">10</div>
+              <div class="folder-label">Projects</div>
+            </div>
+            <span class="folder-dots">&bull;&bull;&bull;</span>
+          </div>
+        </button>
+
+        <button type="button" class="folder-card" data-jump-tab="certificates">
+          <div class="folder-back"><div class="folder-tab"></div></div>
+          <div class="folder-thumbs">
+            <div class="folder-mini"><img src="assets/cert/dicoding-junior-software-engineer.jpg" alt="" /></div>
+            <div class="folder-mini"><img src="assets/cert/senopati-paham-ai.jpg" alt="" /></div>
+            <div class="folder-mini"><img src="assets/cert/dicoding-dasar-pemrograman-web.jpg" alt="" /></div>
+          </div>
+          <div class="folder-front">
+            <div>
+              <div class="folder-count">9</div>
+              <div class="folder-label">Certificates</div>
+            </div>
+            <span class="folder-dots">&bull;&bull;&bull;</span>
+          </div>
+        </button>
+
+        <button type="button" class="folder-card" data-jump-tab="awards">
+          <div class="folder-back"><div class="folder-tab"></div></div>
+          <div class="folder-thumbs">
+            <div class="folder-mini"><img src="assets/cert/piagam-fospan-2026.jpg" alt="" /></div>
+            <div class="folder-mini"><img src="assets/cert/piagam-fospan-2026.jpg" alt="" /></div>
+            <div class="folder-mini"><img src="assets/cert/senopati-paham-ai.jpg" alt="" /></div>
+          </div>
+          <div class="folder-front">
+            <div>
+              <div class="folder-count">1</div>
+              <div class="folder-label">Awards</div>
+            </div>
+            <span class="folder-dots">&bull;&bull;&bull;</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Dark-to-Light Giant PORTFOLIO Horizon Morph -->
+  <div class="portfolio-transition-band" id="portfolio">
+    <div class="container">
+      <h2 class="giant-portfolio-text" id="giantPortfolio">PORTFOLIO</h2>
+    </div>
+  </div>
+
+  <!-- 4. Light Topographic World: Interactive Tabs, Carousel, Fanned Highlights & Contact -->
+  <div class="light-world">
+    <div class="container">
+      <div class="portfolio-tabs-wrap">
+        <div class="portfolio-tabs" id="portfolioTabs" role="tablist">
+          <button type="button" class="ptab-btn active" data-tab="projects" role="tab">Projects (10)</button>
+          <button type="button" class="ptab-btn" data-tab="certificates" role="tab">Certificates (9)</button>
+          <button type="button" class="ptab-btn" data-tab="awards" role="tab">Awards (1)</button>
+        </div>
+      </div>
+
+      <div class="carousel-shell">
+        <button type="button" class="carousel-arrow prev" id="carouselPrev" aria-label="Geser ke kiri">&lsaquo;</button>
+        <div class="carousel-track" id="portfolioCarousel"></div>
+        <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="Geser ke kanan">&rsaquo;</button>
+      </div>
+
+      <!-- Interactive Fanned Highlight Cards (hover to fan out, click to inspect) -->
+      <div class="highlights-deck-section">
+        <div class="highlights-deck-caption">Sorotan Karya &amp; Sertifikasi Terverifikasi (Klik untuk Perbesar)</div>
+        <div class="fan-deck">
+          <div class="fan-card" data-preview-src="assets/cert/piagam-fospan-2026.jpg" data-preview-title="Medali Emas FOSPAN 2026">
+            <img src="assets/cert/piagam-fospan-2026.jpg" alt="Piagam Medali Emas FOSPAN 2026" />
+            <div class="fan-card-label">Medali Emas FOSPAN</div>
+          </div>
+          <div class="fan-card" data-preview-src="assets/projects/game-bath.jpg" data-preview-title="Game Born After the End (BATH)">
+            <img src="assets/projects/game-bath.jpg" alt="Game Born After the End" />
+            <div class="fan-card-label">Game BATH (Unity)</div>
+          </div>
+          <div class="fan-card" data-preview-src="assets/cert/dicoding-junior-software-engineer.jpg" data-preview-title="Sertifikat Industri Junior Software Engineer">
+            <img src="assets/cert/dicoding-junior-software-engineer.jpg" alt="Sertifikat Industri Dicoding" />
+            <div class="fan-card-label">Junior Software Engineer</div>
+          </div>
+          <div class="fan-card" data-preview-src="assets/projects/peminjaman-alat-ukk.jpg" data-preview-title="Aplikasi Peminjaman Alat (UKK RPL)">
+            <img src="assets/projects/peminjaman-alat-ukk.jpg" alt="Peminjaman Alat UKK" />
+            <div class="fan-card-label">UKK Peminjaman Alat</div>
+          </div>
+          <div class="fan-card" data-preview-src="assets/cert/senopati-paham-ai.jpg" data-preview-title="Program Paham AI — Nilai 95">
+            <img src="assets/cert/senopati-paham-ai.jpg" alt="Sertifikat Paham AI" />
+            <div class="fan-card-label">Paham AI (Nilai 95)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact & Quick Credential Sharing Section -->
+      <section class="contact-section" id="contact">
+        <div class="contact-grid">
+          <div class="contact-stack">
+            <div class="light-card">
+              <h3>Hubungi</h3>
+              <p class="light-card-sub">Ada yang mau didiskusikan soal proyek web, game Unity, atau PKL? Langsung kirim pesan ya!</p>
+              <form id="contactForm">
+                <div class="form-group">
+                  <label for="senderName">Nama Anda</label>
+                  <input class="form-control" id="senderName" type="text" placeholder="Nama Anda" required />
+                </div>
+                <div class="form-group">
+                  <label for="senderEmail">Email Anda</label>
+                  <input class="form-control" id="senderEmail" type="email" placeholder="email@contoh.com" required />
+                </div>
+                <div class="form-group">
+                  <label for="senderMessage">Pesan Anda</label>
+                  <textarea class="form-control" id="senderMessage" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                </div>
+                <button type="submit" class="btn-pill btn-blue" style="width:100%;">Kirim via Email (ppadilah608@gmail.com)</button>
+              </form>
+            </div>
+
+            <div class="light-card">
+              <h3>Find Me</h3>
+              <div class="find-me-list">
+                <a class="find-me-row" href="https://www.linkedin.com/in/adi-padilah-a-543767458" target="_blank" rel="noopener noreferrer">
+                  <div class="find-me-left">
+                    <span class="find-me-icon">in</span>
+                    <div>
+                      <div class="find-me-title">Let's Connect on LinkedIn</div>
+                      <div class="find-me-handle">Adi Padilah A</div>
+                    </div>
+                  </div>
+                  <span>&#8599;</span>
+                </a>
+                <a class="find-me-row" href="https://github.com/AdiPadilah" target="_blank" rel="noopener noreferrer">
+                  <div class="find-me-left">
+                    <span class="find-me-icon">GH</span>
+                    <div>
+                      <div class="find-me-title">GitHub Repositories</div>
+                      <div class="find-me-handle">@AdiPadilah</div>
+                    </div>
+                  </div>
+                  <span>&#8599;</span>
+                </a>
+                <a class="find-me-row" href="mailto:ppadilah608@gmail.com">
+                  <div class="find-me-left">
+                    <span class="find-me-icon">@</span>
+                    <div>
+                      <div class="find-me-title">Email Langsung</div>
+                      <div class="find-me-handle">ppadilah608@gmail.com</div>
+                    </div>
+                  </div>
+                  <span>&#8599;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="light-card">
+            <h3>Tautan Web Sertifikat &amp; Kredensial (10)</h3>
+            <p class="light-card-sub">
+              Setiap sertifikat di bawah sudah memiliki halaman web tersendiri agar gambar &amp; judulnya otomatis muncul saat ditempel di LinkedIn atau dibagikan ke HRD.
+            </p>
+            <div class="share-list" id="quickShareList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="light-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 Adi Padilah A — Siswa PPLG SMKN 1 Padaherang</span>
-      <span>Dipublikasikan via GitHub Pages (<a href="sitemap.xml" style="text-decoration:underline;">sitemap.xml</a>)</span>
+      <span>&copy; 2026 Adi Padilah A. All Rights Reserved.</span>
+      <span>SMKN 1 Padaherang (PPLG) • <a href="sitemap.xml" style="text-decoration:underline;">sitemap.xml</a></span>
     </div>
   </footer>
 
+  <!-- Lightbox Preview / Project Details Modal -->
   <div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-content">
       <div class="modal-bar">
@@ -247,6 +333,61 @@
       </div>
       <div class="modal-img-wrap">
         <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-body-pad" id="modalExtra" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- Interactive CV Summary Modal (triggered by "View CV") -->
+  <div class="modal" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
+    <div class="modal-content">
+      <div class="modal-bar">
+        <div class="modal-title" id="cvModalTitle">Curriculum Vitae — Adi Padilah A</div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="window.print()">Cetak / Simpan PDF</button>
+          <button type="button" class="modal-close" id="cvModalClose">Tutup</button>
+        </div>
+      </div>
+      <div class="cv-sheet">
+        <div class="cv-head">
+          <div>
+            <h2 style="margin:0;font-size:1.45rem;color:#0f172a;">ADI PADILAH A</h2>
+            <div style="color:#005ad4;font-weight:700;font-size:0.95rem;">Game Developer (Unity) &amp; Web Developer (Laravel)</div>
+            <div style="font-size:0.84rem;color:#475569;margin-top:4px;">Padaherang, Kab. Pangandaran, Jawa Barat • ppadilah608@gmail.com • github.com/AdiPadilah</div>
+          </div>
+          <img src="assets/img/adi-padilah-profile.jpg" alt="Adi Padilah A" style="width:76px;height:86px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid #cbd5e1;" />
+        </div>
+        <div>
+          <h4 style="margin:0 0 6px;color:#0f172a;">Tentang Saya</h4>
+          <p style="margin:0;font-size:0.9rem;color:#334155;">
+            Siswa SMKN 1 Padaherang jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) dengan rata-rata nilai rapor Semester 1–5 sebesar <strong>88,23 / 100</strong>. Berfokus pada pengembangan aplikasi web (Laravel &amp; MySQL), game 2D/WebGL (Unity &amp; C#), serta desain antarmuka di Figma.
+          </p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+          <div>
+            <h4 style="margin:0 0 6px;color:#0f172a;">Pendidikan</h4>
+            <ul style="margin:0;padding-left:18px;font-size:0.87rem;color:#334155;">
+              <li><strong>SMKN 1 Padaherang</strong> — PPLG (2024–2027), Rapor Smt 1–5: <strong>88,23 / 100</strong></li>
+              <li><strong>SMPN 2 Padaherang</strong> (2021–2024, Lulus)</li>
+              <li><strong>SDN 2 Padaherang</strong> (2015–2021, Lulus)</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="margin:0 0 6px;color:#0f172a;">Keahlian &amp; Tools</h4>
+            <p style="margin:0;font-size:0.87rem;color:#334155;">
+              Unity, Unity WebGL, C#, Laravel (10/12), PHP, MySQL, HTML, CSS, JavaScript, Bootstrap 5, Figma (UI/UX), Java, C, Haskell, Git/GitHub, Visual Studio Code, Generative AI, Prinsip SOLID.
+            </p>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin:0 0 6px;color:#0f172a;">Prestasi &amp; Sertifikasi Utama</h4>
+          <ul style="margin:0;padding-left:18px;font-size:0.87rem;color:#334155;">
+            <li><strong>Peraih Medali Emas Bidang Pendidikan Pancasila (Predikat A+)</strong> — FOSPAN 2026, Braindicator Indonesia</li>
+            <li><strong>Sertifikat Industri Junior Software Engineer (Kompeten)</strong> — Dicoding Indonesia (ID: DCD-SMK/2026/X/107)</li>
+            <li><strong>Program Paham AI (Nilai Akhir: 95)</strong> — Senopati Academy · Polri · Kemendikdasmen</li>
+            <li><strong>7 Sertifikat Kompetensi Dicoding Indonesia</strong> — Generative AI, Pemrograman Web, SOLID, Java, Manajemen Proyek, C, Haskell</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
