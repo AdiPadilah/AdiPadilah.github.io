@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adipadilah.github.io/sitemap.xml
+Sitemap: https://adipadilah.github.io/github.io/sitemap.xml

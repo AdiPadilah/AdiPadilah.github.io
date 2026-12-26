@@ -5,7 +5,7 @@
     root.PORTFOLIO_DATA = factory();
   }
 })(typeof self !== 'undefined' ? self : this, function () {
-  var SITE_URL = 'https://adipadilah.github.io';
+  var SITE_URL = 'https://adipadilah.github.io/github.io';
 
   var profile = {
     name: 'Adi Padilah A',
