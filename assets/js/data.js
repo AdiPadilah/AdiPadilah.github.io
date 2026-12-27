@@ -44,6 +44,12 @@
 
   var experiences = [
     {
+      org: 'Teknik Sipil · Universitas Siliwangi (PKL)',
+      role: 'Web Developer — Website Jurusan Teknik Sipil UNSIL',
+      period: '2026 – Sekarang',
+      meta: 'PKL • Laravel 12, Filament 5, PHP 8.2 • Kolaborasi Tim (Dalam Pengembangan)'
+    },
+    {
       org: 'Dicoding Indonesia',
       role: 'Sertifikat Industri — Junior Software Engineer (Kompeten)',
       period: 'Okt 2026',
@@ -60,12 +66,6 @@
       role: 'Program Paham AI — Literasi Kecerdasan Artifisial',
       period: 'Agu 2026',
       meta: 'Sertifikat Kompetensi • Nilai Akhir: 95'
-    },
-    {
-      org: 'Proyek UKK RPL · SMKN 1 Padaherang',
-      role: 'Full-Stack Web Developer — Peminjaman Alat Lab',
-      period: 'Sep 2026',
-      meta: 'Laravel 12, PHP 8.2, MySQL, Bootstrap 5, DomPDF'
     },
     {
       org: 'Proyek Indie Game Unity',
