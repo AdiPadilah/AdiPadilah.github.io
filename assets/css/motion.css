@@ -140,6 +140,7 @@ body.photo-opening-done .subpage-enter .contact-card-right{
 body.photo-opening-done .subpage-enter .find-me-row:nth-child(1){animation:subpageRiseIn .48s cubic-bezier(.22,1,.36,1) .18s both!important}
 body.photo-opening-done .subpage-enter .find-me-row:nth-child(2){animation:subpageRiseIn .48s cubic-bezier(.22,1,.36,1) .25s both!important}
 body.photo-opening-done .subpage-enter .find-me-row:nth-child(3){animation:subpageRiseIn .48s cubic-bezier(.22,1,.36,1) .32s both!important}
+body.photo-opening-done .subpage-enter .find-me-row:nth-child(4){animation:subpageRiseIn .48s cubic-bezier(.22,1,.36,1) .39s both!important}
 body.photo-opening-done .subpage-enter .share-item{
   animation:subpageRiseIn .42s cubic-bezier(.22,1,.36,1) both!important;
 }

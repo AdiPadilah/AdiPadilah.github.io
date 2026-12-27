@@ -1527,8 +1527,9 @@ a {
 }
 
 .find-me-icon {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
   border-radius: 11px;
   background: #e0efff;
   color: #005ad4;
@@ -1538,13 +1539,30 @@ a {
   font-size: 0.85rem;
 }
 
+.find-me-icon svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+
+.find-me-icon.icon-li {
+  background: #0a66c2;
+  color: #ffffff;
+}
+
 .find-me-icon.icon-gh {
   background: #0f172a;
   color: #ffffff;
 }
 
+.find-me-icon.icon-tt {
+  background: #010101;
+  color: #ffffff;
+}
+
 .find-me-icon.icon-mail {
-  background: #e0efff;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   color: #005ad4;
 }
 
@@ -1782,6 +1800,7 @@ body.is-exiting {
 .subpage-enter .find-me-row:nth-child(1) { animation-delay: 0.66s; }
 .subpage-enter .find-me-row:nth-child(2) { animation-delay: 0.74s; }
 .subpage-enter .find-me-row:nth-child(3) { animation-delay: 0.82s; }
+.subpage-enter .find-me-row:nth-child(4) { animation-delay: 0.90s; }
 
 .subpage-enter .share-item {
   animation: subpageRiseIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -1795,6 +1814,7 @@ body.nav-from-light .subpage-enter .contact-card-right { animation-delay: 0.26s;
 body.nav-from-light .subpage-enter .find-me-row:nth-child(1) { animation-delay: 0.32s; }
 body.nav-from-light .subpage-enter .find-me-row:nth-child(2) { animation-delay: 0.38s; }
 body.nav-from-light .subpage-enter .find-me-row:nth-child(3) { animation-delay: 0.44s; }
+body.nav-from-light .subpage-enter .find-me-row:nth-child(4) { animation-delay: 0.50s; }
 
 @keyframes subpageRiseIn {
   0% { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.98); }
