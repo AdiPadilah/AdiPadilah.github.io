@@ -15,7 +15,7 @@
     period: '2024 – 2027',
     grade: '88,23 / 100',
     location: 'Padaherang, Kab. Pangandaran, Jawa Barat, Indonesia',
-    email: 'ppadilah608@gmail.com',
+    email: 'incheon688@gmail.com',
     github: 'https://github.com/AdiPadilah',
     linkedin: 'https://www.linkedin.com/in/adi-padilah-a-543767458',
     siteUrl: SITE_URL

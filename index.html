@@ -33,7 +33,7 @@
     "alternateName": ["Adi Padilah", "AdiPadilah"],
     "url": "https://adipadilah.github.io/",
     "image": "https://adipadilah.github.io/assets/img/adi-padilah-profile.jpg",
-    "email": "mailto:ppadilah608@gmail.com",
+    "email": "mailto:incheon688@gmail.com",
     "jobTitle": "Game Developer & Web Developer",
     "address": {
       "@type": "PostalAddress",
@@ -104,16 +104,19 @@
         <div
           class="portrait-stage"
           id="portraitStage"
-          data-preview-src="assets/img/adi-padilah-profile.jpg"
-          data-preview-title="Adi Padilah A — Game &amp; Web Developer"
-          title="Scroll atau arahkan kursor untuk efek morph"
+          title="Arahkan kursor atau klik untuk efek hapus"
         >
           <div class="portrait-aura"></div>
-          <div class="portrait-cutout-wrap">
-            <img class="portrait-img" src="assets/img/adi-portrait-base.png" alt="Adi Padilah A" />
-            <img class="portrait-img portrait-hero-layer" src="assets/img/adi-portrait-hero.png" alt="" aria-hidden="true" />
-          </div>
-          <div class="portrait-scan-glow"></div>
+          <canvas
+            class="portrait-canvas"
+            id="portraitCanvas"
+            width="768"
+            height="1024"
+            role="img"
+            aria-label="Foto Adi Padilah A — arahkan kursor untuk efek hapus"
+          ></canvas>
+          <div class="portrait-eraser-cursor" id="portraitCursor" aria-hidden="true"></div>
+          <div class="portrait-hint">Arahkan kursor / klik untuk hapus</div>
         </div>
 
         <div class="about-right reveal-el">
@@ -268,7 +271,7 @@
                   <label for="senderMessage">Pesan Anda</label>
                   <textarea class="form-control" id="senderMessage" placeholder="Tulis pesan Anda di sini..." required></textarea>
                 </div>
-                <button type="submit" class="btn-pill btn-blue" style="width:100%;">Kirim via Email (ppadilah608@gmail.com)</button>
+                <button type="submit" class="btn-pill btn-blue" style="width:100%;">Kirim via Email (incheon688@gmail.com)</button>
               </form>
             </div>
 
@@ -295,12 +298,12 @@
                   </div>
                   <span>&#8599;</span>
                 </a>
-                <a class="find-me-row" href="mailto:ppadilah608@gmail.com">
+                <a class="find-me-row" href="mailto:incheon688@gmail.com">
                   <div class="find-me-left">
                     <span class="find-me-icon">@</span>
                     <div>
                       <div class="find-me-title">Email Langsung</div>
-                      <div class="find-me-handle">ppadilah608@gmail.com</div>
+                      <div class="find-me-handle">incheon688@gmail.com</div>
                     </div>
                   </div>
                   <span>&#8599;</span>
@@ -357,7 +360,7 @@
           <div>
             <h2 style="margin:0;font-size:1.45rem;color:#0f172a;">ADI PADILAH A</h2>
             <div style="color:#005ad4;font-weight:700;font-size:0.95rem;">Game Developer (Unity) &amp; Web Developer (Laravel)</div>
-            <div style="font-size:0.84rem;color:#475569;margin-top:4px;">Padaherang, Kab. Pangandaran, Jawa Barat • ppadilah608@gmail.com • github.com/AdiPadilah</div>
+            <div style="font-size:0.84rem;color:#475569;margin-top:4px;">Padaherang, Kab. Pangandaran, Jawa Barat • incheon688@gmail.com • github.com/AdiPadilah</div>
           </div>
           <img src="assets/img/adi-padilah-profile.jpg" alt="Adi Padilah A" style="width:76px;height:86px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid #cbd5e1;" />
         </div>

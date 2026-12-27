@@ -160,27 +160,246 @@
   var heroWelcome = document.getElementById('heroWelcome');
   var giantPortfolio = document.getElementById('giantPortfolio');
   var portfolioBand = document.getElementById('portfolio');
-  var aboutSection = document.getElementById('about');
   var portraitStage = document.getElementById('portraitStage');
-  var isPortraitHovered = false;
+  var portraitCanvas = document.getElementById('portraitCanvas');
+  var portraitCursor = document.getElementById('portraitCursor');
 
-  if (portraitStage) {
-    portraitStage.addEventListener('mouseenter', function () {
-      isPortraitHovered = true;
-      portraitStage.classList.add('is-hovering');
-    });
-    portraitStage.addEventListener('mouseleave', function () {
-      isPortraitHovered = false;
-      portraitStage.classList.remove('is-hovering');
-      updateScrollEffects();
-    });
-    portraitStage.addEventListener('mousemove', function (e) {
+  // Interactive HTML5 Canvas Cursor-Eraser Reveal (matches reference video wipe/brush reveal)
+  if (portraitStage && portraitCanvas && portraitCanvas.getContext) {
+    var CW = 768;
+    var CH = 1024;
+    var ctx = portraitCanvas.getContext('2d');
+
+    var maskCanvas = document.createElement('canvas');
+    maskCanvas.width = CW;
+    maskCanvas.height = CH;
+    var maskCtx = maskCanvas.getContext('2d');
+
+    var baseBuf = document.createElement('canvas');
+    baseBuf.width = CW;
+    baseBuf.height = CH;
+    var baseCtx = baseBuf.getContext('2d');
+
+    var heroBuf = document.createElement('canvas');
+    heroBuf.width = CW;
+    heroBuf.height = CH;
+    var heroCtx = heroBuf.getContext('2d');
+
+    var fadeGrad = ctx.createLinearGradient(0, CH * 0.84, 0, CH);
+    fadeGrad.addColorStop(0, 'rgba(0,0,0,1)');
+    fadeGrad.addColorStop(1, 'rgba(0,0,0,0)');
+
+    var baseImg = new Image();
+    var heroImg = new Image();
+    var baseReady = false;
+    var heroReady = false;
+
+    var stamps = [];
+    var HOLD_MS = 1450;
+    var FADE_MS = 850;
+    var BRUSH_R = 96;
+    var rafId = null;
+    var lastPt = null;
+    var hoverPt = null;
+    var isHovering = false;
+    var lastStayStamp = 0;
+
+    function addStamp(x, y, r, now, holdMs) {
+      stamps.push({ x: x, y: y, r: r || BRUSH_R, born: now, hold: holdMs || HOLD_MS });
+      if (stamps.length > 280) stamps.splice(0, stamps.length - 280);
+      scheduleFrame();
+    }
+
+    function addStroke(x1, y1, x2, y2, now) {
+      var dx = x2 - x1;
+      var dy = y2 - y1;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      var steps = Math.max(1, Math.ceil(dist / 16));
+      for (var i = 1; i <= steps; i++) {
+        var t = i / steps;
+        addStamp(x1 + dx * t, y1 + dy * t, BRUSH_R, now, HOLD_MS);
+      }
+    }
+
+    function drawStaticBase() {
+      ctx.clearRect(0, 0, CW, CH);
+      if (baseReady) {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.drawImage(baseImg, 0, 0, CW, CH);
+        // Apply soft bottom fade so suit melts cleanly into #070b14
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, CW, CH * 0.84);
+        ctx.fillStyle = fadeGrad;
+        ctx.fillRect(0, CH * 0.84, CW, CH * 0.16);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    }
+
+    function renderFrame(now) {
+      rafId = null;
+      if (!baseReady) return;
+
+      // Refresh stationary cursor stamp while hovering so spot under cursor stays cleanly erased
+      if (isHovering && hoverPt && now - lastStayStamp > 90) {
+        stamps.push({ x: hoverPt.x, y: hoverPt.y, r: BRUSH_R, born: now, hold: HOLD_MS });
+        lastStayStamp = now;
+      }
+
+      // Prune expired eraser stamps
+      var alive = [];
+      for (var i = 0; i < stamps.length; i++) {
+        var s = stamps[i];
+        var age = now - s.born;
+        if (age < s.hold + FADE_MS) alive.push(s);
+      }
+      stamps = alive;
+
+      if (!heroReady || stamps.length === 0) {
+        drawStaticBase();
+        if (isHovering && hoverPt) scheduleFrame();
+        return;
+      }
+
+      // 1. Build soft radial eraser mask from active cursor trail
+      maskCtx.clearRect(0, 0, CW, CH);
+      maskCtx.globalCompositeOperation = 'source-over';
+      for (var j = 0; j < stamps.length; j++) {
+        var st = stamps[j];
+        var ageMs = now - st.born;
+        var alpha = 1;
+        if (ageMs > st.hold) {
+          var t = Math.min(1, (ageMs - st.hold) / FADE_MS);
+          alpha = 1 - t * t * (3 - 2 * t); // smoothstep heal
+        }
+        if (alpha <= 0.01) continue;
+        var rg = maskCtx.createRadialGradient(st.x, st.y, st.r * 0.25, st.x, st.y, st.r);
+        rg.addColorStop(0, 'rgba(0,0,0,' + alpha.toFixed(3) + ')');
+        rg.addColorStop(0.68, 'rgba(0,0,0,' + (alpha * 0.92).toFixed(3) + ')');
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        maskCtx.fillStyle = rg;
+        maskCtx.beginPath();
+        maskCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        maskCtx.fill();
+      }
+
+      // 2. Erase Adi's base photo wherever the cursor passed
+      baseCtx.clearRect(0, 0, CW, CH);
+      baseCtx.globalCompositeOperation = 'source-over';
+      baseCtx.drawImage(baseImg, 0, 0, CW, CH);
+      baseCtx.globalCompositeOperation = 'destination-out';
+      baseCtx.drawImage(maskCanvas, 0, 0);
+
+      // 3. Reveal cleaned horned anime alter-ego ONLY inside those erased brush strokes
+      heroCtx.clearRect(0, 0, CW, CH);
+      heroCtx.globalCompositeOperation = 'source-over';
+      heroCtx.drawImage(heroImg, 0, 0, CW, CH);
+      heroCtx.globalCompositeOperation = 'destination-in';
+      heroCtx.drawImage(maskCanvas, 0, 0);
+
+      // 4. Composite onto display canvas + smooth bottom fade
+      ctx.clearRect(0, 0, CW, CH);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(baseBuf, 0, 0);
+      ctx.drawImage(heroBuf, 0, 0);
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, CW, CH * 0.84);
+      ctx.fillStyle = fadeGrad;
+      ctx.fillRect(0, CH * 0.84, CW, CH * 0.16);
+      ctx.globalCompositeOperation = 'source-over';
+
+      scheduleFrame();
+    }
+
+    function scheduleFrame() {
+      if (!rafId) rafId = window.requestAnimationFrame(renderFrame);
+    }
+
+    function clientToCanvas(clientX, clientY) {
       var rect = portraitStage.getBoundingClientRect();
-      var pct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-      portraitStage.style.setProperty('--scan', pct.toFixed(1) + '%');
-      portraitStage.style.setProperty('--aura-strength', '0.95');
-      portraitStage.style.setProperty('--hero-opacity', '1');
+      return {
+        x: ((clientX - rect.left) / rect.width) * CW,
+        y: ((clientY - rect.top) / rect.height) * CH,
+        rx: clientX - rect.left,
+        ry: clientY - rect.top
+      };
+    }
+
+    portraitStage.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'touch') return;
+      isHovering = true;
+      portraitStage.classList.add('is-erasing', 'has-interacted');
+      var pt = clientToCanvas(e.clientX, e.clientY);
+      hoverPt = { x: pt.x, y: pt.y };
+      lastPt = { x: pt.x, y: pt.y };
+      if (portraitCursor) {
+        portraitCursor.style.left = pt.rx + 'px';
+        portraitCursor.style.top = pt.ry + 'px';
+      }
+      var now = performance.now();
+      lastStayStamp = now;
+      addStamp(pt.x, pt.y, BRUSH_R, now, HOLD_MS);
     });
+
+    portraitStage.addEventListener('pointermove', function (e) {
+      var pt = clientToCanvas(e.clientX, e.clientY);
+      if (e.pointerType !== 'touch') {
+        isHovering = true;
+        portraitStage.classList.add('is-erasing', 'has-interacted');
+        if (portraitCursor) {
+          portraitCursor.style.left = pt.rx + 'px';
+          portraitCursor.style.top = pt.ry + 'px';
+        }
+      }
+      var now = performance.now();
+      hoverPt = { x: pt.x, y: pt.y };
+      lastStayStamp = now;
+      if (lastPt) {
+        addStroke(lastPt.x, lastPt.y, pt.x, pt.y, now);
+      } else {
+        addStamp(pt.x, pt.y, BRUSH_R, now, HOLD_MS);
+      }
+      lastPt = { x: pt.x, y: pt.y };
+    });
+
+    portraitStage.addEventListener('pointerleave', function () {
+      isHovering = false;
+      hoverPt = null;
+      lastPt = null;
+      portraitStage.classList.remove('is-erasing');
+    });
+
+    // Click / Tap triggers a smooth top-to-bottom eraser sweep across the whole portrait (great for mobile!)
+    portraitStage.addEventListener('click', function () {
+      portraitStage.classList.add('has-interacted');
+      var start = performance.now();
+      var rows = 9;
+      var cols = 5;
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          var sx = (c / (cols - 1)) * CW;
+          var sy = (r / (rows - 1)) * CH * 0.92;
+          var delay = r * 75 + (r % 2 === 0 ? c : cols - 1 - c) * 18;
+          (function (px, py, d) {
+            setTimeout(function () {
+              addStamp(px, py, 145, performance.now(), 1600);
+            }, d);
+          })(sx, sy, delay);
+        }
+      }
+      void start;
+    });
+
+    baseImg.onload = function () {
+      baseReady = true;
+      drawStaticBase();
+    };
+    heroImg.onload = function () {
+      heroReady = true;
+    };
+    baseImg.src = 'assets/img/adi-portrait-base.png';
+    heroImg.src = 'assets/img/adi-portrait-hero.png';
   }
 
   function positionNavPill(activeLink) {
@@ -226,21 +445,6 @@
         var gScale = 0.94 + Math.max(0, Math.min(progress, 1)) * 0.09;
         giantPortfolio.style.transform = 'scale(' + gScale.toFixed(3) + ')';
       }
-    }
-
-    // Video-matched Scroll-Driven Hero Alter-Ego Morph over About Me Portrait
-    if (portraitStage && !isPortraitHovered) {
-      var pRect = portraitStage.getBoundingClientRect();
-      var vHeight = window.innerHeight || 800;
-      // Map vertical viewport travel of portrait (entering bottom -> exiting top) to scan sweep -10%..125%
-      var travel = (vHeight - pRect.top) / (vHeight + pRect.height);
-      var clamped = Math.max(0, Math.min(1, travel));
-      var scanPct = -10 + clamped * 138;
-      // Peak aura when sweep passes across head & chest (travel ~0.22..0.82)
-      var bell = Math.sin(Math.min(1, Math.max(0, (clamped - 0.08) / 0.84)) * Math.PI);
-      portraitStage.style.setProperty('--scan', scanPct.toFixed(1) + '%');
-      portraitStage.style.setProperty('--hero-opacity', (0.25 + bell * 0.75).toFixed(2));
-      portraitStage.style.setProperty('--aura-strength', (0.15 + bell * 0.8).toFixed(2));
     }
 
     if (floatingNav && portfolioBand) {
