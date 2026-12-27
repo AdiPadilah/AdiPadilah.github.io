@@ -160,6 +160,11 @@
   var heroWelcome = document.getElementById('heroWelcome');
   var giantPortfolio = document.getElementById('giantPortfolio');
   var portfolioBand = document.getElementById('portfolio');
+  var portraitStage = document.getElementById('portraitStage');
+  var portraitCanvas = document.getElementById('portraitCanvas');
+  var portraitHint = document.getElementById('portraitHint');
+  var modeBtns = document.querySelectorAll('#portraitModeBar .pmode-btn');
+
   // 3-Mode Cinematic Portrait Reveal Engine (Energy-Burn Mask + Sparks + Symmetric Split + Awakening Sweep):
   // 1) "liquid" — Organic jagged ink-burn portal following cursor with glowing crimson rim & rising sparks
   // 2) "split"  — Glowing energy slash divider proving exact symmetrical eye/nose/chin alignment (Adi | Dokja)
@@ -711,8 +716,8 @@
     heroImg.onload = function () {
       heroReady = true;
     };
-    baseImg.src = 'assets/img/adi-portrait-base.png?v=7';
-    heroImg.src = 'assets/img/adi-portrait-hero.png?v=7';
+    baseImg.src = 'assets/img/adi-portrait-base.png?v=8';
+    heroImg.src = 'assets/img/adi-portrait-hero.png?v=8';
     if (baseImg.complete && baseImg.naturalWidth > 0) {
       baseReady = true;
       drawStaticBase();
@@ -844,6 +849,15 @@
   var revealTargets = Array.prototype.slice.call(
     document.querySelectorAll('.reveal-el, #educationList, #experienceList, .highlights-deck-section')
   );
+  function revealInViewport() {
+    var vh = window.innerHeight || 800;
+    revealTargets.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < vh * 1.05 && rect.bottom > -40) {
+        el.classList.add('is-visible');
+      }
+    });
+  }
   if ('IntersectionObserver' in window && revealTargets.length) {
     revealTargets.forEach(function (el) {
       if (!el.classList.contains('reveal-el')) el.classList.add('reveal-el');
@@ -857,11 +871,14 @@
           }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.04, rootMargin: '0px 0px -10px 0px' }
     );
     revealTargets.forEach(function (el) {
       io.observe(el);
     });
+    window.addEventListener('scroll', revealInViewport, { passive: true });
+    window.addEventListener('load', revealInViewport);
+    revealInViewport();
   } else {
     revealTargets.forEach(function (el) {
       el.classList.add('is-visible');
