@@ -50,37 +50,43 @@
       org: 'Teknik Sipil · Universitas Siliwangi (PKL)',
       role: 'Web Developer — Website Jurusan Teknik Sipil UNSIL',
       period: '2026 – Sekarang',
-      meta: 'PKL • Laravel 12, Filament 5, PHP 8.2 • Kolaborasi Tim (Dalam Pengembangan)'
+      meta: 'PKL • Laravel 12, Filament 5, PHP 8.2 • Kolaborasi Tim (Dalam Pengembangan)',
+      logo: 'assets/img/logos/unsil.png'
     },
     {
       org: 'Dicoding Indonesia',
       role: 'Sertifikat Industri — Junior Software Engineer (Kompeten)',
       period: 'Okt 2026',
-      meta: 'SKKNI Bidang Programmer • ID: DCD-SMK/2026/X/107'
+      meta: 'SKKNI Bidang Programmer • ID: DCD-SMK/2026/X/107',
+      logo: 'assets/img/logos/dicoding.png'
     },
     {
       org: 'Braindicator Indonesia · FOSPAN 2026',
       role: 'Peraih Medali Emas — Pendidikan Pancasila (Predikat A+)',
       period: 'Apr 2026',
-      meta: 'Kompetisi Tingkat Nasional (SMA/MA/SMK)'
+      meta: 'Kompetisi Tingkat Nasional (SMA/MA/SMK)',
+      logo: 'assets/img/logos/braindicator.png'
     },
     {
       org: 'Senopati Academy · Polri · Kemendikdasmen',
       role: 'Program Paham AI — Literasi Kecerdasan Artifisial',
       period: 'Agu 2026',
-      meta: 'Sertifikat Kompetensi • Nilai Akhir: 95'
+      meta: 'Sertifikat Kompetensi • Nilai Akhir: 95',
+      logo: 'assets/img/logos/senopati.png'
     },
     {
       org: 'Proyek Indie Game Unity',
       role: 'Game Developer — Born After the End (BATH)',
       period: '2026',
-      meta: 'Unity, C#, Hero & Skill Mechanics, UI'
+      meta: 'Unity, C#, Hero & Skill Mechanics, UI',
+      logo: 'assets/img/logos/unity.png'
     },
     {
       org: 'Proyek Mandiri UI/UX',
       role: 'UI/UX Designer — Prototipe Aplikasi Litera',
       period: '2026',
-      meta: 'Figma Wireframe & Interactive Prototype'
+      meta: 'Figma Wireframe & Interactive Prototype',
+      logo: 'assets/img/logos/figma.png'
     }
   ];
 
