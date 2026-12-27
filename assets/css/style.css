@@ -411,38 +411,10 @@ a {
   mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
 }
 
-.portrait-mode-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(10px);
-}
-
-.pmode-btn {
-  border: none;
-  background: transparent;
-  color: rgba(203, 213, 225, 0.86);
-  font-family: inherit;
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 5px 13px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.pmode-btn:hover {
-  color: #ffffff;
-}
-
-.pmode-btn.active {
-  background: linear-gradient(135deg, #ef4444, #b91c1c);
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+.portrait-stage:focus-visible {
+  outline: 2px solid rgba(239, 68, 68, 0.7);
+  outline-offset: 6px;
+  border-radius: 18px;
 }
 
 /* Smooth Video-Style Scroll Reveal Classes */

@@ -162,11 +162,10 @@
   var portfolioBand = document.getElementById('portfolio');
   var portraitStage = document.getElementById('portraitStage');
   var portraitCanvas = document.getElementById('portraitCanvas');
-  var modeBtns = document.querySelectorAll('#portraitModeBar .pmode-btn');
 
-  // 2-Mode Cinematic Portrait Reveal Engine (Energy-Burn Mask + Sparks + Awakening Sweep):
-  // 1) "liquid" — Organic jagged ink-burn portal following cursor with glowing crimson rim & rising sparks
-  // 2) "full"   — Dramatic full curved energy-wave sweep transforming Adi into horned Kim Dokja
+  // Cinematic Portrait Reveal Engine (no bottom toggle bar):
+  // - Hover (Adi mode): Organic jagged ink-burn portal following cursor with glowing crimson rim & rising sparks
+  // - Click / Tap: Smooth curved energy-wave sweep toggles full Kim Dokja <-> Adi (click once = Dokja, click again = Adi)
   if (portraitStage && portraitCanvas && portraitCanvas.getContext) {
     var CW = 768;
     var CH = 1024;
@@ -214,7 +213,7 @@
     var springPt = null;
     var prevSpringPt = null;
     var fullProgress = 0;
-    var fullTarget = 1;
+    var fullTarget = 0;
     var lastSparkTime = 0;
 
     function spawnSparks(x, y, count, spread, biasUp) {
@@ -402,7 +401,21 @@
 
       updateAndDrawSparks(dt);
       portraitStage.classList.add('canvas-ready');
-      if (Math.abs(fullTarget - fullProgress) > 0.003 || sparks.length > 0) scheduleFrame();
+      if (Math.abs(fullTarget - fullProgress) > 0.003 || sparks.length > 0) {
+        scheduleFrame();
+      } else if (fullTarget === 0) {
+        // Sweep back to Adi completed: restore clean hover brush mode
+        fullProgress = 0;
+        mode = 'liquid';
+        portraitStage.setAttribute('data-mode', 'liquid');
+        portraitStage.setAttribute('aria-pressed', 'false');
+        stamps = [];
+        sparks = [];
+        targetPt = null;
+        springPt = null;
+        prevSpringPt = null;
+        drawStaticBase();
+      }
     }
 
     var lastFrameNow = performance.now();
@@ -518,34 +531,27 @@
       };
     }
 
-    function setMode(nextMode) {
-      mode = nextMode;
-      portraitStage.setAttribute('data-mode', nextMode);
-      modeBtns.forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-pmode') === nextMode);
-      });
+    function toggleDokja() {
       stamps = [];
-      sparks = [];
-      if (nextMode === 'liquid') {
-        drawStaticBase();
-      } else if (nextMode === 'full') {
+      if (mode !== 'full') {
+        mode = 'full';
         fullProgress = 0;
         fullTarget = 1;
-        scheduleFrame();
+        portraitStage.setAttribute('data-mode', 'full');
+        portraitStage.setAttribute('aria-pressed', 'true');
+      } else {
+        fullTarget = fullTarget > 0.5 ? 0 : 1;
+        portraitStage.setAttribute('aria-pressed', fullTarget > 0.5 ? 'true' : 'false');
       }
+      targetPt = null;
+      springPt = null;
+      prevSpringPt = null;
+      scheduleFrame();
     }
 
-    // Prevent accidental text selection when clicking/dragging on the portrait stage or buttons
+    // Prevent accidental text selection when clicking/dragging on the portrait stage
     portraitStage.addEventListener('pointerdown', function (e) {
       e.preventDefault();
-    });
-    modeBtns.forEach(function (btn) {
-      btn.addEventListener('pointerdown', function (e) {
-        e.preventDefault();
-      });
-      btn.addEventListener('click', function () {
-        setMode(btn.getAttribute('data-pmode'));
-      });
     });
 
     portraitStage.addEventListener('pointerenter', function (e) {
@@ -584,27 +590,11 @@
       portraitStage.classList.remove('is-erasing');
     });
 
-    portraitStage.addEventListener('click', function () {
-      if (mode === 'full') {
-        fullTarget = fullTarget > 0.5 ? 0 : 1;
-        scheduleFrame();
-        return;
-      }
-      // Liquid click: cinematic diagonal energy sweep revealing full Kim Dokja + sparks
-      var rows = 8;
-      var cols = 4;
-      for (var r = 0; r < rows; r++) {
-        for (var c = 0; c < cols; c++) {
-          var sx = (c / (cols - 1)) * CW;
-          var sy = (r / (rows - 1)) * CH * 0.94;
-          var delay = r * 68 + c * 22;
-          (function (px, py, d) {
-            setTimeout(function () {
-              spawnSparks(px, py, 2, 40, 2.2);
-              addBlob(px, py, 170, performance.now(), 1950);
-            }, d);
-          })(sx, sy, delay);
-        }
+    portraitStage.addEventListener('click', toggleDokja);
+    portraitStage.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleDokja();
       }
     });
 
