@@ -398,8 +398,8 @@
     heroImg.onload = function () {
       heroReady = true;
     };
-    baseImg.src = 'assets/img/adi-portrait-base.png';
-    heroImg.src = 'assets/img/adi-portrait-hero.png';
+    baseImg.src = 'assets/img/adi-portrait-base.png?v=2';
+    heroImg.src = 'assets/img/adi-portrait-hero.png?v=2';
   }
 
   function positionNavPill(activeLink) {
