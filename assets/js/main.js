@@ -156,9 +156,24 @@
   var floatingNav = document.getElementById('floatingNav');
   var navPillBg = document.getElementById('navPillBg');
   var navMascot = document.getElementById('navMascot');
+  var heroSection = document.getElementById('home');
   var heroParallaxImg = document.getElementById('heroParallaxImg');
   var heroWelcome = document.getElementById('heroWelcome');
   var giantPortfolio = document.getElementById('giantPortfolio');
+
+  if (heroSection) {
+    function toggleHeroSunrise() {
+      var revealed = heroSection.classList.toggle('is-revealed');
+      heroSection.setAttribute('aria-pressed', revealed ? 'true' : 'false');
+    }
+    heroSection.addEventListener('click', toggleHeroSunrise);
+    heroSection.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleHeroSunrise();
+      }
+    });
+  }
   var portfolioBand = document.getElementById('portfolio');
   var portraitStage = document.getElementById('portraitStage');
   var portraitCanvas = document.getElementById('portraitCanvas');

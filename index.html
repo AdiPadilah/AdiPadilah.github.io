@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=18" />
+  <link rel="stylesheet" href="assets/css/style.css?v=19" />
 
   <script type="application/ld+json">
   {
@@ -77,9 +77,40 @@
     </nav>
   </div>
 
-  <!-- 1. Fullscreen Parallax Mountain Hero Intro -->
-  <section class="hero-intro" id="home">
-    <img class="hero-bg-img" id="heroParallaxImg" src="assets/img/hero-mountain.jpg" alt="Pemandangan pegunungan saat fajar" />
+  <!-- 1. Fullscreen Parallax Mountain Hero Intro (empty on load; click reveals half-sunrise & title) -->
+  <section class="hero-intro" id="home" role="button" tabindex="0" aria-pressed="false" aria-label="Klik latar gunung untuk memunculkan matahari terbit dan sambutan">
+    <svg class="hero-scene-svg" id="heroParallaxImg" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="sunriseHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.92" />
+          <stop offset="28%" stop-color="#ffb85c" stop-opacity="0.62" />
+          <stop offset="58%" stop-color="#f97316" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="sunDiscGrad" cx="50%" cy="42%" r="54%">
+          <stop offset="0%" stop-color="#fffdf2" />
+          <stop offset="55%" stop-color="#ffe799" />
+          <stop offset="88%" stop-color="#ffb347" />
+          <stop offset="100%" stop-color="#f97316" stop-opacity="0.85" />
+        </radialGradient>
+        <radialGradient id="skyWarmWash" cx="58.4%" cy="38.5%" r="56%">
+          <stop offset="0%" stop-color="#ffbe6b" stop-opacity="0.48" />
+          <stop offset="42%" stop-color="#f59e0b" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#070b14" stop-opacity="0" />
+        </radialGradient>
+        <filter id="sunGlowBlur" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="8" />
+        </filter>
+      </defs>
+      <image class="hero-base-layer" href="assets/img/hero-mountain.jpg" width="1344" height="756" />
+      <rect class="hero-sky-warm" width="1344" height="756" fill="url(#skyWarmWash)" />
+      <g class="hero-sunrise-group">
+        <circle cx="785" cy="292" r="320" fill="url(#sunriseHalo)" />
+        <circle cx="785" cy="292" r="80" fill="#ffb84d" opacity="0.52" filter="url(#sunGlowBlur)" />
+        <circle cx="785" cy="292" r="68" fill="url(#sunDiscGrad)" />
+      </g>
+      <image class="hero-fg-layer" href="assets/img/hero-mountain-fg.png?v=19" width="1344" height="756" />
+    </svg>
     <div class="hero-vignette"></div>
     <div class="hero-welcome-wrap" id="heroWelcome">
       <h1 class="hero-welcome-title">WELCOME TO MY<br />PORTFOLIO</h1>
@@ -388,7 +419,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=18"></script>
-  <script src="assets/js/main.js?v=18"></script>
+  <script src="assets/js/data.js?v=19"></script>
+  <script src="assets/js/main.js?v=19"></script>
 </body>
 </html>
