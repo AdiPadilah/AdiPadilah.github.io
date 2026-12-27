@@ -1617,6 +1617,61 @@ a {
   font-family: 'JetBrains Mono', monospace;
 }
 
+a.folder-card {
+  display: block;
+  text-decoration: none;
+}
+
+/* Dark Footer (Home page ends cleanly right below 3 glass folders) */
+.dark-footer {
+  background-color: var(--bg-dark);
+  background-image: var(--topo-dark);
+  background-size: 460px 460px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 26px 0 36px;
+  color: #94a3b8;
+  font-size: 0.84rem;
+}
+
+/* Standalone Light Subpages (portfolio.html & contact.html) */
+body.page-light-body {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.subpage-main {
+  flex: 1;
+  padding: 122px 0 88px;
+}
+
+.subpage-header {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.subpage-title {
+  margin: 0;
+  font-size: clamp(2.6rem, 7vw, 4.9rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+  color: #0f172a;
+}
+
+.subpage-sub {
+  margin: 12px auto 0;
+  max-width: 600px;
+  font-size: 0.96rem;
+  color: #475569;
+}
+
+.contact-section.subpage-contact {
+  padding-top: 12px;
+}
+
 /* Light Footer */
 .light-footer {
   background: #f8fafc;

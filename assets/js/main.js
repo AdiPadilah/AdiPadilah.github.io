@@ -571,7 +571,7 @@
     if (!floatingNav || !navPillBg || !activeLink) return;
     var left = activeLink.offsetLeft;
     var width = activeLink.offsetWidth;
-    var sec = activeLink.getAttribute('data-section');
+    var sec = activeLink.getAttribute('data-section') || activeLink.getAttribute('href') || '';
     navPillBg.style.width = width + 'px';
     navPillBg.style.transform = 'translateX(' + (left - 6) + 'px)';
     if (navMascot) {
@@ -579,7 +579,6 @@
       navMascot.style.transform = 'translateX(' + mascotX + 'px)';
       if (lastActiveSection && lastActiveSection !== sec) {
         navMascot.classList.remove('is-hopping');
-        // Force reflow to restart hop animation smoothly
         void navMascot.offsetWidth;
         navMascot.classList.add('is-hopping');
       }
@@ -587,6 +586,7 @@
     lastActiveSection = sec;
   }
 
+  var activeStaticNav = floatingNav ? floatingNav.querySelector('a.active') : null;
   var navItems = floatingNav ? Array.prototype.slice.call(floatingNav.querySelectorAll('a[data-section]')) : [];
   var sections = navItems
     .map(function (a) {
@@ -694,6 +694,8 @@
         a.classList.toggle('active', isMatch);
         if (isMatch) positionNavPill(a);
       });
+    } else if (activeStaticNav) {
+      positionNavPill(activeStaticNav);
     }
   }
 
@@ -1004,7 +1006,15 @@
   }
 
   if (carouselEl) {
-    renderPortfolioTab('projects');
+    function getHashTab() {
+      var h = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (h === 'certificates' || h === 'awards' || h === 'projects') return h;
+      return 'projects';
+    }
+    renderPortfolioTab(getHashTab());
+    window.addEventListener('hashchange', function () {
+      renderPortfolioTab(getHashTab());
+    });
     window.addEventListener('resize', function () {
       var curBtn = document.querySelector('#portfolioTabs .ptab-btn.active');
       if (curBtn) positionTabPill(curBtn);
@@ -1017,16 +1027,11 @@
     }
     tabBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        renderPortfolioTab(btn.getAttribute('data-tab'));
-      });
-    });
-
-    document.querySelectorAll('[data-jump-tab]').forEach(function (folderBtn) {
-      folderBtn.addEventListener('click', function () {
-        var targetTab = folderBtn.getAttribute('data-jump-tab');
-        renderPortfolioTab(targetTab);
-        var targetSec = document.getElementById('portfolio');
-        if (targetSec) targetSec.scrollIntoView({ behavior: 'smooth' });
+        var nextTab = btn.getAttribute('data-tab');
+        renderPortfolioTab(nextTab);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#' + nextTab);
+        }
       });
     });
 

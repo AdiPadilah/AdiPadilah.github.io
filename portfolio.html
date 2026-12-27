@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Adi Padilah A</title>
+  <meta name="description" content="Kumpulan 10 proyek web &amp; game Unity, 9 sertifikat kompetensi (Dicoding &amp; Senopati AI), serta Medali Emas FOSPAN 2026 milik Adi Padilah A — SMKN 1 Padaherang." />
+  <meta name="author" content="Adi Padilah A" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://adipadilah.github.io/portfolio.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Portfolio — Adi Padilah A" />
+  <meta property="og:description" content="10 Proyek, 9 Sertifikat Terverifikasi, dan Penghargaan Nasional FOSPAN 2026." />
+  <meta property="og:url" content="https://adipadilah.github.io/portfolio.html" />
+  <meta property="og:image" content="https://adipadilah.github.io/assets/img/adi-padilah-profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Portfolio — Adi Padilah A" />
+  <meta name="twitter:image" content="https://adipadilah.github.io/assets/img/adi-padilah-profile.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=31" />
+</head>
+<body class="page-light-body" data-page="portfolio">
+  <!-- Sticky Floating Pill Nav (Light Mode) -->
+  <div class="floating-nav-wrap">
+    <nav class="floating-nav is-light" id="floatingNav" aria-label="Navigasi utama">
+      <div class="nav-pill-bg" id="navPillBg"></div>
+      <div class="nav-mascot" id="navMascot" aria-hidden="true">
+        <svg viewBox="0 0 44 32" fill="none">
+          <path d="M9 27 C9 12, 13.5 4, 22 4 C30.5 4, 35 12, 35 27 Z" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle class="mascot-eye" cx="17.5" cy="15.5" r="2.6" fill="#0f172a"/>
+          <circle class="mascot-eye" cx="26.5" cy="15.5" r="2.6" fill="#0f172a"/>
+          <circle cx="18.3" cy="14.6" r="0.8" fill="#FFFFFF"/>
+          <circle cx="27.3" cy="14.6" r="0.8" fill="#FFFFFF"/>
+          <path d="M19.5 20.5 Q22 22.8 24.5 20.5" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <ellipse cx="7.5" cy="25.5" rx="3.4" ry="2.8" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.5"/>
+          <ellipse cx="36.5" cy="25.5" rx="3.4" ry="2.8" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="portfolio.html" class="active">Portfolio</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <main class="light-world subpage-main">
+    <div class="container subpage-header reveal-el is-visible">
+      <h1 class="subpage-title">PORTOFOLIO</h1>
+      <p class="subpage-sub">Kumpulan proyek web &amp; game Unity, sertifikasi kompetensi, serta penghargaan nasional.</p>
+    </div>
+
+    <div class="container">
+      <div class="portfolio-tabs-wrap reveal-el is-visible">
+        <div class="portfolio-tabs" id="portfolioTabs" role="tablist">
+          <div class="ptab-pill-bg" id="ptabPillBg" aria-hidden="true"></div>
+          <button type="button" class="ptab-btn active" data-tab="projects" role="tab">Projects</button>
+          <button type="button" class="ptab-btn" data-tab="certificates" role="tab">Certificates</button>
+          <button type="button" class="ptab-btn" data-tab="awards" role="tab">Awards</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-bleed">
+      <div class="carousel-shell">
+        <button type="button" class="carousel-arrow prev" id="carouselPrev" aria-label="Geser ke kiri">&lsaquo;</button>
+        <div class="carousel-track" id="portfolioCarousel"></div>
+        <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="Geser ke kanan">&rsaquo;</button>
+      </div>
+    </div>
+
+    <!-- Scroll-Choreographed Scattered Certificates Burst (certificates only) -->
+    <div class="highlights-deck-section" id="highlightsDeck">
+      <div class="highlights-deck-caption">Sorotan Sertifikasi Terverifikasi (Klik untuk Perbesar)</div>
+      <div class="fan-deck" id="fanDeck">
+        <div class="fan-card" role="button" tabindex="0" data-cert-slug="fospan-2026">
+          <img src="assets/cert/piagam-fospan-2026.jpg" alt="Piagam Medali Emas FOSPAN 2026" />
+          <div class="fan-card-label">Medali Emas FOSPAN</div>
+        </div>
+        <div class="fan-card" role="button" tabindex="0" data-cert-slug="dicoding-dasar-pemrograman-web">
+          <img src="assets/cert/dicoding-dasar-pemrograman-web.jpg" alt="Sertifikat Belajar Dasar Pemrograman Web" />
+          <div class="fan-card-label">Pemrograman Web</div>
+        </div>
+        <div class="fan-card" role="button" tabindex="0" data-cert-slug="junior-software-engineer">
+          <img src="assets/cert/dicoding-junior-software-engineer.jpg" alt="Sertifikat Industri Junior Software Engineer" />
+          <div class="fan-card-label">Junior Software Engineer</div>
+        </div>
+        <div class="fan-card" role="button" tabindex="0" data-cert-slug="dicoding-prinsip-solid">
+          <img src="assets/cert/dicoding-prinsip-solid.jpg" alt="Sertifikat Belajar Prinsip Pemrograman SOLID" />
+          <div class="fan-card-label">Prinsip SOLID</div>
+        </div>
+        <div class="fan-card" role="button" tabindex="0" data-cert-slug="paham-ai">
+          <img src="assets/cert/senopati-paham-ai.jpg" alt="Sertifikat Program Paham AI" />
+          <div class="fan-card-label">Paham AI (Nilai 95)</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="light-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Adi Padilah A. All Rights Reserved.</span>
+      <span>SMKN 1 Padaherang (PPLG)</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Preview / Project & Certificate Details Modal -->
+  <div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-bar">
+        <div class="modal-title" id="modalTitle">Pratinjau</div>
+        <button type="button" class="modal-close" id="modalClose">Tutup</button>
+      </div>
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-body-pad" id="modalExtra" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js?v=31"></script>
+  <script src="assets/js/main.js?v=31"></script>
+</body>
+</html>
