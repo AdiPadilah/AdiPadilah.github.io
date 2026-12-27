@@ -964,7 +964,7 @@
         var or = n === 1 ? 0 : pos * 18;
         var delay = n === 1 ? 0 : i * 20;
         var cls = isPaper ? 'folder-mini is-paper' : 'folder-mini';
-        var src = item.image + (isPaper ? '' : '?v=14');
+        var src = item.image + (isPaper ? '' : '?v=15');
         return (
           '<div class="' +
           cls +
