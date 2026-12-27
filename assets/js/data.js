@@ -26,19 +26,22 @@
       school: 'SMKN 1 Padaherang',
       program: 'Pengembangan Perangkat Lunak dan Gim (PPLG)',
       period: '2024 – 2027',
-      meta: 'Vocational High School • Rata-rata Rapor Smt 1–5: 88,23 / 100'
+      meta: 'Vocational High School • Rata-rata Rapor Smt 1–5: 88,23 / 100',
+      logo: 'assets/img/logos/smkn1-padaherang.png'
     },
     {
       school: 'SMPN 2 Padaherang',
       program: 'Sekolah Menengah Pertama',
       period: '2021 – 2024',
-      meta: 'Lulus'
+      meta: 'Lulus',
+      logo: 'assets/img/logos/smp-tut-wuri.png'
     },
     {
       school: 'SDN 2 Padaherang',
       program: 'Sekolah Dasar',
       period: '2015 – 2021',
-      meta: 'Lulus'
+      meta: 'Lulus',
+      logo: 'assets/img/logos/sd-tut-wuri.png'
     }
   ];
 

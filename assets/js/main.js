@@ -659,7 +659,15 @@
       .map(function (item, i) {
         var org = isEdu ? item.school : item.org;
         var role = isEdu ? item.program : item.role;
-        var badge = getOrgBadge(org);
+        var badgeHtml = item.logo
+          ? '<span class="timeline-org-badge has-logo"><img src="' +
+            esc(item.logo) +
+            '" alt="Logo ' +
+            esc(org) +
+            '" loading="lazy" /></span>'
+          : '<span class="timeline-org-badge">' +
+            esc(getOrgBadge(org)) +
+            '</span>';
         return (
           '<div class="timeline-row" style="transition-delay:' +
           (i * 65) +
@@ -670,9 +678,7 @@
           '<div class="timeline-card">' +
           '<div class="timeline-card-top">' +
           '<span class="timeline-org-wrap">' +
-          '<span class="timeline-org-badge">' +
-          esc(badge) +
-          '</span>' +
+          badgeHtml +
           '<span class="timeline-org">' +
           esc(org) +
           '</span>' +
