@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=4" />
+  <link rel="stylesheet" href="assets/css/style.css?v=5" />
 
   <script type="application/ld+json">
   {
@@ -101,27 +101,35 @@
           </div>
         </div>
 
-        <div
-          class="portrait-stage"
-          id="portraitStage"
-          title="Arahkan kursor atau klik untuk efek hapus"
-        >
-          <div class="portrait-aura"></div>
-          <img
-            class="portrait-fallback"
-            src="assets/img/adi-portrait-base.png?v=4"
-            alt="Adi Padilah A"
-          />
-          <canvas
-            class="portrait-canvas"
-            id="portraitCanvas"
-            width="768"
-            height="1024"
-            role="img"
-            aria-label="Foto Adi Padilah A — arahkan kursor untuk efek hapus"
-          ></canvas>
-          <div class="portrait-eraser-cursor" id="portraitCursor" aria-hidden="true"></div>
-          <div class="portrait-hint">Arahkan kursor / klik untuk hapus</div>
+        <div class="portrait-col">
+          <div
+            class="portrait-stage"
+            id="portraitStage"
+            data-mode="liquid"
+            title="Arahkan kursor atau sentuh foto"
+          >
+            <div class="portrait-aura"></div>
+            <img
+              class="portrait-fallback"
+              src="assets/img/adi-portrait-base.png?v=5"
+              alt="Adi Padilah A"
+            />
+            <canvas
+              class="portrait-canvas"
+              id="portraitCanvas"
+              width="768"
+              height="1024"
+              role="img"
+              aria-label="Foto Adi Padilah A dan karakter Kim Dokja interaktif"
+            ></canvas>
+            <div class="portrait-hint" id="portraitHint">Arahkan kursor ke foto</div>
+          </div>
+
+          <div class="portrait-mode-bar" id="portraitModeBar" role="tablist" aria-label="Mode efek foto">
+            <button type="button" class="pmode-btn active" data-pmode="liquid" role="tab">Kuas</button>
+            <button type="button" class="pmode-btn" data-pmode="split" role="tab">Belah</button>
+            <button type="button" class="pmode-btn" data-pmode="full" role="tab">Penuh</button>
+          </div>
         </div>
 
         <div class="about-right reveal-el">
@@ -406,7 +414,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=4"></script>
-  <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/data.js?v=5"></script>
+  <script src="assets/js/main.js?v=5"></script>
 </body>
 </html>

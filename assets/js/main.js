@@ -162,9 +162,13 @@
   var portfolioBand = document.getElementById('portfolio');
   var portraitStage = document.getElementById('portraitStage');
   var portraitCanvas = document.getElementById('portraitCanvas');
-  var portraitCursor = document.getElementById('portraitCursor');
+  var portraitHint = document.getElementById('portraitHint');
+  var modeBtns = document.querySelectorAll('#portraitModeBar .pmode-btn');
 
-  // Interactive HTML5 Canvas Cursor-Eraser Reveal (matches reference video wipe/brush reveal)
+  // 3-Mode Interactive Portrait Reveal Engine:
+  // 1) "liquid" (default — matches reference video: solid-core organic brush trail with contracting heal + crimson edge rim)
+  // 2) "split"  (interactive left/right before-after slider proving symmetrical face alignment)
+  // 3) "full"   (smooth full vertical morph reveal of Kim Dokja + wings + horns)
   if (portraitStage && portraitCanvas && portraitCanvas.getContext) {
     var CW = 768;
     var CH = 1024;
@@ -190,30 +194,36 @@
     var baseReady = false;
     var heroReady = false;
 
+    var mode = 'liquid';
     var stamps = [];
-    var HOLD_MS = 1450;
-    var FADE_MS = 850;
-    var BRUSH_R = 96;
+    var HOLD_MS = 1650;
+    var SHRINK_MS = 650;
+    var BRUSH_R = 112;
     var rafId = null;
-    var lastPt = null;
-    var hoverPt = null;
     var isHovering = false;
-    var lastStayStamp = 0;
+    var targetPt = null;
+    var springPt = null;
+    var prevSpringPt = null;
+    var splitX = 0.5;
+    var targetSplitX = 0.5;
+    var fullProgress = 0;
+    var fullTarget = 1;
 
-    function addStamp(x, y, r, now, holdMs) {
+    function addBlob(x, y, r, now, holdMs) {
       stamps.push({ x: x, y: y, r: r || BRUSH_R, born: now, hold: holdMs || HOLD_MS });
-      if (stamps.length > 280) stamps.splice(0, stamps.length - 280);
+      if (stamps.length > 220) stamps.splice(0, stamps.length - 220);
       scheduleFrame();
     }
 
-    function addStroke(x1, y1, x2, y2, now) {
+    function addOrganicStroke(x1, y1, x2, y2, now) {
       var dx = x2 - x1;
       var dy = y2 - y1;
       var dist = Math.sqrt(dx * dx + dy * dy);
-      var steps = Math.max(1, Math.ceil(dist / 16));
+      var steps = Math.max(1, Math.ceil(dist / 14));
       for (var i = 1; i <= steps; i++) {
         var t = i / steps;
-        addStamp(x1 + dx * t, y1 + dy * t, BRUSH_R, now, HOLD_MS);
+        var wob = Math.sin(now * 0.008 + i * 0.9) * 8;
+        addBlob(x1 + dx * t + wob * 0.5, y1 + dy * t + wob * 0.5, BRUSH_R, now, HOLD_MS);
       }
     }
 
@@ -226,74 +236,196 @@
       }
     }
 
+    function drawSplitFrame() {
+      splitX += (targetSplitX - splitX) * 0.2;
+      var cut = Math.max(0, Math.min(CW, splitX * CW));
+
+      ctx.clearRect(0, 0, CW, CH);
+      // Left side: Adi
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, cut, CH);
+      ctx.clip();
+      ctx.drawImage(baseImg, 0, 0, CW, CH);
+      ctx.restore();
+
+      // Right side: Kim Dokja
+      if (heroReady) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(cut, 0, CW - cut, CH);
+        ctx.clip();
+        ctx.drawImage(heroImg, 0, 0, CW, CH);
+        ctx.restore();
+      }
+
+      // Crisp glowing divider line matching reference studio style
+      ctx.save();
+      ctx.strokeStyle = 'rgba(248, 113, 113, 0.92)';
+      ctx.shadowColor = 'rgba(239, 68, 68, 0.85)';
+      ctx.shadowBlur = 18;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cut, 16);
+      ctx.lineTo(cut, CH - 16);
+      ctx.stroke();
+      ctx.restore();
+
+      portraitStage.classList.add('canvas-ready');
+      if (Math.abs(targetSplitX - splitX) > 0.002) scheduleFrame();
+    }
+
+    function drawFullFrame() {
+      fullProgress += (fullTarget - fullProgress) * 0.1;
+      var sweepY = Math.max(0, Math.min(CH, fullProgress * CH * 1.12));
+
+      ctx.clearRect(0, 0, CW, CH);
+      ctx.drawImage(baseImg, 0, 0, CW, CH);
+      if (heroReady && fullProgress > 0.005) {
+        maskCtx.clearRect(0, 0, CW, CH);
+        maskCtx.globalCompositeOperation = 'source-over';
+        var fg = maskCtx.createLinearGradient(0, sweepY - 120, 0, sweepY + 30);
+        fg.addColorStop(0, '#000');
+        fg.addColorStop(0.7, '#000');
+        fg.addColorStop(1, 'rgba(0,0,0,0)');
+        maskCtx.fillStyle = fg;
+        maskCtx.fillRect(0, 0, CW, sweepY + 30);
+
+        baseCtx.clearRect(0, 0, CW, CH);
+        baseCtx.globalCompositeOperation = 'source-over';
+        baseCtx.drawImage(baseImg, 0, 0, CW, CH);
+        baseCtx.globalCompositeOperation = 'destination-out';
+        baseCtx.drawImage(maskCanvas, 0, 0);
+
+        heroCtx.clearRect(0, 0, CW, CH);
+        heroCtx.globalCompositeOperation = 'source-over';
+        heroCtx.drawImage(heroImg, 0, 0, CW, CH);
+        heroCtx.globalCompositeOperation = 'destination-in';
+        heroCtx.drawImage(maskCanvas, 0, 0);
+
+        ctx.clearRect(0, 0, CW, CH);
+        ctx.drawImage(baseBuf, 0, 0);
+        ctx.drawImage(heroBuf, 0, 0);
+
+        if (fullProgress > 0.02 && fullProgress < 0.96) {
+          ctx.save();
+          var glow = ctx.createLinearGradient(0, sweepY - 18, 0, sweepY + 18);
+          glow.addColorStop(0, 'rgba(239,68,68,0)');
+          glow.addColorStop(0.5, 'rgba(248,113,113,0.75)');
+          glow.addColorStop(1, 'rgba(239,68,68,0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, sweepY - 18, CW, 36);
+          ctx.restore();
+        }
+      }
+      portraitStage.classList.add('canvas-ready');
+      if (Math.abs(fullTarget - fullProgress) > 0.004) scheduleFrame();
+    }
+
     function renderFrame(now) {
       rafId = null;
       if (!baseReady) return;
 
-      // Refresh stationary cursor stamp while hovering so spot under cursor stays cleanly erased
-      if (isHovering && hoverPt && now - lastStayStamp > 90) {
-        stamps.push({ x: hoverPt.x, y: hoverPt.y, r: BRUSH_R, born: now, hold: HOLD_MS });
-        lastStayStamp = now;
+      if (mode === 'split') {
+        drawSplitFrame();
+        return;
+      }
+      if (mode === 'full') {
+        drawFullFrame();
+        return;
       }
 
-      // Prune expired eraser stamps
+      // LIQUID MODE (matches TikTok video: solid crisp core reveal + spring lag + organic shrink heal)
+      if (isHovering && targetPt) {
+        if (!springPt) {
+          springPt = { x: targetPt.x, y: targetPt.y };
+          prevSpringPt = { x: targetPt.x, y: targetPt.y };
+        } else {
+          prevSpringPt.x = springPt.x;
+          prevSpringPt.y = springPt.y;
+          springPt.x += (targetPt.x - springPt.x) * 0.28;
+          springPt.y += (targetPt.y - springPt.y) * 0.28;
+        }
+        addOrganicStroke(prevSpringPt.x, prevSpringPt.y, springPt.x, springPt.y, now);
+      }
+
       var alive = [];
       for (var i = 0; i < stamps.length; i++) {
-        var s = stamps[i];
-        var age = now - s.born;
-        if (age < s.hold + FADE_MS) alive.push(s);
+        if (now - stamps[i].born < stamps[i].hold + SHRINK_MS) alive.push(stamps[i]);
       }
       stamps = alive;
 
       if (!heroReady || stamps.length === 0) {
         drawStaticBase();
-        if (isHovering && hoverPt) scheduleFrame();
+        if (isHovering && targetPt) scheduleFrame();
         return;
       }
 
-      // 1. Build soft radial eraser mask from active cursor trail
+      // 1. Crisp solid-core liquid mask (contracts smoothly when aging — NO blurry ghost face!)
       maskCtx.clearRect(0, 0, CW, CH);
       maskCtx.globalCompositeOperation = 'source-over';
       for (var j = 0; j < stamps.length; j++) {
         var st = stamps[j];
-        var ageMs = now - st.born;
-        var alpha = 1;
-        if (ageMs > st.hold) {
-          var t = Math.min(1, (ageMs - st.hold) / FADE_MS);
-          alpha = 1 - t * t * (3 - 2 * t); // smoothstep heal
+        var age = now - st.born;
+        var scale = 1;
+        if (age > st.hold) {
+          var t = Math.min(1, (age - st.hold) / SHRINK_MS);
+          scale = 1 - t * t * (3 - 2 * t);
         }
-        if (alpha <= 0.01) continue;
-        var rg = maskCtx.createRadialGradient(st.x, st.y, st.r * 0.25, st.x, st.y, st.r);
-        rg.addColorStop(0, 'rgba(0,0,0,' + alpha.toFixed(3) + ')');
-        rg.addColorStop(0.68, 'rgba(0,0,0,' + (alpha * 0.92).toFixed(3) + ')');
+        var rad = st.r * scale;
+        if (rad < 2) continue;
+
+        // Main crisp core + tiny organic side lobes for fluid ink silhouette
+        var ang = st.born * 0.004 + j * 0.7;
+        var rg = maskCtx.createRadialGradient(st.x, st.y, rad * 0.74, st.x, st.y, rad);
+        rg.addColorStop(0, 'rgba(0,0,0,1)');
+        rg.addColorStop(0.84, 'rgba(0,0,0,0.98)');
         rg.addColorStop(1, 'rgba(0,0,0,0)');
         maskCtx.fillStyle = rg;
         maskCtx.beginPath();
-        maskCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        maskCtx.arc(st.x, st.y, rad, 0, Math.PI * 2);
+        maskCtx.fill();
+
+        // Subtle metaball lobe
+        maskCtx.beginPath();
+        maskCtx.arc(st.x + Math.cos(ang) * rad * 0.24, st.y + Math.sin(ang * 1.3) * rad * 0.24, rad * 0.68, 0, Math.PI * 2);
         maskCtx.fill();
       }
 
-      // 2. Erase Adi's base photo wherever the cursor passed
+      // 2. Erase Adi cleanly inside liquid core
       baseCtx.clearRect(0, 0, CW, CH);
       baseCtx.globalCompositeOperation = 'source-over';
       baseCtx.drawImage(baseImg, 0, 0, CW, CH);
       baseCtx.globalCompositeOperation = 'destination-out';
       baseCtx.drawImage(maskCanvas, 0, 0);
 
-      // 3. Reveal cleaned horned anime alter-ego ONLY inside those erased brush strokes
+      // 3. Reveal razor-sharp Kim Dokja inside the erased liquid shape
       heroCtx.clearRect(0, 0, CW, CH);
       heroCtx.globalCompositeOperation = 'source-over';
       heroCtx.drawImage(heroImg, 0, 0, CW, CH);
       heroCtx.globalCompositeOperation = 'destination-in';
       heroCtx.drawImage(maskCanvas, 0, 0);
 
-      // 4. Composite onto display canvas (bottom fade handled cleanly via CSS mask-image)
+      // 4. Composite onto display canvas with subtle glowing red rim right around active cursor blob
       ctx.clearRect(0, 0, CW, CH);
       ctx.globalCompositeOperation = 'source-over';
       ctx.drawImage(baseBuf, 0, 0);
       ctx.drawImage(heroBuf, 0, 0);
-      portraitStage.classList.add('canvas-ready');
 
+      if (isHovering && springPt) {
+        ctx.save();
+        var rim = ctx.createRadialGradient(springPt.x, springPt.y, BRUSH_R * 0.68, springPt.x, springPt.y, BRUSH_R * 1.18);
+        rim.addColorStop(0, 'rgba(239, 68, 68, 0)');
+        rim.addColorStop(0.55, 'rgba(239, 68, 68, 0.28)');
+        rim.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        ctx.fillStyle = rim;
+        ctx.beginPath();
+        ctx.arc(springPt.x, springPt.y, BRUSH_R * 1.18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      portraitStage.classList.add('canvas-ready');
       scheduleFrame();
     }
 
@@ -306,74 +438,109 @@
       return {
         x: ((clientX - rect.left) / rect.width) * CW,
         y: ((clientY - rect.top) / rect.height) * CH,
-        rx: clientX - rect.left,
-        ry: clientY - rect.top
+        nx: Math.max(0, Math.min(1, (clientX - rect.left) / rect.width))
       };
     }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      portraitStage.setAttribute('data-mode', nextMode);
+      modeBtns.forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-pmode') === nextMode);
+      });
+      stamps = [];
+      if (nextMode === 'liquid') {
+        if (portraitHint) portraitHint.textContent = 'Arahkan kursor ke foto';
+        drawStaticBase();
+      } else if (nextMode === 'split') {
+        targetSplitX = 0.5;
+        if (portraitHint) portraitHint.textContent = 'Geser kiri / kanan untuk membelah';
+        scheduleFrame();
+      } else if (nextMode === 'full') {
+        fullTarget = 1;
+        if (portraitHint) portraitHint.textContent = 'Klik untuk bolak-balik Adi ↔ Dokja';
+        scheduleFrame();
+      }
+    }
+
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setMode(btn.getAttribute('data-pmode'));
+      });
+    });
 
     portraitStage.addEventListener('pointerenter', function (e) {
       if (e.pointerType === 'touch') return;
       isHovering = true;
       portraitStage.classList.add('is-erasing', 'has-interacted');
       var pt = clientToCanvas(e.clientX, e.clientY);
-      hoverPt = { x: pt.x, y: pt.y };
-      lastPt = { x: pt.x, y: pt.y };
-      if (portraitCursor) {
-        portraitCursor.style.left = pt.rx + 'px';
-        portraitCursor.style.top = pt.ry + 'px';
+      if (mode === 'split') {
+        targetSplitX = pt.nx;
+        scheduleFrame();
+        return;
       }
-      var now = performance.now();
-      lastStayStamp = now;
-      addStamp(pt.x, pt.y, BRUSH_R, now, HOLD_MS);
+      targetPt = { x: pt.x, y: pt.y };
+      springPt = { x: pt.x, y: pt.y };
+      prevSpringPt = { x: pt.x, y: pt.y };
+      addBlob(pt.x, pt.y, BRUSH_R, performance.now(), HOLD_MS);
     });
 
     portraitStage.addEventListener('pointermove', function (e) {
       var pt = clientToCanvas(e.clientX, e.clientY);
+      portraitStage.classList.add('has-interacted');
+      if (mode === 'split') {
+        targetSplitX = pt.nx;
+        scheduleFrame();
+        return;
+      }
+      if (mode === 'full') return;
       if (e.pointerType !== 'touch') {
         isHovering = true;
-        portraitStage.classList.add('is-erasing', 'has-interacted');
-        if (portraitCursor) {
-          portraitCursor.style.left = pt.rx + 'px';
-          portraitCursor.style.top = pt.ry + 'px';
-        }
+        portraitStage.classList.add('is-erasing');
       }
-      var now = performance.now();
-      hoverPt = { x: pt.x, y: pt.y };
-      lastStayStamp = now;
-      if (lastPt) {
-        addStroke(lastPt.x, lastPt.y, pt.x, pt.y, now);
-      } else {
-        addStamp(pt.x, pt.y, BRUSH_R, now, HOLD_MS);
+      targetPt = { x: pt.x, y: pt.y };
+      if (!springPt) {
+        springPt = { x: pt.x, y: pt.y };
+        prevSpringPt = { x: pt.x, y: pt.y };
       }
-      lastPt = { x: pt.x, y: pt.y };
+      scheduleFrame();
     });
 
     portraitStage.addEventListener('pointerleave', function () {
       isHovering = false;
-      hoverPt = null;
-      lastPt = null;
+      targetPt = null;
+      springPt = null;
+      prevSpringPt = null;
       portraitStage.classList.remove('is-erasing');
     });
 
-    // Click / Tap triggers a smooth top-to-bottom eraser sweep across the whole portrait (great for mobile!)
     portraitStage.addEventListener('click', function () {
       portraitStage.classList.add('has-interacted');
-      var start = performance.now();
-      var rows = 9;
-      var cols = 5;
+      if (mode === 'full') {
+        fullTarget = fullTarget > 0.5 ? 0 : 1;
+        scheduleFrame();
+        return;
+      }
+      if (mode === 'split') {
+        targetSplitX = targetSplitX > 0.45 && targetSplitX < 0.55 ? 0.12 : 0.5;
+        scheduleFrame();
+        return;
+      }
+      // Liquid click: smooth top-to-bottom organic sweep reveal (great for mobile tap!)
+      var rows = 8;
+      var cols = 4;
       for (var r = 0; r < rows; r++) {
         for (var c = 0; c < cols; c++) {
           var sx = (c / (cols - 1)) * CW;
           var sy = (r / (rows - 1)) * CH * 0.92;
-          var delay = r * 75 + (r % 2 === 0 ? c : cols - 1 - c) * 18;
+          var delay = r * 70 + (r % 2 === 0 ? c : cols - 1 - c) * 20;
           (function (px, py, d) {
             setTimeout(function () {
-              addStamp(px, py, 145, performance.now(), 1600);
+              addBlob(px, py, 165, performance.now(), 1800);
             }, d);
           })(sx, sy, delay);
         }
       }
-      void start;
     });
 
     baseImg.onload = function () {
@@ -383,8 +550,8 @@
     heroImg.onload = function () {
       heroReady = true;
     };
-    baseImg.src = 'assets/img/adi-portrait-base.png?v=4';
-    heroImg.src = 'assets/img/adi-portrait-hero.png?v=4';
+    baseImg.src = 'assets/img/adi-portrait-base.png?v=5';
+    heroImg.src = 'assets/img/adi-portrait-hero.png?v=5';
     if (baseImg.complete && baseImg.naturalWidth > 0) {
       baseReady = true;
       drawStaticBase();
