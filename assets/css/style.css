@@ -1470,6 +1470,10 @@ a {
   color: #0f172a;
 }
 
+.subpage-contact .light-card h3 {
+  margin-bottom: 18px;
+}
+
 .card-title-with-count {
   display: inline-flex;
   align-items: center;
