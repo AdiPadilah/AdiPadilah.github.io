@@ -1,10 +1,11 @@
 /* Intro portofolio: zoom masuk ke huruf T mengikuti scroll */
-.zoom-intro{height:260vh;position:relative}
+.zoom-intro{height:240vh;position:relative}
 .zoom-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#070b14 var(--topo-dark)}
 .zoom-pin svg{width:100%;height:100%;display:block}
 .zoom-pin text{fill:#f8fafc;font:900 13vw 'Plus Jakarta Sans',Arial Black,sans-serif;letter-spacing:-.02em}
 .zoom-pin .zoom-hint{fill:#94a3b8;font-size:14px;font-weight:600;letter-spacing:.2em}
 .has-zoom .page-intro-curtain{display:none}
+.has-photo-opening .page-intro-curtain{display:none}
 
 /* Hero Home: ditahan selama scroll */
 .hero-pin{height:230vh;position:relative;background:#070b14}
@@ -20,39 +21,39 @@
 /* Kartu miring mengikuti kursor */
 .tilt{transition:transform .15s ease-out!important}
 
-/* Galeri Foto 3D Terbang Mengikuti Scroll (Portfolio -> Contact, sesuai video 00:34-00:36) */
-.photo-tunnel{
-  position:relative;
-  height:300vh;
-  margin-top:42px;
-}
-.photo-tunnel.is-contact-top{
-  height:230vh;
-  margin-top:-122px;
-  margin-bottom:24px;
-}
-.photo-tunnel-pin{
-  position:sticky;
-  top:0;
-  height:100vh;
+/* Opening otomatis: 10 foto terbang keluar dalam 3D di bawah navbar (z-index 70 < nav 80) */
+.photo-opening-overlay{
+  position:fixed;
+  inset:0;
+  z-index:70;
   overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background-color:transparent;
+  background-color:var(--bg-light);
+  background-image:var(--topo-light);
+  background-size:460px 460px;
   perspective:1100px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .44s cubic-bezier(.22,1,.36,1);
 }
-.photo-tunnel-stage{
+.photo-opening-overlay.is-visible{
+  opacity:1;
+  pointer-events:auto;
+}
+.photo-opening-overlay.is-fading{
+  opacity:0;
+  pointer-events:none;
+}
+.photo-opening-stage{
   position:relative;
   width:100%;
   height:100%;
   pointer-events:none;
 }
-.tunnel-photo{
+.opening-photo{
   position:absolute;
   left:50%;
   top:50%;
-  width:clamp(140px,18vw,255px);
+  width:clamp(142px,18vw,252px);
   aspect-ratio:3/4;
   border-radius:16px;
   overflow:hidden;
@@ -63,90 +64,100 @@
   opacity:0;
   transform:translate(-50%,-50%) scale(.22);
 }
-.tunnel-photo.is-wide{
-  width:clamp(175px,23vw,320px);
-  aspect-ratio:16/10;
+.opening-photo.is-wide{
+  width:clamp(182px,24vw,336px);
+  aspect-ratio:16/9;
 }
-.tunnel-photo img{
+.opening-photo.is-tall{
+  width:clamp(130px,15.5vw,218px);
+  aspect-ratio:9/16;
+}
+.opening-photo img{
   width:100%;
   height:100%;
-  object-fit:cover;
+  object-fit:contain;
+  background:#ffffff;
   display:block;
 }
-.tunnel-photo.is-portrait img{
+.opening-photo.is-portrait img{
   object-position:top center;
 }
-.tunnel-hint{
-  position:absolute;
-  left:50%;
-  bottom:34px;
-  transform:translateX(-50%);
-  font-size:.76rem;
+.opening-skip-btn{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  z-index:75;
+  padding:8px 16px;
+  border-radius:999px;
+  border:1px solid rgba(15,23,42,.12);
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:#334155;
+  font-family:inherit;
+  font-size:.78rem;
   font-weight:700;
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  color:#64748b;
-  pointer-events:none;
-  transition:opacity .25s ease;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(15,23,42,.08);
+  transition:transform .16s ease,color .16s ease;
 }
-.tunnel-end-cta{
-  position:absolute;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  text-align:center;
+.opening-skip-btn:hover{
+  transform:translateY(-2px);
+  color:#005ad4;
+}
+
+/* Kunci scroll sebentar selama animasi foto opening berlangsung */
+body.opening-playing{
+  overflow:hidden;
+}
+
+/* Konten subhalaman muncul mulus tepat setelah animasi foto opening selesai */
+body.photo-opening-pending .subpage-enter .subpage-header,
+body.photo-opening-pending .subpage-enter .subpage-tabs-enter,
+body.photo-opening-pending .subpage-enter .subpage-carousel-enter,
+body.photo-opening-pending .subpage-enter .contact-card-left,
+body.photo-opening-pending .subpage-enter .contact-card-right,
+body.photo-opening-pending .subpage-enter .find-me-row,
+body.photo-opening-pending .subpage-enter .share-item{
   opacity:0;
-  pointer-events:none;
-  z-index:120;
-  transition:opacity .28s ease;
+  animation:none!important;
 }
-.tunnel-end-cta.is-active{
-  pointer-events:auto;
+body.photo-opening-done .subpage-enter .subpage-header{
+  animation:subpageRiseIn .65s cubic-bezier(.22,1,.36,1) 0s both!important;
 }
-.tunnel-end-label{
-  display:block;
-  font-size:clamp(1.8rem,4.6vw,3.4rem);
-  font-weight:900;
-  letter-spacing:-.035em;
-  color:rgba(15,23,42,.18);
-  margin-bottom:14px;
+body.photo-opening-done .subpage-enter .subpage-tabs-enter{
+  animation:subpageRiseIn .62s cubic-bezier(.22,1,.36,1) .08s both!important;
+}
+body.photo-opening-done .subpage-enter .subpage-carousel-enter{
+  animation:subpageGlideIn .68s cubic-bezier(.22,1,.36,1) .14s both!important;
+}
+body.photo-opening-done .subpage-enter .contact-card-left{
+  animation:contactSlideLeft .68s cubic-bezier(.22,1,.36,1) .04s both!important;
+}
+body.photo-opening-done .subpage-enter .contact-card-right{
+  animation:contactSlideRight .68s cubic-bezier(.22,1,.36,1) .12s both!important;
+}
+body.photo-opening-done .subpage-enter .find-me-row:nth-child(1){animation:subpageRiseIn .48s cubic-bezier(.22,1,.36,1) .18s both!important}
+body.photo-opening-done .subpage-enter .find-me-row:nth-child(2){animation:subpageRiseIn .48s cubic-bezier(.22,1,.36,1) .25s both!important}
+body.photo-opening-done .subpage-enter .find-me-row:nth-child(3){animation:subpageRiseIn .48s cubic-bezier(.22,1,.36,1) .32s both!important}
+body.photo-opening-done .subpage-enter .share-item{
+  animation:subpageRiseIn .42s cubic-bezier(.22,1,.36,1) both!important;
 }
 
 @media (max-width:640px){
-  .tunnel-photo{
+  .opening-photo{
     width:clamp(112px,30vw,165px);
     border-width:3px;
     border-radius:12px;
   }
-  .tunnel-photo.is-wide{
+  .opening-photo.is-wide{
     width:clamp(138px,38vw,200px);
   }
-}
-
-@media (prefers-reduced-motion:reduce){
-  .photo-tunnel,.photo-tunnel.is-contact-top{
-    height:auto;
-    margin-top:24px;
+  .opening-photo.is-tall{
+    width:clamp(104px,27vw,152px);
   }
-  .photo-tunnel-pin{
-    position:static;
-    height:auto;
-    padding:20px 18px;
-  }
-  .photo-tunnel-stage{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
-    gap:14px;
-    max-width:1080px;
-    pointer-events:auto;
-  }
-  .tunnel-photo,.tunnel-photo.is-wide{
-    position:static;
-    width:100%;
-    opacity:1!important;
-    transform:none!important;
-  }
-  .tunnel-hint,.tunnel-end-cta{
-    display:none!important;
+  .opening-skip-btn{
+    right:14px;
+    bottom:16px;
   }
 }
