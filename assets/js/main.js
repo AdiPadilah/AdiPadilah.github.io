@@ -594,6 +594,118 @@
     })
     .filter(Boolean);
 
+  // =========================================================
+  // CROSS-PAGE VIDEO TRANSITION (DARK->LIGHT MORPH + PILL HOP)
+  // =========================================================
+  var NAV_TX_KEY = 'adi_nav_transition';
+  var curtainEl = document.getElementById('pageIntroCurtain');
+  var bodyEl = document.body;
+  var pageName = bodyEl && bodyEl.getAttribute ? (bodyEl.getAttribute('data-page') || '') : '';
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var landedFromLight = false;
+  var savedNavTx = null;
+
+  try {
+    var rawTx = window.sessionStorage && window.sessionStorage.getItem(NAV_TX_KEY);
+    if (rawTx) {
+      var parsedTx = JSON.parse(rawTx);
+      window.sessionStorage.removeItem(NAV_TX_KEY);
+      if (parsedTx && Date.now() - (parsedTx.ts || 0) < 5000) {
+        savedNavTx = parsedTx;
+      }
+    }
+  } catch (err) {
+    savedNavTx = null;
+  }
+
+  if (savedNavTx && savedNavTx.fromTheme === 'light' && (pageName === 'portfolio' || pageName === 'contact')) {
+    landedFromLight = true;
+    if (bodyEl && bodyEl.classList) bodyEl.classList.add('nav-from-light');
+    if (curtainEl && curtainEl.classList) curtainEl.classList.add('is-soft');
+  }
+
+  if (curtainEl) {
+    function finishCurtain() {
+      if (curtainEl && curtainEl.classList) curtainEl.classList.add('is-done');
+    }
+    if (prefersReduced) {
+      finishCurtain();
+    } else {
+      curtainEl.addEventListener('animationend', function (e) {
+        if (e.target === curtainEl) finishCurtain();
+      });
+      setTimeout(finishCurtain, landedFromLight ? 900 : 1400);
+    }
+  }
+
+  var pillHandoffActive = false;
+  // Smoothly slide floating nav pill & hop mascot from previous page's tab to current active tab
+  if (floatingNav && savedNavTx && activeStaticNav && !prefersReduced) {
+    var navAllLinks = Array.prototype.slice.call(floatingNav.querySelectorAll('a'));
+    var prevTabLink = navAllLinks.find(function (a) {
+      return (a.textContent || '').trim().toLowerCase() === String(savedNavTx.fromTab || '').toLowerCase();
+    });
+    if (prevTabLink && prevTabLink !== activeStaticNav) {
+      pillHandoffActive = true;
+      var wantLight = floatingNav.classList.contains('is-light');
+      floatingNav.classList.add('is-instant');
+      if (savedNavTx.fromTheme === 'dark') floatingNav.classList.remove('is-light');
+      else if (savedNavTx.fromTheme === 'light') floatingNav.classList.add('is-light');
+      lastActiveSection = null;
+      positionNavPill(prevTabLink);
+      void floatingNav.offsetWidth;
+      floatingNav.classList.remove('is-instant');
+      setTimeout(function () {
+        pillHandoffActive = false;
+        if (wantLight) floatingNav.classList.add('is-light');
+        else floatingNav.classList.remove('is-light');
+        positionNavPill(activeStaticNav);
+      }, landedFromLight ? 80 : 180);
+    }
+  }
+
+  window.addEventListener('pageshow', function () {
+    if (bodyEl && bodyEl.classList) bodyEl.classList.remove('is-exiting');
+  });
+
+  // Intercept internal cross-page navigation links to save origin tab/theme + brief exit fade
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href]');
+    if (!link) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (link.getAttribute('target') === '_blank' || link.hasAttribute('download')) return;
+    var href = link.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#' || href.indexOf('http') === 0 || href.indexOf('mailto:') === 0) return;
+    var isInternalPage = /^(index\.html|portfolio\.html|contact\.html)(#.*)?$/i.test(href);
+    if (!isInternalPage) return;
+
+    var curActiveLink = floatingNav ? floatingNav.querySelector('a.active') : null;
+    var fromTab = curActiveLink ? (curActiveLink.textContent || '').trim() : (pageName === 'home' ? 'About' : pageName);
+    var fromTheme = floatingNav && floatingNav.classList.contains('is-light') ? 'light' : 'dark';
+    if (pageName === 'portfolio' || pageName === 'contact') fromTheme = 'light';
+
+    var targetBase = href.split('#')[0].toLowerCase();
+    var samePage =
+      (targetBase === 'portfolio.html' && pageName === 'portfolio') ||
+      (targetBase === 'contact.html' && pageName === 'contact') ||
+      (targetBase === 'index.html' && pageName === 'home');
+    if (samePage) return;
+
+    try {
+      if (window.sessionStorage) {
+        window.sessionStorage.setItem(NAV_TX_KEY, JSON.stringify({ fromTab: fromTab, fromTheme: fromTheme, ts: Date.now() }));
+      }
+    } catch (err) {}
+
+    if (!prefersReduced && bodyEl && bodyEl.classList) {
+      e.preventDefault();
+      bodyEl.classList.add('is-exiting');
+      setTimeout(function () {
+        window.location.href = href;
+      }, 170);
+    }
+  });
+
   var fanDeckEl = document.getElementById('fanDeck');
   var experienceListEl = document.getElementById('experienceList');
 
@@ -694,7 +806,7 @@
         a.classList.toggle('active', isMatch);
         if (isMatch) positionNavPill(a);
       });
-    } else if (activeStaticNav) {
+    } else if (activeStaticNav && !pillHandoffActive) {
       positionNavPill(activeStaticNav);
     }
   }
@@ -902,7 +1014,12 @@
     ptabPillBg.style.transform = 'translateX(' + (activeBtn.offsetLeft - 6) + 'px)';
   }
 
+  var isInitialTabRender = true;
   function renderPortfolioTab(tab) {
+    var baseDelay = isInitialTabRender && curtainEl && !prefersReduced
+      ? (landedFromLight ? 240 : 580)
+      : 0;
+    isInitialTabRender = false;
     currentTab = tab;
     var activeBtn = null;
     tabBtns.forEach(function (b) {
@@ -925,7 +1042,7 @@
             .join('');
           return (
             '<article class="p-card" style="animation-delay:' +
-            Math.min(i * 55, 260) +
+            (baseDelay + Math.min(i * 55, 260)) +
             'ms;">' +
             '<div class="p-card-media" data-preview-src="' +
             esc(p.image + '?v=14') +
@@ -982,7 +1099,7 @@
             '" aria-label="Lihat sertifikat ' +
             esc(c.shortTitle) +
             '" style="animation-delay:' +
-            Math.min(i * 55, 260) +
+            (baseDelay + Math.min(i * 55, 260)) +
             'ms;">' +
             '<div class="p-card-media is-cert">' +
             '<img src="' +
@@ -1096,12 +1213,15 @@
   // =========================================================
   var quickShareEl = document.getElementById('quickShareList');
   if (quickShareEl) {
+    var shareBaseDelay = landedFromLight ? 280 : 620;
     quickShareEl.innerHTML = data.certificates
-      .map(function (c) {
+      .map(function (c, i) {
         var pageHref = 'sertifikat/' + c.slug + '.html';
         var shareUrl = data.profile.siteUrl + '/' + pageHref;
         return (
-          '<div class="share-item">' +
+          '<div class="share-item" style="animation-delay:' +
+          (shareBaseDelay + Math.min(i * 52, 480)) +
+          'ms;">' +
           '<div>' +
           '<div class="share-item-title">' +
           esc(c.shortTitle) +

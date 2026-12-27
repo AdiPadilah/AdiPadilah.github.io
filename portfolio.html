@@ -21,9 +21,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=31" />
+  <link rel="stylesheet" href="assets/css/style.css?v=32" />
 </head>
 <body class="page-light-body" data-page="portfolio">
+  <!-- Video-style Dark-to-Light Horizon Morph Curtain (00:25 - 00:27) -->
+  <div class="page-intro-curtain" id="pageIntroCurtain" aria-hidden="true">
+    <span class="curtain-word">PORTOFOLIO</span>
+  </div>
   <!-- Sticky Floating Pill Nav (Light Mode) -->
   <div class="floating-nav-wrap">
     <nav class="floating-nav is-light" id="floatingNav" aria-label="Navigasi utama">
@@ -47,14 +51,14 @@
     </nav>
   </div>
 
-  <main class="light-world subpage-main">
-    <div class="container subpage-header reveal-el is-visible">
+  <main class="light-world subpage-main subpage-enter">
+    <div class="container subpage-header">
       <h1 class="subpage-title">PORTOFOLIO</h1>
       <p class="subpage-sub">Kumpulan proyek web &amp; game Unity, sertifikasi kompetensi, serta penghargaan nasional.</p>
     </div>
 
     <div class="container">
-      <div class="portfolio-tabs-wrap reveal-el is-visible">
+      <div class="portfolio-tabs-wrap subpage-tabs-enter">
         <div class="portfolio-tabs" id="portfolioTabs" role="tablist">
           <div class="ptab-pill-bg" id="ptabPillBg" aria-hidden="true"></div>
           <button type="button" class="ptab-btn active" data-tab="projects" role="tab">Projects</button>
@@ -64,7 +68,7 @@
       </div>
     </div>
 
-    <div class="carousel-bleed">
+    <div class="carousel-bleed subpage-carousel-enter">
       <div class="carousel-shell">
         <button type="button" class="carousel-arrow prev" id="carouselPrev" aria-label="Geser ke kiri">&lsaquo;</button>
         <div class="carousel-track" id="portfolioCarousel"></div>
@@ -123,7 +127,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=31"></script>
-  <script src="assets/js/main.js?v=31"></script>
+  <script src="assets/js/data.js?v=32"></script>
+  <script src="assets/js/main.js?v=32"></script>
 </body>
 </html>

@@ -1642,9 +1642,184 @@ body.page-light-body {
   flex-direction: column;
 }
 
+/* Video-Style Cross-Page Dark-to-Light Morph Curtain (00:25 - 00:27) */
+.page-intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background-color: #070b14;
+  background-image: var(--topo-dark);
+  background-size: 460px 460px;
+  animation: curtainMorphOut 1.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.page-intro-curtain .curtain-word {
+  font-size: clamp(3.1rem, 14vw, 10.6rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  color: #ffffff;
+  text-shadow: 0 24px 60px rgba(7, 11, 20, 0.38);
+  user-select: none;
+  animation: curtainWordZoom 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Softer light-to-light sweep when jumping between Portfolio <-> Contact */
+.page-intro-curtain.is-soft {
+  background-color: #f8fafc;
+  background-image: var(--topo-light);
+  animation: curtainSoftOut 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.page-intro-curtain.is-soft .curtain-word {
+  color: rgba(15, 23, 42, 0.16);
+  text-shadow: none;
+  animation: curtainWordSoft 0.64s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.page-intro-curtain.is-done {
+  display: none;
+}
+
+@keyframes curtainMorphOut {
+  0% {
+    background-color: #070b14;
+    opacity: 1;
+    visibility: visible;
+  }
+  44% {
+    background-color: #d9e2ec;
+    opacity: 1;
+  }
+  72% {
+    background-color: #f8fafc;
+    opacity: 0.92;
+  }
+  100% {
+    background-color: #f8fafc;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes curtainWordZoom {
+  0% {
+    opacity: 0.25;
+    transform: translate3d(0, 34px, 0) scale(0.8);
+    color: #ffffff;
+  }
+  42% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.04);
+    color: #ffffff;
+  }
+  76% {
+    opacity: 0.24;
+    transform: translate3d(0, -14px, 0) scale(1.22);
+    color: #0f172a;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) scale(1.32);
+    color: #0f172a;
+  }
+}
+
+@keyframes curtainSoftOut {
+  0% { opacity: 0.96; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes curtainWordSoft {
+  0% { opacity: 0.85; transform: translate3d(0, 18px, 0) scale(0.92); }
+  100% { opacity: 0; transform: translate3d(0, -14px, 0) scale(1.12); }
+}
+
+/* Smooth Exit Fade Before Navigating Between Pages */
+body.is-exiting {
+  opacity: 0;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subpage Staggered Entrances Matching Reference Video (00:28 - 00:40) */
 .subpage-main {
   flex: 1;
   padding: 122px 0 88px;
+}
+
+.subpage-header {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.subpage-enter .subpage-header {
+  animation: subpageRiseIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+.subpage-enter .subpage-tabs-enter {
+  animation: subpageRiseIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.54s both;
+}
+
+.subpage-enter .subpage-carousel-enter {
+  animation: subpageGlideIn 0.76s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+}
+
+.subpage-enter .contact-card-left {
+  animation: contactSlideLeft 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+}
+
+.subpage-enter .contact-card-right {
+  animation: contactSlideRight 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.56s both;
+}
+
+.subpage-enter .find-me-row {
+  animation: subpageRiseIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.subpage-enter .find-me-row:nth-child(1) { animation-delay: 0.66s; }
+.subpage-enter .find-me-row:nth-child(2) { animation-delay: 0.74s; }
+.subpage-enter .find-me-row:nth-child(3) { animation-delay: 0.82s; }
+
+.subpage-enter .share-item {
+  animation: subpageRiseIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.nav-from-light .subpage-enter .subpage-header { animation-delay: 0.14s; }
+body.nav-from-light .subpage-enter .subpage-tabs-enter { animation-delay: 0.22s; }
+body.nav-from-light .subpage-enter .subpage-carousel-enter { animation-delay: 0.28s; }
+body.nav-from-light .subpage-enter .contact-card-left { animation-delay: 0.18s; }
+body.nav-from-light .subpage-enter .contact-card-right { animation-delay: 0.26s; }
+body.nav-from-light .subpage-enter .find-me-row:nth-child(1) { animation-delay: 0.32s; }
+body.nav-from-light .subpage-enter .find-me-row:nth-child(2) { animation-delay: 0.38s; }
+body.nav-from-light .subpage-enter .find-me-row:nth-child(3) { animation-delay: 0.44s; }
+
+@keyframes subpageRiseIn {
+  0% { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.98); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes subpageGlideIn {
+  0% { opacity: 0; transform: translate3d(42px, 12px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes contactSlideLeft {
+  0% { opacity: 0; transform: translate3d(-38px, 16px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes contactSlideRight {
+  0% { opacity: 0; transform: translate3d(38px, 16px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.floating-nav.is-instant,
+.floating-nav.is-instant .nav-pill-bg,
+.floating-nav.is-instant .nav-mascot {
+  transition: none !important;
 }
 
 .subpage-header {
@@ -2089,8 +2264,20 @@ body.page-light-body {
 
 @media (prefers-reduced-motion: reduce) {
   .nav-mascot svg,
-  .p-card {
+  .p-card,
+  .page-intro-curtain,
+  .page-intro-curtain .curtain-word,
+  .subpage-enter .subpage-header,
+  .subpage-enter .subpage-tabs-enter,
+  .subpage-enter .subpage-carousel-enter,
+  .subpage-enter .contact-card-left,
+  .subpage-enter .contact-card-right,
+  .subpage-enter .find-me-row,
+  .subpage-enter .share-item {
     animation: none !important;
+  }
+  .page-intro-curtain {
+    display: none !important;
   }
   .hero-sunrise-group,
   .hero-sky-warm,

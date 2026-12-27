@@ -21,9 +21,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=31" />
+  <link rel="stylesheet" href="assets/css/style.css?v=32" />
 </head>
 <body class="page-light-body" data-page="contact">
+  <!-- Video-style Morph Curtain Entering Contact (00:36 - 00:40) -->
+  <div class="page-intro-curtain is-contact" id="pageIntroCurtain" aria-hidden="true">
+    <span class="curtain-word">CONTACT</span>
+  </div>
   <!-- Sticky Floating Pill Nav (Light Mode) -->
   <div class="floating-nav-wrap">
     <nav class="floating-nav is-light" id="floatingNav" aria-label="Navigasi utama">
@@ -47,8 +51,8 @@
     </nav>
   </div>
 
-  <main class="light-world subpage-main">
-    <div class="container subpage-header reveal-el is-visible">
+  <main class="light-world subpage-main subpage-enter">
+    <div class="container subpage-header">
       <h1 class="subpage-title">CONTACT</h1>
       <p class="subpage-sub">Terhubung melalui LinkedIn, GitHub, email langsung, atau bagikan tautan kredensial terverifikasi.</p>
     </div>
@@ -56,7 +60,7 @@
     <div class="container">
       <section class="contact-section subpage-contact" id="contact">
         <div class="contact-grid">
-          <div class="light-card reveal-el reveal-left">
+          <div class="light-card contact-card-left">
             <h3>Find Me</h3>
             <p class="light-card-sub">Terhubung melalui LinkedIn, GitHub, atau email langsung.</p>
             <div class="find-me-list">
@@ -93,7 +97,7 @@
             </div>
           </div>
 
-          <div class="light-card reveal-el reveal-right">
+          <div class="light-card contact-card-right">
             <h3 class="card-title-with-count">
               Tautan Web Sertifikat
               <span class="count-badge">10</span>
@@ -117,7 +121,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=31"></script>
-  <script src="assets/js/main.js?v=31"></script>
+  <script src="assets/js/data.js?v=32"></script>
+  <script src="assets/js/main.js?v=32"></script>
 </body>
 </html>
