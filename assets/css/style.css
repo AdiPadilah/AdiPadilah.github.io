@@ -350,12 +350,14 @@ a {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .portrait-stage {
   position: relative;
   width: 100%;
-  max-width: 340px;
+  max-width: 356px;
   aspect-ratio: 3 / 4;
   margin: 0 auto;
   cursor: pointer;
