@@ -275,14 +275,10 @@ a {
   transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
 }
 
-.hero-svg-line1 {
-  font-size: 74px;
-  letter-spacing: 3.5px;
-}
-
+.hero-svg-line1,
 .hero-svg-line2 {
-  font-size: 92px;
-  letter-spacing: 5px;
+  font-size: 80px;
+  letter-spacing: 4px;
 }
 
 .hero-intro.is-revealed .hero-welcome-svg-text {
@@ -291,13 +287,10 @@ a {
 }
 
 @media (max-width: 720px) {
-  .hero-svg-line1 {
-    font-size: 46px;
-    letter-spacing: 2px;
-  }
+  .hero-svg-line1,
   .hero-svg-line2 {
-    font-size: 56px;
-    letter-spacing: 3px;
+    font-size: 48px;
+    letter-spacing: 2.2px;
   }
 }
 
