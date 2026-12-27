@@ -281,7 +281,7 @@
     var stamps = [];
     var HOLD_MS = 950;
     var SHRINK_MS = 600;
-    var BRUSH_R = 132;
+    var BRUSH_R = 180;
     var rafId = null;
     var isHovering = false;
     var targetPt = null;
@@ -291,11 +291,11 @@
     var fullTarget = 0;
 
     function drawSoftFeatherDot(targetCtx, x, y, rad, alpha) {
-      // Crisp full-contrast core with smooth rounded liquid feather edge (like video 00:05-00:10)
-      var grad = targetCtx.createRadialGradient(x, y, rad * 0.68, x, y, rad);
+      // Smooth feathered reveal edge so the Dokja transition blends seamlessly into the portrait
+      var grad = targetCtx.createRadialGradient(x, y, rad * 0.45, x, y, rad);
       grad.addColorStop(0, 'rgba(0,0,0,' + alpha.toFixed(3) + ')');
-      grad.addColorStop(0.72, 'rgba(0,0,0,' + (alpha * 0.94).toFixed(3) + ')');
-      grad.addColorStop(0.9, 'rgba(0,0,0,' + (alpha * 0.42).toFixed(3) + ')');
+      grad.addColorStop(0.62, 'rgba(0,0,0,' + (alpha * 0.88).toFixed(3) + ')');
+      grad.addColorStop(0.84, 'rgba(0,0,0,' + (alpha * 0.36).toFixed(3) + ')');
       grad.addColorStop(1, 'rgba(0,0,0,0)');
       targetCtx.fillStyle = grad;
       targetCtx.beginPath();
