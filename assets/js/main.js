@@ -139,7 +139,7 @@
           esc(proj.image) +
           '" target="_blank" rel="noopener noreferrer">Buka Gambar HD &#8599;</a>' +
           '</div>';
-        openPreview(proj.image + '?v=14', proj.title, body);
+        openPreview(proj.image + '?v=15', proj.title, body);
       }
       return;
     }
@@ -1063,12 +1063,12 @@
             '<div class="p-card-media' +
             fitCls +
             '" data-preview-src="' +
-            esc(p.image + '?v=14') +
+            esc(p.image + '?v=15') +
             '" data-preview-title="' +
             esc(p.title) +
             '">' +
             '<img src="' +
-            esc(p.image + '?v=14') +
+            esc(p.image + '?v=15') +
             '" alt="' +
             esc(p.title) +
             '" loading="lazy" />' +
