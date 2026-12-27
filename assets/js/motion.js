@@ -277,12 +277,13 @@
       while (c && c.parentNode !== car) c = c.parentNode;
       if (c !== last) reset();
       if (!c) return;
+      if (c.classList.contains('is-cert-card')) return;
       last = c;
       c.classList.add('tilt');
       c.style.animation = 'none';
       var r = c.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      c.style.transform = 'perspective(800px) rotateY(' + x * 10 + 'deg) rotateX(' + -y * 10 + 'deg) translateY(-8px)';
+      c.style.transform = 'perspective(1000px) rotateY(' + x * 5 + 'deg) rotateX(' + -y * 5 + 'deg) translateY(-6px)';
     });
     car.addEventListener('pointerleave', reset);
   }

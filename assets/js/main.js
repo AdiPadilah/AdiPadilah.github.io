@@ -135,6 +135,9 @@
           '</div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
           linksHtml +
+          '<a class="btn-pill btn-light-secondary btn-card-sm" href="' +
+          esc(proj.image) +
+          '" target="_blank" rel="noopener noreferrer">Buka Gambar HD &#8599;</a>' +
           '</div>';
         openPreview(proj.image + '?v=14', proj.title, body);
       }
@@ -183,6 +186,9 @@
         '<a class="btn-pill btn-blue btn-card-sm" href="' +
         esc(pageHref) +
         '">Buka Halaman Web &#8599;</a>' +
+        '<a class="btn-pill btn-light-secondary btn-card-sm" href="' +
+        esc(cert.image) +
+        '" target="_blank" rel="noopener noreferrer">Buka Gambar HD &#8599;</a>' +
         '<button type="button" class="btn-pill btn-light-secondary btn-card-sm" data-copy-url="' +
         esc(shareUrl) +
         '">Salin Link</button>' +
@@ -1033,6 +1039,13 @@
     if (!carouselEl) return;
 
     if (tab === 'projects') {
+      var containMap = {
+        'game-bath': ' is-contain-dark',
+        'pingpong-game': ' is-contain-dark',
+        'website-sekolah': ' is-contain-light',
+        'web-kasir-madu-jaya': ' is-contain-light',
+        'litera-uiux': ' is-contain-light'
+      };
       carouselEl.classList.remove('is-single');
       carouselEl.innerHTML = data.projects
         .map(function (p, i) {
@@ -1042,11 +1055,14 @@
               return '<span class="p-card-tag">' + esc(t) + '</span>';
             })
             .join('');
+          var fitCls = containMap[p.id] || '';
           return (
             '<article class="p-card" style="animation-delay:' +
             (baseDelay + Math.min(i * 55, 260)) +
             'ms;">' +
-            '<div class="p-card-media" data-preview-src="' +
+            '<div class="p-card-media' +
+            fitCls +
+            '" data-preview-src="' +
             esc(p.image + '?v=14') +
             '" data-preview-title="' +
             esc(p.title) +
