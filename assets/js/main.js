@@ -141,12 +141,77 @@
       return;
     }
 
+    function openCertModal(slug) {
+      var cert = data.certificates.find(function (item) {
+        return item.slug === slug;
+      });
+      if (!cert) return;
+      var pageHref = 'sertifikat/' + cert.slug + '.html';
+      var shareUrl = data.profile.siteUrl + '/' + pageHref;
+      var badgeBg = cert.isGold ? '#fef3c7;color:#92400e;' : '#e0efff;color:#005ad4;';
+      var verifyBtn = cert.officialUrl
+        ? '<a class="btn-pill btn-light-secondary btn-card-sm" href="' +
+          esc(cert.officialUrl) +
+          '" target="_blank" rel="noopener noreferrer">Verifikasi Resmi &#8599;</a>'
+        : '';
+      var body =
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;">' +
+        '<span style="font-size:0.74rem;font-weight:700;padding:4px 10px;border-radius:999px;background:' +
+        badgeBg +
+        '">' +
+        esc(cert.categoryLabel) +
+        '</span>' +
+        '<span style="font-size:0.82rem;font-weight:700;color:#475569;">' +
+        esc(cert.issuer) +
+        '</span>' +
+        '</div>' +
+        '<p style="margin:0;color:#334155;font-size:0.93rem;line-height:1.55;">' +
+        esc(cert.description) +
+        '</p>' +
+        '<div class="cert-modal-meta">' +
+        '<div class="cert-modal-row"><span>Terbit</span><strong>' +
+        esc(cert.issueDate) +
+        '</strong></div>' +
+        '<div class="cert-modal-row"><span>Masa Berlaku</span><strong>' +
+        esc(cert.expiryDate) +
+        '</strong></div>' +
+        '<div class="cert-modal-row"><span>ID Kredensial</span><strong>' +
+        esc(cert.credentialId) +
+        '</strong></div>' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+        '<a class="btn-pill btn-blue btn-card-sm" href="' +
+        esc(pageHref) +
+        '">Buka Halaman Web &#8599;</a>' +
+        '<button type="button" class="btn-pill btn-light-secondary btn-card-sm" data-copy-url="' +
+        esc(shareUrl) +
+        '">Salin Link</button>' +
+        verifyBtn +
+        '</div>';
+      openPreview(cert.image, cert.shortTitle || cert.title, body);
+    }
+
+    var certEl = e.target.closest('[data-cert-slug]');
+    if (certEl) {
+      openCertModal(certEl.getAttribute('data-cert-slug'));
+      return;
+    }
+
     var previewEl = e.target.closest('[data-preview-src]');
     if (previewEl) {
       openPreview(
         previewEl.getAttribute('data-preview-src'),
         previewEl.getAttribute('data-preview-title') || 'Pratinjau'
       );
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var certEl = e.target.closest && e.target.closest('[data-cert-slug]');
+    if (certEl) {
+      e.preventDefault();
+      certEl.click();
     }
   });
 
@@ -847,6 +912,7 @@
     if (!carouselEl) return;
 
     if (tab === 'projects') {
+      carouselEl.classList.remove('is-single');
       carouselEl.innerHTML = data.projects
         .map(function (p, i) {
           var tagsHtml = p.tags
@@ -904,20 +970,19 @@
       var list = data.certificates.filter(function (c) {
         return c.portfolioGroup === tab;
       });
+      carouselEl.classList.toggle('is-single', list.length === 1);
       carouselEl.innerHTML = list
         .map(function (c, i) {
-          var pageHref = 'sertifikat/' + c.slug + '.html';
-          var shareUrl = data.profile.siteUrl + '/' + pageHref;
           var badgeCls = c.isGold ? 'p-card-badge gold' : 'p-card-badge';
           return (
-            '<article class="p-card" style="animation-delay:' +
+            '<article class="p-card is-cert-card" role="button" tabindex="0" data-cert-slug="' +
+            esc(c.slug) +
+            '" aria-label="Lihat sertifikat ' +
+            esc(c.shortTitle) +
+            '" style="animation-delay:' +
             Math.min(i * 55, 260) +
             'ms;">' +
-            '<div class="p-card-media is-cert" data-preview-src="' +
-            esc(c.image) +
-            '" data-preview-title="' +
-            esc(c.title) +
-            '">' +
+            '<div class="p-card-media is-cert">' +
             '<img src="' +
             esc(c.image) +
             '" alt="' +
@@ -929,25 +994,6 @@
             esc(c.categoryLabel) +
             '</span>' +
             '<div class="cert-hover-pill"><span>View Certificate</span></div>' +
-            '</div>' +
-            '<div class="p-card-body">' +
-            '<div class="p-card-issuer">' +
-            esc(c.issuer) +
-            '</div>' +
-            '<h3 class="p-card-title">' +
-            esc(c.shortTitle) +
-            '</h3>' +
-            '<p class="p-card-desc">' +
-            esc(c.description) +
-            '</p>' +
-            '<div class="p-card-actions">' +
-            '<a class="btn-pill btn-blue btn-card-sm" href="' +
-            esc(pageHref) +
-            '">View Certificate</a>' +
-            '<button type="button" class="btn-pill btn-light-secondary btn-card-sm" data-copy-url="' +
-            esc(shareUrl) +
-            '">Salin Link</button>' +
-            '</div>' +
             '</div>' +
             '</article>'
           );

@@ -1119,6 +1119,58 @@ a {
   border-bottom: 1px solid var(--border-light);
 }
 
+.carousel-track.is-single {
+  justify-content: center;
+  grid-auto-columns: minmax(300px, 520px);
+}
+
+.p-card.is-cert-card {
+  cursor: pointer;
+  background: #ffffff;
+  padding: 0;
+}
+
+.p-card.is-cert-card:focus-visible {
+  outline: 2px solid #0070f3;
+  outline-offset: 3px;
+}
+
+.p-card.is-cert-card .p-card-media.is-cert {
+  aspect-ratio: 16 / 11;
+  padding: 14px;
+  background: #ffffff;
+  border-bottom: none;
+  cursor: pointer;
+}
+
+.cert-modal-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.cert-modal-row span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.cert-modal-row strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #0f172a;
+  margin-top: 2px;
+  word-break: break-word;
+}
+
 .p-card-media.is-cert {
   padding: 12px;
   background: #f8fafc;
