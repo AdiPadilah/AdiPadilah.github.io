@@ -94,6 +94,97 @@
     car.addEventListener('pointerleave', reset);
   }
 
+  // 5. Galeri 3D Foto Terbang Mengikuti Scroll (Portfolio & Contact, sesuai storyboard video)
+  var GALLERY_PHOTOS = [
+    { src: 'assets/gallery/gallery-01.jpg', wide: false, portrait: false, dx: -44, dy: 28, rot: -9, start: 0.00 },
+    { src: 'assets/gallery/gallery-02.jpg', wide: true,  portrait: false, dx: 42,  dy: -16, rot: 7,  start: 0.05 },
+    { src: 'assets/gallery/gallery-05.jpg', wide: true,  portrait: false, dx: -36, dy: -28, rot: -6, start: 0.11 },
+    { src: 'assets/gallery/gallery-08.jpg', wide: false, portrait: false, dx: 30,  dy: 32,  rot: 8,  start: 0.16 },
+    { src: 'assets/gallery/gallery-06.jpg', wide: false, portrait: true,  dx: 4,   dy: -34, rot: -4, start: 0.22 },
+    { src: 'assets/gallery/gallery-09.jpg', wide: false, portrait: false, dx: -46, dy: 6,   rot: -10,start: 0.28 },
+    { src: 'assets/gallery/gallery-04.jpg', wide: true,  portrait: false, dx: 45,  dy: 14,  rot: 6,  start: 0.34 },
+    { src: 'assets/gallery/gallery-10.jpg', wide: false, portrait: false, dx: -24, dy: 34,  rot: 5,  start: 0.40 },
+    { src: 'assets/gallery/gallery-03.jpg', wide: false, portrait: false, dx: 26,  dy: -30, rot: -7, start: 0.46 },
+    { src: 'assets/gallery/gallery-07.jpg', wide: false, portrait: true,  dx: -8,  dy: 10,  rot: 3,  start: 0.52 }
+  ];
+
+  var tunnel = document.getElementById('photoTunnel');
+  if (tunnel) {
+    var isContactTop = tunnel.classList.contains('is-contact-top');
+    var pin = document.createElement('div');
+    pin.className = 'photo-tunnel-pin';
+    var stage = document.createElement('div');
+    stage.className = 'photo-tunnel-stage';
+
+    var nodes = GALLERY_PHOTOS.map(function (item, idx) {
+      var el = document.createElement('div');
+      el.className = 'tunnel-photo' + (item.wide ? ' is-wide' : '') + (item.portrait ? ' is-portrait' : '');
+      var img = document.createElement('img');
+      img.src = item.src;
+      img.alt = 'Dokumentasi kegiatan ' + (idx + 1);
+      img.loading = 'lazy';
+      el.appendChild(img);
+      stage.appendChild(el);
+      return { el: el, item: item };
+    });
+
+    pin.appendChild(stage);
+
+    var hintEl = document.createElement('div');
+    hintEl.className = 'tunnel-hint';
+    hintEl.textContent = isContactTop ? 'SCROLL' : 'SCROLL KE BAWAH';
+    pin.appendChild(hintEl);
+
+    var endCta = null;
+    if (!isContactTop) {
+      endCta = document.createElement('div');
+      endCta.className = 'tunnel-end-cta';
+      endCta.innerHTML = '<span class="tunnel-end-label">Hubungi Saya</span>' +
+        '<a class="btn-pill btn-blue" href="contact.html">Buka Halaman Contact &rarr;</a>';
+      pin.appendChild(endCta);
+    }
+
+    tunnel.appendChild(pin);
+
+    var span = 0.48;
+    var virtualOffset = isContactTop ? 0.14 : 0.0;
+    updaters.push(function () {
+      var rawP = progress(tunnel);
+      var p = clamp(virtualOffset + rawP * (1 - virtualOffset));
+      var vwScale = Math.min(innerWidth, 1440) / 100;
+      var vhScale = Math.min(innerHeight, 920) / 100;
+
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var t = (p - n.item.start) / span;
+        if (t <= 0 || t >= 1) {
+          n.el.style.opacity = '0';
+          n.el.style.zIndex = '0';
+          continue;
+        }
+        var spread = Math.pow(t, 1.16);
+        var tx = n.item.dx * spread * vwScale;
+        var ty = n.item.dy * spread * vhScale;
+        var sc = 0.24 + Math.pow(t, 1.32) * 1.52;
+        var rot = n.item.rot * (0.35 + t * 0.65);
+        var op = t < 0.2 ? (t / 0.2) : (t > 0.72 ? Math.max(0, 1 - (t - 0.72) / 0.28) : 1);
+
+        n.el.style.opacity = op.toFixed(3);
+        n.el.style.zIndex = String(Math.round(t * 100));
+        n.el.style.transform =
+          'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) ' +
+          'rotate(' + rot.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+      }
+
+      hintEl.style.opacity = String(Math.max(0, 1 - rawP * 4.2).toFixed(3));
+      if (endCta) {
+        var ctaOp = clamp((rawP - 0.78) / 0.18);
+        endCta.style.opacity = ctaOp.toFixed(3);
+        endCta.classList.toggle('is-active', ctaOp > 0.25);
+      }
+    });
+  }
+
   var queued = false;
   function tick() { queued = false; updaters.forEach(function (f) { f(); }); }
   addEventListener('scroll', function () {
