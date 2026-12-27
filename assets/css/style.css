@@ -261,10 +261,11 @@ a {
 
 .hero-welcome-title {
   margin: 0;
-  font-size: clamp(2.15rem, 6.2vw, 4.95rem);
+  font-size: clamp(1.9rem, 5.4vw, 4.4rem);
   font-weight: 900;
-  line-height: 0.93;
-  letter-spacing: -0.04em;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
   text-transform: uppercase;
   color: #ffffff;
   text-shadow: 0 16px 44px rgba(0, 0, 0, 0.55), 0 0 42px rgba(251, 191, 36, 0.24);
