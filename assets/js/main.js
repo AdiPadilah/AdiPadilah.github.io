@@ -136,7 +136,7 @@
           '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
           linksHtml +
           '</div>';
-        openPreview(proj.image, proj.title, body);
+        openPreview(proj.image + '?v=14', proj.title, body);
       }
       return;
     }
@@ -162,13 +162,11 @@
   var portfolioBand = document.getElementById('portfolio');
   var portraitStage = document.getElementById('portraitStage');
   var portraitCanvas = document.getElementById('portraitCanvas');
-  var portraitHint = document.getElementById('portraitHint');
   var modeBtns = document.querySelectorAll('#portraitModeBar .pmode-btn');
 
-  // 3-Mode Cinematic Portrait Reveal Engine (Energy-Burn Mask + Sparks + Symmetric Split + Awakening Sweep):
+  // 2-Mode Cinematic Portrait Reveal Engine (Energy-Burn Mask + Sparks + Awakening Sweep):
   // 1) "liquid" — Organic jagged ink-burn portal following cursor with glowing crimson rim & rising sparks
-  // 2) "split"  — Glowing energy slash divider proving exact symmetrical eye/nose/chin alignment (Adi | Dokja)
-  // 3) "full"   — Dramatic full curved energy-wave sweep transforming Adi into horned Kim Dokja
+  // 2) "full"   — Dramatic full curved energy-wave sweep transforming Adi into horned Kim Dokja
   if (portraitStage && portraitCanvas && portraitCanvas.getContext) {
     var CW = 768;
     var CH = 1024;
@@ -215,8 +213,6 @@
     var targetPt = null;
     var springPt = null;
     var prevSpringPt = null;
-    var splitX = 0.5;
-    var targetSplitX = 0.5;
     var fullProgress = 0;
     var fullTarget = 1;
     var lastSparkTime = 0;
@@ -330,75 +326,6 @@
       }
     }
 
-    function drawSplitFrame(now, dt) {
-      splitX += (targetSplitX - splitX) * 0.18;
-      var cut = Math.max(0, Math.min(CW, splitX * CW));
-
-      ctx.clearRect(0, 0, CW, CH);
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, 0, cut, CH);
-      ctx.clip();
-      ctx.drawImage(baseImg, 0, 0, CW, CH);
-      ctx.restore();
-
-      if (heroReady) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(cut, 0, CW - cut, CH);
-        ctx.clip();
-        ctx.drawImage(heroImg, 0, 0, CW, CH);
-        ctx.restore();
-      }
-
-      // Glowing energy slash seam + white-hot core
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      var halo = ctx.createLinearGradient(cut - 36, 0, cut + 36, 0);
-      halo.addColorStop(0, 'rgba(239,68,68,0)');
-      halo.addColorStop(0.5, 'rgba(239,68,68,0.42)');
-      halo.addColorStop(1, 'rgba(239,68,68,0)');
-      ctx.fillStyle = halo;
-      ctx.fillRect(cut - 36, 0, 72, CH);
-      ctx.restore();
-
-      ctx.save();
-      ctx.strokeStyle = 'rgba(255, 224, 224, 0.95)';
-      ctx.shadowColor = 'rgba(239, 68, 68, 0.95)';
-      ctx.shadowBlur = 22;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(cut, 12);
-      ctx.lineTo(cut, CH - 12);
-      ctx.stroke();
-
-      // Subtle floating pills showing symmetry side labels
-      ctx.shadowBlur = 0;
-      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
-      if (cut > 110) {
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
-        ctx.fillRect(24, 28, 72, 34);
-        ctx.fillStyle = '#e2e8f0';
-        ctx.fillText('ADI', 43, 52);
-      }
-      if (CW - cut > 130) {
-        ctx.fillStyle = 'rgba(127, 29, 29, 0.78)';
-        ctx.fillRect(CW - 124, 28, 100, 34);
-        ctx.fillStyle = '#fecaca';
-        ctx.fillText('DOKJA', CW - 107, 52);
-      }
-      ctx.restore();
-
-      if (Math.abs(targetSplitX - splitX) > 0.003 && now - lastSparkTime > 38) {
-        spawnSparks(cut, 220 + Math.random() * 520, 2, 16, 1.4);
-        lastSparkTime = now;
-      }
-      updateAndDrawSparks(dt);
-
-      portraitStage.classList.add('canvas-ready');
-      if (Math.abs(targetSplitX - splitX) > 0.002 || sparks.length > 0) scheduleFrame();
-    }
-
     function drawFullFrame(now, dt) {
       fullProgress += (fullTarget - fullProgress) * 0.085;
       var sweepY = fullProgress * CH * 1.16 - 50;
@@ -485,10 +412,6 @@
       lastFrameNow = now;
       if (!baseReady) return;
 
-      if (mode === 'split') {
-        drawSplitFrame(now, dt);
-        return;
-      }
       if (mode === 'full') {
         drawFullFrame(now, dt);
         return;
@@ -591,8 +514,7 @@
       var rect = portraitStage.getBoundingClientRect();
       return {
         x: ((clientX - rect.left) / rect.width) * CW,
-        y: ((clientY - rect.top) / rect.height) * CH,
-        nx: Math.max(0, Math.min(1, (clientX - rect.left) / rect.width))
+        y: ((clientY - rect.top) / rect.height) * CH
       };
     }
 
@@ -605,16 +527,10 @@
       stamps = [];
       sparks = [];
       if (nextMode === 'liquid') {
-        if (portraitHint) portraitHint.textContent = 'Arahkan kursor untuk membakar portal';
         drawStaticBase();
-      } else if (nextMode === 'split') {
-        targetSplitX = 0.5;
-        if (portraitHint) portraitHint.textContent = 'Geser kiri / kanan untuk membelah';
-        scheduleFrame();
       } else if (nextMode === 'full') {
         fullProgress = 0;
         fullTarget = 1;
-        if (portraitHint) portraitHint.textContent = 'Klik untuk bolak-balik Adi ↔ Dokja';
         scheduleFrame();
       }
     }
@@ -635,13 +551,8 @@
     portraitStage.addEventListener('pointerenter', function (e) {
       if (e.pointerType === 'touch') return;
       isHovering = true;
-      portraitStage.classList.add('is-erasing', 'has-interacted');
+      portraitStage.classList.add('is-erasing');
       var pt = clientToCanvas(e.clientX, e.clientY);
-      if (mode === 'split') {
-        targetSplitX = pt.nx;
-        scheduleFrame();
-        return;
-      }
       if (mode === 'full') return;
       targetPt = { x: pt.x, y: pt.y };
       springPt = { x: pt.x, y: pt.y };
@@ -652,12 +563,6 @@
 
     portraitStage.addEventListener('pointermove', function (e) {
       var pt = clientToCanvas(e.clientX, e.clientY);
-      portraitStage.classList.add('has-interacted');
-      if (mode === 'split') {
-        targetSplitX = pt.nx;
-        scheduleFrame();
-        return;
-      }
       if (mode === 'full') return;
       if (e.pointerType !== 'touch') {
         isHovering = true;
@@ -680,14 +585,8 @@
     });
 
     portraitStage.addEventListener('click', function () {
-      portraitStage.classList.add('has-interacted');
       if (mode === 'full') {
         fullTarget = fullTarget > 0.5 ? 0 : 1;
-        scheduleFrame();
-        return;
-      }
-      if (mode === 'split') {
-        targetSplitX = targetSplitX > 0.45 && targetSplitX < 0.55 ? 0.08 : 0.5;
         scheduleFrame();
         return;
       }
@@ -716,8 +615,8 @@
     heroImg.onload = function () {
       heroReady = true;
     };
-    baseImg.src = 'assets/img/adi-portrait-base.png?v=13';
-    heroImg.src = 'assets/img/adi-portrait-hero.png?v=13';
+    baseImg.src = 'assets/img/adi-portrait-base.png?v=14';
+    heroImg.src = 'assets/img/adi-portrait-hero.png?v=14';
     if (baseImg.complete && baseImg.naturalWidth > 0) {
       baseReady = true;
       drawStaticBase();
@@ -911,12 +810,12 @@
           return (
             '<article class="p-card">' +
             '<div class="p-card-media" data-preview-src="' +
-            esc(p.image) +
+            esc(p.image + '?v=14') +
             '" data-preview-title="' +
             esc(p.title) +
             '">' +
             '<img src="' +
-            esc(p.image) +
+            esc(p.image + '?v=14') +
             '" alt="' +
             esc(p.title) +
             '" loading="lazy" />' +
@@ -1038,7 +937,7 @@
   }
 
   // =========================================================
-  // QUICK SHARE LIST + CONTACT EMAIL LAUNCHER
+  // QUICK SHARE LIST
   // =========================================================
   var quickShareEl = document.getElementById('quickShareList');
   if (quickShareEl) {
@@ -1070,19 +969,5 @@
         );
       })
       .join('');
-  }
-
-  var contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = document.getElementById('senderName').value.trim();
-      var email = document.getElementById('senderEmail').value.trim();
-      var message = document.getElementById('senderMessage').value.trim();
-      var subject = encodeURIComponent('[Portofolio] Pesan dari ' + name);
-      var body = encodeURIComponent('Nama: ' + name + '\nEmail: ' + email + '\n\nPesan:\n' + message);
-      window.location.href = 'mailto:' + data.profile.email + '?subject=' + subject + '&body=' + body;
-      showToast('Membuka aplikasi email untuk mengirim ke ' + data.profile.email);
-    });
   }
 })();

@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=13" />
+  <link rel="stylesheet" href="assets/css/style.css?v=14" />
 
   <script type="application/ld+json">
   {
@@ -106,12 +106,11 @@
             class="portrait-stage"
             id="portraitStage"
             data-mode="liquid"
-            title="Arahkan kursor atau sentuh foto"
           >
             <div class="portrait-aura"></div>
             <img
               class="portrait-fallback"
-              src="assets/img/adi-portrait-base.png?v=13"
+              src="assets/img/adi-portrait-base.png?v=14"
               alt="Adi Padilah A"
             />
             <canvas
@@ -122,12 +121,10 @@
               role="img"
               aria-label="Foto Adi Padilah A dan karakter Kim Dokja interaktif"
             ></canvas>
-            <div class="portrait-hint" id="portraitHint">Arahkan kursor untuk membakar portal</div>
           </div>
 
           <div class="portrait-mode-bar" id="portraitModeBar" role="tablist" aria-label="Mode efek foto">
             <button type="button" class="pmode-btn active" data-pmode="liquid" role="tab">Kuas</button>
-            <button type="button" class="pmode-btn" data-pmode="split" role="tab">Belah</button>
             <button type="button" class="pmode-btn" data-pmode="full" role="tab">Penuh</button>
           </div>
         </div>
@@ -237,28 +234,28 @@
         <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="Geser ke kanan">&rsaquo;</button>
       </div>
 
-      <!-- Interactive Fanned Highlight Cards (hover to fan out, click to inspect) -->
+      <!-- Interactive Fanned Certificates Deck (certificates only, hover to fan out, click to inspect) -->
       <div class="highlights-deck-section">
-        <div class="highlights-deck-caption">Sorotan Karya &amp; Sertifikasi Terverifikasi (Klik untuk Perbesar)</div>
+        <div class="highlights-deck-caption">Sorotan Sertifikasi Terverifikasi (Klik untuk Perbesar)</div>
         <div class="fan-deck">
           <div class="fan-card" data-preview-src="assets/cert/piagam-fospan-2026.jpg" data-preview-title="Medali Emas FOSPAN 2026">
             <img src="assets/cert/piagam-fospan-2026.jpg" alt="Piagam Medali Emas FOSPAN 2026" />
             <div class="fan-card-label">Medali Emas FOSPAN</div>
           </div>
-          <div class="fan-card" data-preview-src="assets/projects/game-bath.jpg" data-preview-title="Game Born After the End (BATH)">
-            <img src="assets/projects/game-bath.jpg" alt="Game Born After the End" />
-            <div class="fan-card-label">Game BATH (Unity)</div>
+          <div class="fan-card" data-preview-src="assets/cert/dicoding-dasar-pemrograman-web.jpg" data-preview-title="Belajar Dasar Pemrograman Web">
+            <img src="assets/cert/dicoding-dasar-pemrograman-web.jpg" alt="Sertifikat Belajar Dasar Pemrograman Web" />
+            <div class="fan-card-label">Pemrograman Web</div>
           </div>
           <div class="fan-card" data-preview-src="assets/cert/dicoding-junior-software-engineer.jpg" data-preview-title="Sertifikat Industri Junior Software Engineer">
-            <img src="assets/cert/dicoding-junior-software-engineer.jpg" alt="Sertifikat Industri Dicoding" />
+            <img src="assets/cert/dicoding-junior-software-engineer.jpg" alt="Sertifikat Industri Junior Software Engineer" />
             <div class="fan-card-label">Junior Software Engineer</div>
           </div>
-          <div class="fan-card" data-preview-src="assets/projects/peminjaman-alat-ukk.jpg" data-preview-title="Aplikasi Peminjaman Alat (UKK RPL)">
-            <img src="assets/projects/peminjaman-alat-ukk.jpg" alt="Peminjaman Alat UKK" />
-            <div class="fan-card-label">UKK Peminjaman Alat</div>
+          <div class="fan-card" data-preview-src="assets/cert/dicoding-prinsip-solid.jpg" data-preview-title="Belajar Prinsip Pemrograman SOLID">
+            <img src="assets/cert/dicoding-prinsip-solid.jpg" alt="Sertifikat Belajar Prinsip Pemrograman SOLID" />
+            <div class="fan-card-label">Prinsip SOLID</div>
           </div>
           <div class="fan-card" data-preview-src="assets/cert/senopati-paham-ai.jpg" data-preview-title="Program Paham AI — Nilai 95">
-            <img src="assets/cert/senopati-paham-ai.jpg" alt="Sertifikat Paham AI" />
+            <img src="assets/cert/senopati-paham-ai.jpg" alt="Sertifikat Program Paham AI" />
             <div class="fan-card-label">Paham AI (Nilai 95)</div>
           </div>
         </div>
@@ -267,61 +264,40 @@
       <!-- Contact & Quick Credential Sharing Section -->
       <section class="contact-section" id="contact">
         <div class="contact-grid">
-          <div class="contact-stack">
-            <div class="light-card">
-              <h3>Hubungi</h3>
-              <p class="light-card-sub">Ada yang mau didiskusikan soal proyek web, game Unity, atau PKL? Langsung kirim pesan ya!</p>
-              <form id="contactForm">
-                <div class="form-group">
-                  <label for="senderName">Nama Anda</label>
-                  <input class="form-control" id="senderName" type="text" placeholder="Nama Anda" required />
-                </div>
-                <div class="form-group">
-                  <label for="senderEmail">Email Anda</label>
-                  <input class="form-control" id="senderEmail" type="email" placeholder="email@contoh.com" required />
-                </div>
-                <div class="form-group">
-                  <label for="senderMessage">Pesan Anda</label>
-                  <textarea class="form-control" id="senderMessage" placeholder="Tulis pesan Anda di sini..." required></textarea>
-                </div>
-                <button type="submit" class="btn-pill btn-blue" style="width:100%;">Kirim via Email (incheon688@gmail.com)</button>
-              </form>
-            </div>
-
-            <div class="light-card">
-              <h3>Find Me</h3>
-              <div class="find-me-list">
-                <a class="find-me-row" href="https://www.linkedin.com/in/adi-padilah-a-543767458" target="_blank" rel="noopener noreferrer">
-                  <div class="find-me-left">
-                    <span class="find-me-icon">in</span>
-                    <div>
-                      <div class="find-me-title">Let's Connect on LinkedIn</div>
-                      <div class="find-me-handle">Adi Padilah A</div>
-                    </div>
+          <div class="light-card">
+            <h3>Find Me</h3>
+            <p class="light-card-sub">Terhubung melalui LinkedIn, GitHub, atau email langsung.</p>
+            <div class="find-me-list">
+              <a class="find-me-row" href="https://www.linkedin.com/in/adi-padilah-a-543767458" target="_blank" rel="noopener noreferrer">
+                <div class="find-me-left">
+                  <span class="find-me-icon">in</span>
+                  <div>
+                    <div class="find-me-title">Let's Connect on LinkedIn</div>
+                    <div class="find-me-handle">Adi Padilah A</div>
                   </div>
-                  <span>&#8599;</span>
-                </a>
-                <a class="find-me-row" href="https://github.com/AdiPadilah" target="_blank" rel="noopener noreferrer">
-                  <div class="find-me-left">
-                    <span class="find-me-icon">GH</span>
-                    <div>
-                      <div class="find-me-title">GitHub Repositories</div>
-                      <div class="find-me-handle">@AdiPadilah</div>
-                    </div>
+                </div>
+                <span>&#8599;</span>
+              </a>
+              <a class="find-me-row" href="https://github.com/AdiPadilah" target="_blank" rel="noopener noreferrer">
+                <div class="find-me-left">
+                  <span class="find-me-icon">GH</span>
+                  <div>
+                    <div class="find-me-title">GitHub Repositories</div>
+                    <div class="find-me-handle">@AdiPadilah</div>
                   </div>
-                  <span>&#8599;</span>
-                </a>
-                <a class="find-me-row" href="mailto:incheon688@gmail.com">
-                  <div class="find-me-left">
-                    <span class="find-me-icon">@</span>
-                    <div>
-                      <div class="find-me-title">Email Langsung</div>
-                      <div class="find-me-handle">incheon688@gmail.com</div>
-                    </div>
+                </div>
+                <span>&#8599;</span>
+              </a>
+              <a class="find-me-row" href="mailto:incheon688@gmail.com">
+                <div class="find-me-left">
+                  <span class="find-me-icon">@</span>
+                  <div>
+                    <div class="find-me-title">Email Langsung</div>
+                    <div class="find-me-handle">incheon688@gmail.com</div>
                   </div>
-                  <span>&#8599;</span>
-                </a>
-              </div>
+                </div>
+                <span>&#8599;</span>
+              </a>
             </div>
           </div>
 
@@ -414,7 +390,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=13"></script>
-  <script src="assets/js/main.js?v=13"></script>
+  <script src="assets/js/data.js?v=14"></script>
+  <script src="assets/js/main.js?v=14"></script>
 </body>
 </html>
