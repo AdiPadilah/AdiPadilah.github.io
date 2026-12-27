@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=27" />
+  <link rel="stylesheet" href="assets/css/style.css?v=28" />
 
   <script type="application/ld+json">
   {
@@ -196,50 +196,38 @@
         </div>
       </div>
 
-      <!-- 3 Interactive Stacked-Preview Glass Folders -->
+      <!-- 3 Interactive Stacked-Preview Glass Folders (card count dynamically matches real items) -->
       <div class="folders-row reveal-el" aria-label="Kategori Portofolio">
-        <button type="button" class="folder-card" data-jump-tab="projects">
+        <button type="button" class="folder-card" data-jump-tab="projects" id="folderProjects">
           <div class="folder-back"><div class="folder-tab"></div></div>
-          <div class="folder-thumbs">
-            <div class="folder-mini"><img src="assets/projects/peminjaman-alat-ukk.jpg" alt="" /></div>
-            <div class="folder-mini"><img src="assets/projects/game-bath.jpg" alt="" /></div>
-            <div class="folder-mini"><img src="assets/projects/pingpong-game.jpg" alt="" /></div>
-          </div>
+          <div class="folder-thumbs" id="folderProjectsThumbs"></div>
           <div class="folder-front">
             <div>
-              <div class="folder-count">10</div>
+              <div class="folder-count" id="folderProjectsCount">10</div>
               <div class="folder-label">Projects</div>
             </div>
             <span class="folder-dots">&bull;&bull;&bull;</span>
           </div>
         </button>
 
-        <button type="button" class="folder-card" data-jump-tab="certificates">
+        <button type="button" class="folder-card" data-jump-tab="certificates" id="folderCerts">
           <div class="folder-back"><div class="folder-tab"></div></div>
-          <div class="folder-thumbs">
-            <div class="folder-mini is-paper"><img src="assets/cert/dicoding-junior-software-engineer.jpg" alt="" /></div>
-            <div class="folder-mini is-paper"><img src="assets/cert/senopati-paham-ai.jpg" alt="" /></div>
-            <div class="folder-mini is-paper"><img src="assets/cert/dicoding-dasar-pemrograman-web.jpg" alt="" /></div>
-          </div>
+          <div class="folder-thumbs" id="folderCertsThumbs"></div>
           <div class="folder-front">
             <div>
-              <div class="folder-count">9</div>
+              <div class="folder-count" id="folderCertsCount">9</div>
               <div class="folder-label">Certificates</div>
             </div>
             <span class="folder-dots">&bull;&bull;&bull;</span>
           </div>
         </button>
 
-        <button type="button" class="folder-card" data-jump-tab="awards">
+        <button type="button" class="folder-card" data-jump-tab="awards" id="folderAwards">
           <div class="folder-back"><div class="folder-tab"></div></div>
-          <div class="folder-thumbs">
-            <div class="folder-mini is-paper"><img src="assets/cert/piagam-fospan-2026.jpg" alt="" /></div>
-            <div class="folder-mini is-paper"><img src="assets/cert/piagam-fospan-2026.jpg" alt="" /></div>
-            <div class="folder-mini is-paper"><img src="assets/cert/senopati-paham-ai.jpg" alt="" /></div>
-          </div>
+          <div class="folder-thumbs" id="folderAwardsThumbs"></div>
           <div class="folder-front">
             <div>
-              <div class="folder-count">1</div>
+              <div class="folder-count" id="folderAwardsCount">1</div>
               <div class="folder-label">Awards</div>
             </div>
             <span class="folder-dots">&bull;&bull;&bull;</span>
@@ -437,7 +425,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=27"></script>
-  <script src="assets/js/main.js?v=27"></script>
+  <script src="assets/js/data.js?v=28"></script>
+  <script src="assets/js/main.js?v=28"></script>
 </body>
 </html>

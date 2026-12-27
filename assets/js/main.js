@@ -748,6 +748,72 @@
   }
 
   // =========================================================
+  // DYNAMIC 3D GLASS FOLDERS (EXACT ITEM COUNT: 10 / 9 / 1)
+  // =========================================================
+  function populateFolderThumbs(thumbsId, countId, items, isPaper) {
+    var thumbsEl = document.getElementById(thumbsId);
+    var countEl = document.getElementById(countId);
+    if (countEl) countEl.textContent = String(items.length);
+    if (!thumbsEl) return;
+    var n = items.length;
+    thumbsEl.innerHTML = items
+      .map(function (item, i) {
+        var t = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;
+        // Rest: flat tucked low inside glass lip with subtle staggered paper stack edges
+        var rx = n === 1 ? 0 : t * 24;
+        var ry = n === 1 ? 10 : 12 + Math.abs(t) * 8 - (i % 2) * 2;
+        var rr = n === 1 ? 0 : t * 3.5;
+        // Hover: dramatic fanned cascade revealing every single document in the folder!
+        var ox = n === 1 ? 0 : t * 76;
+        var oy = n === 1 ? -44 : -56 + Math.abs(t) * 26;
+        var or = n === 1 ? 0 : t * 18;
+        var delay = n === 1 ? 0 : i * 20;
+        var cls = isPaper ? 'folder-mini is-paper' : 'folder-mini';
+        var src = item.image + (isPaper ? '' : '?v=14');
+        return (
+          '<div class="' +
+          cls +
+          '" style="z-index:' +
+          (i + 1) +
+          ';--rx:' +
+          rx.toFixed(1) +
+          'px;--ry:' +
+          ry.toFixed(1) +
+          'px;--rr:' +
+          rr.toFixed(1) +
+          'deg;--ox:' +
+          ox.toFixed(1) +
+          'px;--oy:' +
+          oy.toFixed(1) +
+          'px;--or:' +
+          or.toFixed(1) +
+          'deg;--delay:' +
+          delay +
+          'ms;">' +
+          '<img src="' +
+          esc(src) +
+          '" alt="" loading="lazy" />' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  populateFolderThumbs('folderProjectsThumbs', 'folderProjectsCount', data.projects, false);
+  populateFolderThumbs(
+    'folderCertsThumbs',
+    'folderCertsCount',
+    data.certificates.filter(function (c) { return c.portfolioGroup === 'certificates'; }),
+    true
+  );
+  populateFolderThumbs(
+    'folderAwardsThumbs',
+    'folderAwardsCount',
+    data.certificates.filter(function (c) { return c.portfolioGroup === 'awards'; }),
+    true
+  );
+
+  // =========================================================
   // PORTFOLIO CAROUSEL + TABS + 3 GLASS FOLDERS LINKING
   // =========================================================
   var carouselEl = document.getElementById('portfolioCarousel');

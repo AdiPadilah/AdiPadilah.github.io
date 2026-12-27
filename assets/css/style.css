@@ -717,7 +717,8 @@ a {
 }
 
 /* =========================================================
-   3 INTERACTIVE 3D GLASS FOLDERS (PROJECTS / CERTS / AWARDS)
+   3 INTERACTIVE 3D GLASS FOLDERS (EXACT VIDEO CHOREOGRAPHY)
+   Card count inside each folder matches real item count (10 / 9 / 1)
    ========================================================= */
 .folders-row {
   display: grid;
@@ -725,6 +726,7 @@ a {
   gap: 32px;
   max-width: 980px;
   margin: 0 auto;
+  padding-top: 24px;
 }
 
 .folder-card {
@@ -736,8 +738,30 @@ a {
   background: transparent;
   text-align: left;
   font-family: inherit;
-  perspective: 900px;
+  perspective: 950px;
   transform-style: preserve-3d;
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.96);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folders-row.is-visible .folder-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.folders-row.is-visible .folder-card:nth-child(2) {
+  transition-delay: 85ms;
+}
+
+.folders-row.is-visible .folder-card:nth-child(3) {
+  transition-delay: 170ms;
+}
+
+.folder-card:hover,
+.folder-card:focus-visible {
+  z-index: 8;
+  outline: none;
 }
 
 .folder-back {
@@ -750,12 +774,14 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 0 20px 22px 22px;
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.4s ease;
 }
 
-.folder-card:hover .folder-back {
-  border-color: rgba(255, 255, 255, 0.22);
-  transform: translateY(-2px);
+.folder-card:hover .folder-back,
+.folder-card:focus-visible .folder-back {
+  border-color: rgba(148, 163, 184, 0.28);
+  transform: translateY(-3px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.68);
 }
 
 .folder-tab {
@@ -771,35 +797,44 @@ a {
   border-radius: 14px 16px 0 0;
 }
 
-/* Peeking Fanned Preview Cards inside Folder */
+/* Stacked Preview Cards inside Folder (dynamic count = real data count) */
 .folder-thumbs {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  top: 24px;
-  height: 132px;
+  inset: 24px 0 0;
+  height: 140px;
   z-index: 2;
   pointer-events: none;
 }
 
 .folder-mini {
+  --rx: 0px;
+  --ry: 16px;
+  --rr: 0deg;
+  --ox: 0px;
+  --oy: -48px;
+  --or: 0deg;
+  --delay: 0ms;
   position: absolute;
-  top: 32px;
-  width: 58%;
-  height: 98px;
-  border-radius: 11px;
+  left: 50%;
+  top: 30px;
+  width: 158px;
+  height: 102px;
+  margin-left: -79px;
+  border-radius: 10px;
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+  border: 2px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
   background: #0f172a;
   transform-origin: bottom center;
-  transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+  transform: translate3d(var(--rx), var(--ry), 0) rotate(var(--rr)) scale(0.92);
+  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1) var(--delay), box-shadow 0.36s ease;
+  will-change: transform;
 }
 
 .folder-mini.is-paper {
-  background: #f8fafc;
-  padding: 4px;
-  border-color: rgba(255, 255, 255, 0.85);
+  background: #ffffff;
+  padding: 3px;
+  border-color: rgba(255, 255, 255, 0.92);
 }
 
 .folder-mini img {
@@ -813,66 +848,43 @@ a {
   object-fit: contain;
 }
 
-.folder-mini:nth-child(1) {
-  left: 5%;
-  transform: rotate(-4deg) translateY(6px);
+.folder-card:hover .folder-mini,
+.folder-card:focus-visible .folder-mini {
+  transform: translate3d(var(--ox), var(--oy), 0) rotate(var(--or)) scale(1.03);
+  transition: transform 0.56s cubic-bezier(0.34, 1.48, 0.64, 1) var(--delay), box-shadow 0.38s ease;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.56);
 }
 
-.folder-mini:nth-child(2) {
-  left: 21%;
-  z-index: 2;
-  transform: rotate(0deg) translateY(0);
-}
-
-.folder-mini:nth-child(3) {
-  left: 37%;
-  transform: rotate(4deg) translateY(6px);
-}
-
-.folder-card:hover .folder-mini:nth-child(1) {
-  transform: rotate(-16deg) translate(-18px, -38px) scale(1.04);
-  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55);
-}
-
-.folder-card:hover .folder-mini:nth-child(2) {
-  transform: rotate(0deg) translateY(-50px) scale(1.1);
-  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.6);
-}
-
-.folder-card:hover .folder-mini:nth-child(3) {
-  transform: rotate(16deg) translate(18px, -36px) scale(1.04);
-  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55);
-}
-
-/* Front Frosted Glass Pocket with 3D tilt + top specular rim */
+/* Front Frosted Glass Pocket with crisp video-style 3D hinge + top specular lip */
 .folder-front {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   height: 128px;
-  z-index: 3;
+  z-index: 20;
   padding: 20px 22px;
   border-radius: 20px 20px 22px 22px;
-  background: linear-gradient(180deg, rgba(35, 46, 65, 0.58) 0%, rgba(12, 18, 30, 0.94) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(180deg, rgba(35, 46, 65, 0.56) 0%, rgba(11, 17, 29, 0.94) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
   border-left: 1px solid rgba(255, 255, 255, 0.1);
   border-right: 1px solid rgba(255, 255, 255, 0.1);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 -4px 18px rgba(0, 0, 0, 0.24);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   transform-origin: bottom center;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease;
 }
 
-.folder-card:hover .folder-front {
-  transform: rotateX(-13deg) translateY(2px);
-  border-top-color: rgba(147, 197, 253, 0.72);
-  background: linear-gradient(180deg, rgba(45, 59, 84, 0.62) 0%, rgba(12, 18, 30, 0.96) 100%);
+.folder-card:hover .folder-front,
+.folder-card:focus-visible .folder-front {
+  transform: rotateX(-24deg) translateY(3px);
+  border-top-color: rgba(147, 197, 253, 0.8);
+  background: linear-gradient(180deg, rgba(48, 63, 90, 0.6) 0%, rgba(11, 17, 29, 0.96) 100%);
 }
 
 .folder-count {
@@ -1981,7 +1993,8 @@ a {
     transition-duration: 0.01ms !important;
   }
   .reveal-el,
-  .timeline-row {
+  .timeline-row,
+  .folder-card {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
