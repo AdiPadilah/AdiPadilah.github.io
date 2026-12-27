@@ -716,8 +716,8 @@
     heroImg.onload = function () {
       heroReady = true;
     };
-    baseImg.src = 'assets/img/adi-portrait-base.png?v=12';
-    heroImg.src = 'assets/img/adi-portrait-hero.png?v=12';
+    baseImg.src = 'assets/img/adi-portrait-base.png?v=13';
+    heroImg.src = 'assets/img/adi-portrait-hero.png?v=13';
     if (baseImg.complete && baseImg.naturalWidth > 0) {
       baseReady = true;
       drawStaticBase();
