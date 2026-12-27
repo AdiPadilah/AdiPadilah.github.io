@@ -678,7 +678,7 @@
     if (link.getAttribute('target') === '_blank' || link.hasAttribute('download')) return;
     var href = link.getAttribute('href') || '';
     if (!href || href.charAt(0) === '#' || href.indexOf('http') === 0 || href.indexOf('mailto:') === 0) return;
-    var isInternalPage = /^(index\.html|portfolio\.html|contact\.html)(#.*)?$/i.test(href);
+    var isInternalPage = /^(index\.html|portfolio\.html|contact\.html)(\?[^#]*)?(#.*)?$/i.test(href);
     if (!isInternalPage) return;
 
     var curActiveLink = floatingNav ? floatingNav.querySelector('a.active') : null;
@@ -686,7 +686,7 @@
     var fromTheme = floatingNav && floatingNav.classList.contains('is-light') ? 'light' : 'dark';
     if (pageName === 'portfolio' || pageName === 'contact') fromTheme = 'light';
 
-    var targetBase = href.split('#')[0].toLowerCase();
+    var targetBase = href.split('#')[0].split('?')[0].toLowerCase();
     var samePage =
       (targetBase === 'portfolio.html' && pageName === 'portfolio') ||
       (targetBase === 'contact.html' && pageName === 'contact') ||

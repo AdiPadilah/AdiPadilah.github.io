@@ -65,6 +65,7 @@
     onReveal();
 
     var finished = false;
+    var started = false;
     var rafId = null;
     var startTime = performance.now();
 
@@ -120,7 +121,33 @@
       }
     }
 
-    rafId = requestAnimationFrame(frame);
+    function startAnimation() {
+      if (started || finished) return;
+      started = true;
+      startTime = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
+
+    // Tunggu sebentar foto pertama siap (maks 650ms) agar animasi tidak berjalan kosong saat koneksi lambat
+    var imgs = nodes.map(function (n) { return n.el.querySelector('img'); }).filter(Boolean);
+    var readyCount = 0;
+    var needed = Math.min(4, imgs.length);
+    if (!needed) {
+      startAnimation();
+    } else {
+      var onImgReady = function () {
+        readyCount++;
+        if (readyCount >= needed) startAnimation();
+      };
+      imgs.forEach(function (im) {
+        if (im.complete) onImgReady();
+        else {
+          im.addEventListener('load', onImgReady, { once: true });
+          im.addEventListener('error', onImgReady, { once: true });
+        }
+      });
+      if (!started) setTimeout(startAnimation, 650);
+    }
   }
 
   // Preload 10 foto diam-diam agar saat opening mulai semuanya langsung tajam
@@ -135,9 +162,16 @@
   var main = document.querySelector('main');
   var nav = document.getElementById('floatingNav');
 
-  // 1. Portfolio (tanpa hash):
+  var isFolderOpen = /(?:\?|&)open=1(?:&|$)/.test(location.search || '');
+  if (isFolderOpen && window.history && window.history.replaceState) {
+    try {
+      window.history.replaceState(null, '', location.pathname + (location.hash || ''));
+    } catch (err) {}
+  }
+
+  // 1. Portfolio (tanpa hash & bukan dari folder):
   //    PORTOFOLIO zoom ke huruf T saat scroll -> otomatis putar opening foto -> masuk ke konten!
-  if (page === 'portfolio' && main && !location.hash) {
+  if (page === 'portfolio' && main && !location.hash && !isFolderOpen) {
     preloadGallery();
     document.body.classList.add('has-zoom');
     document.body.classList.add('photo-opening-pending');
@@ -189,7 +223,7 @@
 
   // 1b. Portfolio dari folder dokumen (#projects/#certificates/#awards) atau Contact:
   //     langsung putar opening foto otomatis, lalu tampilkan konten/tab tujuan
-  if (((page === 'portfolio' && location.hash) || page === 'contact') && main) {
+  if (((page === 'portfolio' && (location.hash || isFolderOpen)) || page === 'contact') && main) {
     preloadGallery();
     document.body.classList.add('has-photo-opening');
     document.body.classList.add('photo-opening-pending');
@@ -197,7 +231,7 @@
       durationMs: 2450,
       startOffset: 0.1,
       onReveal: function () {
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
       }
     });
   }
