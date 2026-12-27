@@ -758,15 +758,23 @@
     var n = items.length;
     thumbsEl.innerHTML = items
       .map(function (item, i) {
-        var t = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;
-        // Rest: flat tucked low inside glass lip with subtle staggered paper stack edges
-        var rx = n === 1 ? 0 : t * 24;
-        var ry = n === 1 ? 10 : 12 + Math.abs(t) * 8 - (i % 2) * 2;
-        var rr = n === 1 ? 0 : t * 3.5;
-        // Hover: dramatic fanned cascade revealing every single document in the folder!
-        var ox = n === 1 ? 0 : t * 76;
-        var oy = n === 1 ? -44 : -56 + Math.abs(t) * 26;
-        var or = n === 1 ? 0 : t * 18;
+        var pos = 0;
+        var u = 0;
+        if (n > 1 && i > 0) {
+          var side = i % 2 === 1 ? -1 : 1;
+          var step = Math.ceil(i / 2);
+          var maxStep = Math.ceil((n - 1) / 2);
+          u = step / maxStep;
+          pos = side * u;
+        }
+        // Index 0 sits frontmost-center (highest z-index); remaining items fan symmetrically behind left & right
+        var z = n - i;
+        var rx = n === 1 ? 0 : pos * 26;
+        var ry = n === 1 ? 10 : 8 + u * 12;
+        var rr = n === 1 ? 0 : pos * 4;
+        var ox = n === 1 ? 0 : pos * 76;
+        var oy = n === 1 ? -44 : -58 + u * 28;
+        var or = n === 1 ? 0 : pos * 18;
         var delay = n === 1 ? 0 : i * 20;
         var cls = isPaper ? 'folder-mini is-paper' : 'folder-mini';
         var src = item.image + (isPaper ? '' : '?v=14');
@@ -774,7 +782,7 @@
           '<div class="' +
           cls +
           '" style="z-index:' +
-          (i + 1) +
+          z +
           ';--rx:' +
           rx.toFixed(1) +
           'px;--ry:' +

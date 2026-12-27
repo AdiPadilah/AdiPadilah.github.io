@@ -92,20 +92,6 @@
 
   var projects = [
     {
-      id: 'peminjaman-alat-ukk',
-      title: 'Aplikasi Peminjaman Alat Lab (UKK RPL)',
-      category: 'web',
-      categoryLabel: 'Web App',
-      year: '2026',
-      image: 'assets/projects/peminjaman-alat-ukk.jpg',
-      summary:
-        'Sistem manajemen peminjaman dan pengembalian alat laboratorium dengan 3 role (Admin, Petugas, Peminjam), upload foto/kamera bukti kondisi, verifikasi denda, log aktivitas, dan cetak laporan PDF.',
-      tags: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Bootstrap 5', 'DomPDF'],
-      links: [
-        { label: 'Kode GitHub', url: 'https://github.com/AdiPadilah/peminjaman-alat-adi', primary: true }
-      ]
-    },
-    {
       id: 'game-bath',
       title: 'Born After the End (BATH) — RPG',
       category: 'game',
@@ -117,6 +103,20 @@
       tags: ['Unity', 'C#', 'Game Mechanics', 'UI Design'],
       links: [
         { label: 'Kode GitHub', url: 'https://github.com/AdiPadilah/Project-Game-BATH', primary: true }
+      ]
+    },
+    {
+      id: 'peminjaman-alat-ukk',
+      title: 'Aplikasi Peminjaman Alat Lab (UKK RPL)',
+      category: 'web',
+      categoryLabel: 'Web App',
+      year: '2026',
+      image: 'assets/projects/peminjaman-alat-ukk.jpg',
+      summary:
+        'Sistem manajemen peminjaman dan pengembalian alat laboratorium dengan 3 role (Admin, Petugas, Peminjam), upload foto/kamera bukti kondisi, verifikasi denda, log aktivitas, dan cetak laporan PDF.',
+      tags: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Bootstrap 5', 'DomPDF'],
+      links: [
+        { label: 'Kode GitHub', url: 'https://github.com/AdiPadilah/peminjaman-alat-adi', primary: true }
       ]
     },
     {
