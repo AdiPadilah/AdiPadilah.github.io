@@ -661,7 +661,7 @@
         var role = isEdu ? item.program : item.role;
         var badgeHtml = item.logo
           ? '<span class="timeline-org-badge has-logo"><img src="' +
-            esc(item.logo) +
+            esc(item.logo + '?v=27') +
             '" alt="Logo ' +
             esc(org) +
             '" loading="lazy" /></span>'
