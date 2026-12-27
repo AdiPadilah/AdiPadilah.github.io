@@ -163,9 +163,9 @@
   var portraitStage = document.getElementById('portraitStage');
   var portraitCanvas = document.getElementById('portraitCanvas');
 
-  // Cinematic Portrait Reveal Engine (no bottom toggle bar):
-  // - Hover (Adi mode): Organic jagged ink-burn portal following cursor with glowing crimson rim & rising sparks
-  // - Click / Tap: Smooth curved energy-wave sweep toggles full Kim Dokja <-> Adi (click once = Dokja, click again = Adi)
+  // Cinematic Soft Liquid Portrait Reveal Engine (matches reference video 00:04-00:11):
+  // - Hover (Adi mode): Silky-smooth soft-feathered radial brush puddle following cursor with gentle ambient aura
+  // - Click / Tap: Smooth curved soft-feathered wave sweep toggles full Kim Dokja <-> Adi
   if (portraitStage && portraitCanvas && portraitCanvas.getContext) {
     var CW = 768;
     var CH = 1024;
@@ -175,16 +175,6 @@
     maskCanvas.width = CW;
     maskCanvas.height = CH;
     var maskCtx = maskCanvas.getContext('2d');
-
-    var glowCanvas = document.createElement('canvas');
-    glowCanvas.width = CW;
-    glowCanvas.height = CH;
-    var glowCtx = glowCanvas.getContext('2d');
-
-    var rimCanvas = document.createElement('canvas');
-    rimCanvas.width = CW;
-    rimCanvas.height = CH;
-    var rimCtx = rimCanvas.getContext('2d');
 
     var baseBuf = document.createElement('canvas');
     baseBuf.width = CW;
@@ -203,10 +193,9 @@
 
     var mode = 'liquid';
     var stamps = [];
-    var sparks = [];
-    var HOLD_MS = 1750;
-    var SHRINK_MS = 720;
-    var BRUSH_R = 116;
+    var HOLD_MS = 1250;
+    var SHRINK_MS = 860;
+    var BRUSH_R = 148;
     var rafId = null;
     var isHovering = false;
     var targetPt = null;
@@ -214,76 +203,16 @@
     var prevSpringPt = null;
     var fullProgress = 0;
     var fullTarget = 0;
-    var lastSparkTime = 0;
 
-    function spawnSparks(x, y, count, spread, biasUp) {
-      if (sparks.length > 140) return;
-      for (var i = 0; i < count; i++) {
-        var ang = Math.random() * Math.PI * 2;
-        var spd = 0.6 + Math.random() * 2.2;
-        sparks.push({
-          x: x + (Math.random() - 0.5) * spread,
-          y: y + (Math.random() - 0.5) * spread,
-          vx: Math.cos(ang) * spd * 0.75,
-          vy: Math.sin(ang) * spd * 0.6 - (biasUp || 1.9) - Math.random() * 1.4,
-          size: 1.8 + Math.random() * 3.8,
-          life: 0,
-          maxLife: 480 + Math.random() * 620,
-          hue: Math.random() > 0.35 ? 'red' : 'amber'
-        });
-      }
-    }
-
-    function updateAndDrawSparks(dt) {
-      if (!sparks.length) return;
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      var next = [];
-      for (var i = 0; i < sparks.length; i++) {
-        var sp = sparks[i];
-        sp.life += dt;
-        if (sp.life >= sp.maxLife) continue;
-        sp.x += sp.vx * (dt / 16);
-        sp.y += sp.vy * (dt / 16);
-        sp.vx += Math.sin(sp.life * 0.015 + i) * 0.04;
-        var ratio = 1 - sp.life / sp.maxLife;
-        var r = sp.size * (0.4 + ratio * 0.8);
-        var grad = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, r * 2.4);
-        if (sp.hue === 'red') {
-          grad.addColorStop(0, 'rgba(255,220,220,' + (ratio * 0.95).toFixed(3) + ')');
-          grad.addColorStop(0.35, 'rgba(248,68,68,' + (ratio * 0.75).toFixed(3) + ')');
-          grad.addColorStop(1, 'rgba(239,68,68,0)');
-        } else {
-          grad.addColorStop(0, 'rgba(255,246,214,' + (ratio * 0.95).toFixed(3) + ')');
-          grad.addColorStop(0.4, 'rgba(251,146,60,' + (ratio * 0.7).toFixed(3) + ')');
-          grad.addColorStop(1, 'rgba(249,115,22,0)');
-        }
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, r * 2.4, 0, Math.PI * 2);
-        ctx.fill();
-        next.push(sp);
-      }
-      ctx.restore();
-      sparks = next;
-    }
-
-    function drawOrganicBlob(targetCtx, x, y, rad, seed) {
-      // Multi-lobed jagged ink/portal shape instead of a plain geometric circle
-      var pts = 18;
+    function drawSoftFeatherDot(targetCtx, x, y, rad, alpha) {
+      var grad = targetCtx.createRadialGradient(x, y, rad * 0.24, x, y, rad);
+      grad.addColorStop(0, 'rgba(0,0,0,' + alpha.toFixed(3) + ')');
+      grad.addColorStop(0.55, 'rgba(0,0,0,' + (alpha * 0.88).toFixed(3) + ')');
+      grad.addColorStop(0.8, 'rgba(0,0,0,' + (alpha * 0.38).toFixed(3) + ')');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      targetCtx.fillStyle = grad;
       targetCtx.beginPath();
-      for (var i = 0; i <= pts; i++) {
-        var a = (i / pts) * Math.PI * 2;
-        var n1 = Math.sin(a * 3 + seed) * 0.14;
-        var n2 = Math.cos(a * 5 - seed * 1.7) * 0.08;
-        var n3 = Math.sin(a * 7 + seed * 0.6) * 0.045;
-        var rr = rad * (0.94 + n1 + n2 + n3);
-        var px = x + Math.cos(a) * rr;
-        var py = y + Math.sin(a) * rr;
-        if (i === 0) targetCtx.moveTo(px, py);
-        else targetCtx.lineTo(px, py);
-      }
-      targetCtx.closePath();
+      targetCtx.arc(x, y, rad, 0, Math.PI * 2);
       targetCtx.fill();
     }
 
@@ -293,26 +222,20 @@
         y: y,
         r: r || BRUSH_R,
         born: now,
-        hold: holdMs || HOLD_MS,
-        seed: (now * 0.003 + stamps.length * 1.37) % 100
+        hold: holdMs || HOLD_MS
       });
-      if (stamps.length > 180) stamps.splice(0, stamps.length - 180);
+      if (stamps.length > 160) stamps.splice(0, stamps.length - 160);
       scheduleFrame();
     }
 
-    function addOrganicStroke(x1, y1, x2, y2, now) {
+    function addSmoothStroke(x1, y1, x2, y2, now) {
       var dx = x2 - x1;
       var dy = y2 - y1;
       var dist = Math.sqrt(dx * dx + dy * dy);
-      var steps = Math.max(1, Math.ceil(dist / 16));
+      var steps = Math.max(1, Math.ceil(dist / 18));
       for (var i = 1; i <= steps; i++) {
         var t = i / steps;
         addBlob(x1 + dx * t, y1 + dy * t, BRUSH_R, now, HOLD_MS);
-      }
-      if (dist > 3 && now - lastSparkTime > 26) {
-        var nSp = Math.min(4, Math.max(1, Math.round(dist / 22)));
-        spawnSparks(x2, y2, nSp, BRUSH_R * 0.95, 1.8);
-        lastSparkTime = now;
       }
     }
 
@@ -325,50 +248,27 @@
       }
     }
 
-    function drawFullFrame(now, dt) {
-      fullProgress += (fullTarget - fullProgress) * 0.085;
-      var sweepY = fullProgress * CH * 1.16 - 50;
+    function drawFullFrame(now) {
+      fullProgress += (fullTarget - fullProgress) * 0.088;
+      var sweepY = fullProgress * (CH + 220) - 110;
 
-      // Subtle awakening micro-zoom pulse as the wave sweeps across the eyes (y ~ 428)
-      var pulse = Math.sin(Math.max(0, Math.min(1, fullProgress)) * Math.PI);
-      var zoom = 1 + pulse * 0.028;
-
-      // Build organic jagged curved energy wave front mask
+      // Soft feathered liquid wave gradient mask (no harsh jagged neon line)
       maskCtx.clearRect(0, 0, CW, CH);
       maskCtx.globalCompositeOperation = 'source-over';
-      maskCtx.fillStyle = '#000';
+      var waveGrad = maskCtx.createLinearGradient(0, sweepY - 120, 0, sweepY + 95);
+      waveGrad.addColorStop(0, 'rgba(0,0,0,1)');
+      waveGrad.addColorStop(0.65, 'rgba(0,0,0,0.85)');
+      waveGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      maskCtx.fillStyle = waveGrad;
       maskCtx.beginPath();
       maskCtx.moveTo(0, 0);
-      for (var x = 0; x <= CW; x += 24) {
-        var wave =
-          Math.sin(x * 0.015 + now * 0.004) * 26 +
-          Math.cos(x * 0.032 - now * 0.005) * 14;
-        maskCtx.lineTo(x, sweepY + wave);
+      for (var x = 0; x <= CW; x += 28) {
+        var wave = Math.sin(x * 0.011 + now * 0.003) * 22 + Math.cos(x * 0.024 - now * 0.004) * 10;
+        maskCtx.lineTo(x, sweepY + 95 + wave);
       }
       maskCtx.lineTo(CW, 0);
       maskCtx.closePath();
       maskCtx.fill();
-
-      // Subtle burning crimson rim right underneath the wave crest
-      glowCtx.clearRect(0, 0, CW, CH);
-      glowCtx.globalCompositeOperation = 'source-over';
-      glowCtx.fillStyle = 'rgba(239, 68, 68, 0.92)';
-      glowCtx.beginPath();
-      for (var xg = 0; xg <= CW; xg += 24) {
-        var wg =
-          Math.sin(xg * 0.015 + now * 0.004) * 26 +
-          Math.cos(xg * 0.032 - now * 0.005) * 14;
-        if (xg === 0) glowCtx.moveTo(xg, sweepY + wg - 14);
-        else glowCtx.lineTo(xg, sweepY + wg - 14);
-      }
-      for (var xb = CW; xb >= 0; xb -= 24) {
-        var wb =
-          Math.sin(xb * 0.015 + now * 0.004) * 26 +
-          Math.cos(xb * 0.032 - now * 0.005) * 14;
-        glowCtx.lineTo(xb, sweepY + wb + 22);
-      }
-      glowCtx.closePath();
-      glowCtx.fill();
 
       baseCtx.clearRect(0, 0, CW, CH);
       baseCtx.globalCompositeOperation = 'source-over';
@@ -383,54 +283,51 @@
       heroCtx.drawImage(maskCanvas, 0, 0);
 
       ctx.clearRect(0, 0, CW, CH);
-      ctx.save();
-      ctx.translate(CW / 2, CH * 0.42);
-      ctx.scale(zoom, zoom);
-      ctx.translate(-CW / 2, -CH * 0.42);
+      ctx.globalCompositeOperation = 'source-over';
       ctx.drawImage(baseBuf, 0, 0);
       if (heroReady) ctx.drawImage(heroBuf, 0, 0);
-      if (fullProgress > 0.03 && fullProgress < 0.96) {
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.drawImage(glowCanvas, 0, 0);
-        if (now - lastSparkTime > 28) {
-          spawnSparks(Math.random() * CW, Math.max(20, Math.min(CH - 40, sweepY)), 3, 28, 2.2);
-          lastSparkTime = now;
-        }
-      }
-      ctx.restore();
 
-      updateAndDrawSparks(dt);
+      // Subtle atmospheric red veil along the sweeping crest (clean like video 00:04)
+      if (fullProgress > 0.02 && fullProgress < 0.96) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        var veil = ctx.createRadialGradient(CW / 2, sweepY, 20, CW / 2, sweepY, CW * 0.56);
+        veil.addColorStop(0, 'rgba(220, 38, 38, 0.24)');
+        veil.addColorStop(1, 'rgba(220, 38, 38, 0)');
+        ctx.fillStyle = veil;
+        ctx.fillRect(0, Math.max(0, sweepY - 140), CW, 280);
+        ctx.restore();
+      }
+
       portraitStage.classList.add('canvas-ready');
-      if (Math.abs(fullTarget - fullProgress) > 0.003 || sparks.length > 0) {
+      if (Math.abs(fullTarget - fullProgress) > 0.004) {
         scheduleFrame();
       } else if (fullTarget === 0) {
-        // Sweep back to Adi completed: restore clean hover brush mode
         fullProgress = 0;
         mode = 'liquid';
         portraitStage.setAttribute('data-mode', 'liquid');
         portraitStage.setAttribute('aria-pressed', 'false');
         stamps = [];
-        sparks = [];
         targetPt = null;
         springPt = null;
         prevSpringPt = null;
         drawStaticBase();
+      } else {
+        fullProgress = 1;
+        ctx.clearRect(0, 0, CW, CH);
+        ctx.drawImage(heroImg, 0, 0, CW, CH);
       }
     }
 
-    var lastFrameNow = performance.now();
     function renderFrame(now) {
       rafId = null;
-      var dt = Math.min(48, Math.max(8, now - lastFrameNow));
-      lastFrameNow = now;
       if (!baseReady) return;
 
       if (mode === 'full') {
-        drawFullFrame(now, dt);
+        drawFullFrame(now);
         return;
       }
 
-      // LIQUID PORTAL BURN MODE
       if (isHovering && targetPt) {
         if (!springPt) {
           springPt = { x: targetPt.x, y: targetPt.y };
@@ -438,10 +335,10 @@
         } else {
           prevSpringPt.x = springPt.x;
           prevSpringPt.y = springPt.y;
-          springPt.x += (targetPt.x - springPt.x) * 0.30;
-          springPt.y += (targetPt.y - springPt.y) * 0.30;
+          springPt.x += (targetPt.x - springPt.x) * 0.24;
+          springPt.y += (targetPt.y - springPt.y) * 0.24;
         }
-        addOrganicStroke(prevSpringPt.x, prevSpringPt.y, springPt.x, springPt.y, now);
+        addSmoothStroke(prevSpringPt.x, prevSpringPt.y, springPt.x, springPt.y, now);
       }
 
       var alive = [];
@@ -450,71 +347,45 @@
       }
       stamps = alive;
 
-      if (!heroReady || (stamps.length === 0 && sparks.length === 0)) {
+      if (!heroReady || stamps.length === 0) {
         drawStaticBase();
         if (isHovering && targetPt) scheduleFrame();
         return;
       }
 
-      // 1. Build crisp inner organic reveal mask + wider outer burning-edge mask
+      // Soft feathered liquid-brush mask (smooth transitions like video 00:04-00:11)
       maskCtx.clearRect(0, 0, CW, CH);
       maskCtx.globalCompositeOperation = 'source-over';
-      maskCtx.fillStyle = '#000';
-
-      glowCtx.clearRect(0, 0, CW, CH);
-      glowCtx.globalCompositeOperation = 'source-over';
-      glowCtx.fillStyle = 'rgba(239, 68, 68, 1)';
-
       for (var j = 0; j < stamps.length; j++) {
         var st = stamps[j];
         var age = now - st.born;
-        var scale = 1;
+        var ratio = 1;
         if (age > st.hold) {
           var t = Math.min(1, (age - st.hold) / SHRINK_MS);
-          scale = 1 - t * t * (3 - 2 * t);
+          ratio = 1 - t * t * (3 - 2 * t);
         }
-        var rad = st.r * scale;
-        if (rad < 3) continue;
-        drawOrganicBlob(maskCtx, st.x, st.y, rad, st.seed + now * 0.0012);
-        drawOrganicBlob(glowCtx, st.x, st.y, rad + 13, st.seed + now * 0.0012);
+        var rad = st.r * (0.35 + ratio * 0.65);
+        if (rad < 6 || ratio <= 0.01) continue;
+        drawSoftFeatherDot(maskCtx, st.x, st.y, rad, ratio);
       }
 
-      // 2. Subtract inner mask from outer mask -> pure burning crimson seam around EVERY stroke!
-      rimCtx.clearRect(0, 0, CW, CH);
-      rimCtx.globalCompositeOperation = 'source-over';
-      rimCtx.drawImage(glowCanvas, 0, 0);
-      rimCtx.globalCompositeOperation = 'destination-out';
-      rimCtx.drawImage(maskCanvas, 0, 0);
-
-      // 3. Punch Adi away inside organic portal
       baseCtx.clearRect(0, 0, CW, CH);
       baseCtx.globalCompositeOperation = 'source-over';
       baseCtx.drawImage(baseImg, 0, 0, CW, CH);
       baseCtx.globalCompositeOperation = 'destination-out';
       baseCtx.drawImage(maskCanvas, 0, 0);
 
-      // 4. Reveal razor-sharp Kim Dokja inside the exact same organic portal
       heroCtx.clearRect(0, 0, CW, CH);
       heroCtx.globalCompositeOperation = 'source-over';
       heroCtx.drawImage(heroImg, 0, 0, CW, CH);
       heroCtx.globalCompositeOperation = 'destination-in';
       heroCtx.drawImage(maskCanvas, 0, 0);
 
-      // 5. Composite + glowing crimson-amber burned border + floating embers
       ctx.clearRect(0, 0, CW, CH);
       ctx.globalCompositeOperation = 'source-over';
       ctx.drawImage(baseBuf, 0, 0);
       ctx.drawImage(heroBuf, 0, 0);
 
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = 0.85;
-      ctx.shadowColor = 'rgba(239, 68, 68, 0.95)';
-      ctx.shadowBlur = 22;
-      ctx.drawImage(rimCanvas, 0, 0);
-      ctx.restore();
-
-      updateAndDrawSparks(dt);
       portraitStage.classList.add('canvas-ready');
       scheduleFrame();
     }
@@ -549,7 +420,6 @@
       scheduleFrame();
     }
 
-    // Prevent accidental text selection when clicking/dragging on the portrait stage
     portraitStage.addEventListener('pointerdown', function (e) {
       e.preventDefault();
     });
@@ -563,7 +433,6 @@
       targetPt = { x: pt.x, y: pt.y };
       springPt = { x: pt.x, y: pt.y };
       prevSpringPt = { x: pt.x, y: pt.y };
-      spawnSparks(pt.x, pt.y, 5, 48, 2.0);
       addBlob(pt.x, pt.y, BRUSH_R, performance.now(), HOLD_MS);
     });
 
@@ -616,16 +485,25 @@
     }
   }
 
+  var lastActiveSection = null;
   function positionNavPill(activeLink) {
     if (!floatingNav || !navPillBg || !activeLink) return;
     var left = activeLink.offsetLeft;
     var width = activeLink.offsetWidth;
+    var sec = activeLink.getAttribute('data-section');
     navPillBg.style.width = width + 'px';
     navPillBg.style.transform = 'translateX(' + (left - 6) + 'px)';
     if (navMascot) {
-      var mascotX = left + width / 2 - 17;
+      var mascotX = left + width / 2 - 19;
       navMascot.style.transform = 'translateX(' + mascotX + 'px)';
+      if (lastActiveSection && lastActiveSection !== sec) {
+        navMascot.classList.remove('is-hopping');
+        // Force reflow to restart hop animation smoothly
+        void navMascot.offsetWidth;
+        navMascot.classList.add('is-hopping');
+      }
     }
+    lastActiveSection = sec;
   }
 
   var navItems = floatingNav ? Array.prototype.slice.call(floatingNav.querySelectorAll('a[data-section]')) : [];
@@ -635,29 +513,44 @@
     })
     .filter(Boolean);
 
+  var fanDeckEl = document.getElementById('fanDeck');
+
   function updateScrollEffects() {
     var scrollY = window.scrollY || window.pageYOffset || 0;
+    var vh = window.innerHeight || 800;
 
     if (heroParallaxImg) {
-      var scale = 1.04 + Math.min(scrollY * 0.00025, 0.14);
-      var shiftY = Math.min(scrollY * 0.25, 160);
-      heroParallaxImg.style.transform = 'translate3d(0,' + shiftY + 'px,0) scale(' + scale + ')';
+      var scale = 1.03 + Math.min(scrollY * 0.00028, 0.16);
+      var shiftY = Math.min(scrollY * 0.28, 190);
+      heroParallaxImg.style.transform = 'translate3d(0,' + shiftY + 'px,0) scale(' + scale.toFixed(4) + ')';
     }
 
     if (heroWelcome) {
-      var heroShift = Math.min(scrollY * 0.38, 150);
-      var opacity = Math.max(1 - scrollY / 520, 0);
-      heroWelcome.style.transform = 'translate3d(0,' + heroShift + 'px,0)';
-      heroWelcome.style.opacity = opacity;
+      var heroShift = Math.min(scrollY * 0.44, 190);
+      var heroScale = 1 + Math.min(scrollY * 0.00032, 0.14);
+      var opacity = Math.max(1 - scrollY / 560, 0);
+      heroWelcome.style.transform = 'translate3d(0,-' + (heroShift * 0.35).toFixed(1) + 'px,0) scale(' + heroScale.toFixed(4) + ')';
+      heroWelcome.style.opacity = opacity.toFixed(3);
     }
 
     if (giantPortfolio && portfolioBand) {
       var rect = portfolioBand.getBoundingClientRect();
-      var vh = window.innerHeight || 800;
-      if (rect.top < vh && rect.bottom > 0) {
-        var progress = 1 - Math.abs(rect.top - vh * 0.35) / vh;
-        var gScale = 0.94 + Math.max(0, Math.min(progress, 1)) * 0.09;
-        giantPortfolio.style.transform = 'scale(' + gScale.toFixed(3) + ')';
+      if (rect.top < vh && rect.bottom > -120) {
+        var norm = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 1.15)));
+        var eased = 1 - Math.pow(1 - norm, 3);
+        var gScale = 0.86 + eased * 0.22;
+        var gShiftY = (1 - eased) * 52;
+        giantPortfolio.style.transform = 'translate3d(0,' + gShiftY.toFixed(1) + 'px,0) scale(' + gScale.toFixed(3) + ')';
+        giantPortfolio.style.opacity = Math.min(1, 0.25 + eased * 0.95).toFixed(3);
+      }
+    }
+
+    if (fanDeckEl) {
+      var fRect = fanDeckEl.getBoundingClientRect();
+      if (fRect.top < vh * 1.08 && fRect.bottom > -120) {
+        var fNorm = Math.max(0, Math.min(1, (vh - fRect.top) / (vh * 0.72)));
+        var fEase = 1 - Math.pow(1 - fNorm, 3);
+        fanDeckEl.style.setProperty('--fan-spread', fEase.toFixed(3));
       }
     }
 
@@ -697,6 +590,13 @@
   // =========================================================
   // RENDER EDUCATION & EXPERIENCE TIMELINE
   // =========================================================
+  function getOrgBadge(name) {
+    var words = String(name || '').replace(/[^a-zA-Z0-9\s]/g, ' ').trim().split(/\s+/);
+    if (!words.length) return '•';
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return (words[0][0] + words[1][0]).toUpperCase();
+  }
+
   function renderTimelineList(targetId, items, isEdu) {
     var el = document.getElementById(targetId);
     if (!el || !items) return;
@@ -704,15 +604,23 @@
       .map(function (item, i) {
         var org = isEdu ? item.school : item.org;
         var role = isEdu ? item.program : item.role;
+        var badge = getOrgBadge(org);
         return (
-          '<div class="timeline-row">' +
+          '<div class="timeline-row" style="transition-delay:' +
+          (i * 65) +
+          'ms;">' +
           '<div class="timeline-num">' +
           (i + 1) +
           '</div>' +
           '<div class="timeline-card">' +
           '<div class="timeline-card-top">' +
+          '<span class="timeline-org-wrap">' +
+          '<span class="timeline-org-badge">' +
+          esc(badge) +
+          '</span>' +
           '<span class="timeline-org">' +
           esc(org) +
+          '</span>' +
           '</span>' +
           '<span class="timeline-period">' +
           esc(item.period) +
@@ -779,18 +687,29 @@
   // =========================================================
   var carouselEl = document.getElementById('portfolioCarousel');
   var tabBtns = document.querySelectorAll('#portfolioTabs .ptab-btn');
+  var ptabPillBg = document.getElementById('ptabPillBg');
   var currentTab = 'projects';
+
+  function positionTabPill(activeBtn) {
+    if (!ptabPillBg || !activeBtn) return;
+    ptabPillBg.style.width = activeBtn.offsetWidth + 'px';
+    ptabPillBg.style.transform = 'translateX(' + (activeBtn.offsetLeft - 6) + 'px)';
+  }
 
   function renderPortfolioTab(tab) {
     currentTab = tab;
+    var activeBtn = null;
     tabBtns.forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+      var isAct = b.getAttribute('data-tab') === tab;
+      b.classList.toggle('active', isAct);
+      if (isAct) activeBtn = b;
     });
+    if (activeBtn) positionTabPill(activeBtn);
     if (!carouselEl) return;
 
     if (tab === 'projects') {
       carouselEl.innerHTML = data.projects
-        .map(function (p) {
+        .map(function (p, i) {
           var tagsHtml = p.tags
             .slice(0, 3)
             .map(function (t) {
@@ -798,7 +717,9 @@
             })
             .join('');
           return (
-            '<article class="p-card">' +
+            '<article class="p-card" style="animation-delay:' +
+            Math.min(i * 55, 260) +
+            'ms;">' +
             '<div class="p-card-media" data-preview-src="' +
             esc(p.image + '?v=14') +
             '" data-preview-title="' +
@@ -845,12 +766,14 @@
         return c.portfolioGroup === tab;
       });
       carouselEl.innerHTML = list
-        .map(function (c) {
+        .map(function (c, i) {
           var pageHref = 'sertifikat/' + c.slug + '.html';
           var shareUrl = data.profile.siteUrl + '/' + pageHref;
           var badgeCls = c.isGold ? 'p-card-badge gold' : 'p-card-badge';
           return (
-            '<article class="p-card">' +
+            '<article class="p-card" style="animation-delay:' +
+            Math.min(i * 55, 260) +
+            'ms;">' +
             '<div class="p-card-media is-cert" data-preview-src="' +
             esc(c.image) +
             '" data-preview-title="' +
@@ -897,6 +820,16 @@
 
   if (carouselEl) {
     renderPortfolioTab('projects');
+    window.addEventListener('resize', function () {
+      var curBtn = document.querySelector('#portfolioTabs .ptab-btn.active');
+      if (curBtn) positionTabPill(curBtn);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        var curBtn = document.querySelector('#portfolioTabs .ptab-btn.active');
+        if (curBtn) positionTabPill(curBtn);
+      });
+    }
     tabBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         renderPortfolioTab(btn.getAttribute('data-tab'));

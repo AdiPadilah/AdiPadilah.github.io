@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=15" />
+  <link rel="stylesheet" href="assets/css/style.css?v=17" />
 
   <script type="application/ld+json">
   {
@@ -59,13 +59,15 @@
     <nav class="floating-nav" id="floatingNav" aria-label="Navigasi utama">
       <div class="nav-pill-bg" id="navPillBg"></div>
       <div class="nav-mascot" id="navMascot" aria-hidden="true">
-        <svg viewBox="0 0 40 28" fill="none">
-          <path d="M9 24 C9 12, 13 5, 20 5 C27 5, 31 12, 31 24 Z" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.6"/>
-          <circle class="mascot-eye" cx="16" cy="14.5" r="2.2" fill="#0f172a"/>
-          <circle class="mascot-eye" cx="24" cy="14.5" r="2.2" fill="#0f172a"/>
-          <path d="M17.5 18.5 Q20 20.5 22.5 18.5" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round"/>
-          <circle cx="8" cy="22" r="3" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.4"/>
-          <circle cx="32" cy="22" r="3" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.4"/>
+        <svg viewBox="0 0 44 32" fill="none">
+          <path d="M9 27 C9 12, 13.5 4, 22 4 C30.5 4, 35 12, 35 27 Z" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle class="mascot-eye" cx="17.5" cy="15.5" r="2.6" fill="#0f172a"/>
+          <circle class="mascot-eye" cx="26.5" cy="15.5" r="2.6" fill="#0f172a"/>
+          <circle cx="18.3" cy="14.6" r="0.8" fill="#FFFFFF"/>
+          <circle cx="27.3" cy="14.6" r="0.8" fill="#FFFFFF"/>
+          <path d="M19.5 20.5 Q22 22.8 24.5 20.5" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <ellipse cx="7.5" cy="25.5" rx="3.4" ry="2.8" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.5"/>
+          <ellipse cx="36.5" cy="25.5" rx="3.4" ry="2.8" fill="#FFFFFF" stroke="#0f172a" stroke-width="1.5"/>
         </svg>
       </div>
       <a href="#home" data-section="home" class="active">Home</a>
@@ -81,9 +83,7 @@
     <div class="hero-vignette"></div>
     <div class="hero-welcome-wrap" id="heroWelcome">
       <h1 class="hero-welcome-title">WELCOME TO MY<br />PORTFOLIO</h1>
-      <p class="hero-welcome-sub">Adi Padilah A • Game &amp; Web Developer</p>
     </div>
-    <a class="scroll-cue" href="#about">Scroll ke bawah &darr;</a>
   </section>
 
   <!-- 2. Dark Topographic World: About Me, Education, Experience & 3 Interactive Glass Folders -->
@@ -130,17 +130,8 @@
 
         <div class="about-right reveal-el">
           <p class="about-bio">
-            Sebagai siswa jurusan <strong>Pengembangan Perangkat Lunak dan Gim (PPLG)</strong> di SMKN 1 Padaherang, saya aktif mengembangkan aplikasi web berbasis Laravel &amp; MySQL, game 2D/WebGL di Unity &amp; C#, serta merancang prototipe UI/UX di Figma yang fungsional, intuitif, dan berdampak.
+            Sebagai siswa jurusan <strong>Pengembangan Perangkat Lunak dan Gim (PPLG)</strong> di SMKN 1 Padaherang, saya aktif mengembangkan aplikasi web berbasis Laravel &amp; MySQL, game 2D/WebGL di Unity &amp; C#, serta merancang pengalaman digital di Figma yang fungsional, intuitif, dan berdampak.
           </p>
-          <div class="skill-pills-dark">
-            <span class="skill-pill-dark">Unity &amp; WebGL</span>
-            <span class="skill-pill-dark">C#</span>
-            <span class="skill-pill-dark">Laravel 10/12</span>
-            <span class="skill-pill-dark">PHP</span>
-            <span class="skill-pill-dark">MySQL</span>
-            <span class="skill-pill-dark">Figma UI/UX</span>
-            <span class="skill-pill-dark">Git &amp; GitHub</span>
-          </div>
         </div>
       </div>
 
@@ -177,9 +168,9 @@
         <button type="button" class="folder-card" data-jump-tab="certificates">
           <div class="folder-back"><div class="folder-tab"></div></div>
           <div class="folder-thumbs">
-            <div class="folder-mini"><img src="assets/cert/dicoding-junior-software-engineer.jpg" alt="" /></div>
-            <div class="folder-mini"><img src="assets/cert/senopati-paham-ai.jpg" alt="" /></div>
-            <div class="folder-mini"><img src="assets/cert/dicoding-dasar-pemrograman-web.jpg" alt="" /></div>
+            <div class="folder-mini is-paper"><img src="assets/cert/dicoding-junior-software-engineer.jpg" alt="" /></div>
+            <div class="folder-mini is-paper"><img src="assets/cert/senopati-paham-ai.jpg" alt="" /></div>
+            <div class="folder-mini is-paper"><img src="assets/cert/dicoding-dasar-pemrograman-web.jpg" alt="" /></div>
           </div>
           <div class="folder-front">
             <div>
@@ -193,9 +184,9 @@
         <button type="button" class="folder-card" data-jump-tab="awards">
           <div class="folder-back"><div class="folder-tab"></div></div>
           <div class="folder-thumbs">
-            <div class="folder-mini"><img src="assets/cert/piagam-fospan-2026.jpg" alt="" /></div>
-            <div class="folder-mini"><img src="assets/cert/piagam-fospan-2026.jpg" alt="" /></div>
-            <div class="folder-mini"><img src="assets/cert/senopati-paham-ai.jpg" alt="" /></div>
+            <div class="folder-mini is-paper"><img src="assets/cert/piagam-fospan-2026.jpg" alt="" /></div>
+            <div class="folder-mini is-paper"><img src="assets/cert/piagam-fospan-2026.jpg" alt="" /></div>
+            <div class="folder-mini is-paper"><img src="assets/cert/senopati-paham-ai.jpg" alt="" /></div>
           </div>
           <div class="folder-front">
             <div>
@@ -219,11 +210,12 @@
   <!-- 4. Light Topographic World: Interactive Tabs, Carousel, Fanned Highlights & Contact -->
   <div class="light-world">
     <div class="container">
-      <div class="portfolio-tabs-wrap">
+      <div class="portfolio-tabs-wrap reveal-el">
         <div class="portfolio-tabs" id="portfolioTabs" role="tablist">
-          <button type="button" class="ptab-btn active" data-tab="projects" role="tab">Projects (10)</button>
-          <button type="button" class="ptab-btn" data-tab="certificates" role="tab">Certificates (9)</button>
-          <button type="button" class="ptab-btn" data-tab="awards" role="tab">Awards (1)</button>
+          <div class="ptab-pill-bg" id="ptabPillBg" aria-hidden="true"></div>
+          <button type="button" class="ptab-btn active" data-tab="projects" role="tab">Projects</button>
+          <button type="button" class="ptab-btn" data-tab="certificates" role="tab">Certificates</button>
+          <button type="button" class="ptab-btn" data-tab="awards" role="tab">Awards</button>
         </div>
       </div>
 
@@ -233,10 +225,10 @@
         <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="Geser ke kanan">&rsaquo;</button>
       </div>
 
-      <!-- Interactive Fanned Certificates Deck (certificates only, hover to fan out, click to inspect) -->
-      <div class="highlights-deck-section">
+      <!-- Interactive Fanned Certificates Deck (certificates only, scroll-bloom + hover fan, click to inspect) -->
+      <div class="highlights-deck-section" id="highlightsDeck">
         <div class="highlights-deck-caption">Sorotan Sertifikasi Terverifikasi (Klik untuk Perbesar)</div>
-        <div class="fan-deck">
+        <div class="fan-deck" id="fanDeck">
           <div class="fan-card" data-preview-src="assets/cert/piagam-fospan-2026.jpg" data-preview-title="Medali Emas FOSPAN 2026">
             <img src="assets/cert/piagam-fospan-2026.jpg" alt="Piagam Medali Emas FOSPAN 2026" />
             <div class="fan-card-label">Medali Emas FOSPAN</div>
@@ -263,47 +255,50 @@
       <!-- Contact & Quick Credential Sharing Section -->
       <section class="contact-section" id="contact">
         <div class="contact-grid">
-          <div class="light-card">
+          <div class="light-card reveal-el">
             <h3>Find Me</h3>
             <p class="light-card-sub">Terhubung melalui LinkedIn, GitHub, atau email langsung.</p>
             <div class="find-me-list">
               <a class="find-me-row" href="https://www.linkedin.com/in/adi-padilah-a-543767458" target="_blank" rel="noopener noreferrer">
                 <div class="find-me-left">
-                  <span class="find-me-icon">in</span>
+                  <span class="find-me-icon icon-li">in</span>
                   <div>
-                    <div class="find-me-title">Let's Connect on LinkedIn</div>
-                    <div class="find-me-handle">Adi Padilah A</div>
+                    <div class="find-me-title">Let's Connect</div>
+                    <div class="find-me-handle">on LinkedIn · Adi Padilah A</div>
                   </div>
                 </div>
-                <span>&#8599;</span>
+                <span class="find-me-arrow">&#8599;</span>
               </a>
               <a class="find-me-row" href="https://github.com/AdiPadilah" target="_blank" rel="noopener noreferrer">
                 <div class="find-me-left">
-                  <span class="find-me-icon">GH</span>
+                  <span class="find-me-icon icon-gh">GH</span>
                   <div>
-                    <div class="find-me-title">GitHub Repositories</div>
+                    <div class="find-me-title">GitHub</div>
                     <div class="find-me-handle">@AdiPadilah</div>
                   </div>
                 </div>
-                <span>&#8599;</span>
+                <span class="find-me-arrow">&#8599;</span>
               </a>
               <a class="find-me-row" href="mailto:incheon688@gmail.com">
                 <div class="find-me-left">
-                  <span class="find-me-icon">@</span>
+                  <span class="find-me-icon icon-mail">@</span>
                   <div>
                     <div class="find-me-title">Email Langsung</div>
                     <div class="find-me-handle">incheon688@gmail.com</div>
                   </div>
                 </div>
-                <span>&#8599;</span>
+                <span class="find-me-arrow">&#8599;</span>
               </a>
             </div>
           </div>
 
-          <div class="light-card">
-            <h3>Tautan Web Sertifikat &amp; Kredensial (10)</h3>
+          <div class="light-card reveal-el">
+            <h3 class="card-title-with-count">
+              Tautan Web Sertifikat
+              <span class="count-badge">10</span>
+            </h3>
             <p class="light-card-sub">
-              Setiap sertifikat di bawah sudah memiliki halaman web tersendiri agar gambar &amp; judulnya otomatis muncul saat ditempel di LinkedIn atau dibagikan ke HRD.
+              Setiap sertifikat sudah memiliki halaman web tersendiri agar gambar &amp; judulnya otomatis muncul saat dibagikan ke LinkedIn atau HRD.
             </p>
             <div class="share-list" id="quickShareList"></div>
           </div>
@@ -389,7 +384,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=16"></script>
-  <script src="assets/js/main.js?v=15"></script>
+  <script src="assets/js/data.js?v=17"></script>
+  <script src="assets/js/main.js?v=17"></script>
 </body>
 </html>
