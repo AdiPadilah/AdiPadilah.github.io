@@ -187,8 +187,9 @@
     });
   }
 
-  // 1b. Contact: putar opening foto otomatis sebentar, lalu tampilkan Find Me & Tautan Sertifikat
-  if (page === 'contact' && main) {
+  // 1b. Portfolio dari folder dokumen (#projects/#certificates/#awards) atau Contact:
+  //     langsung putar opening foto otomatis, lalu tampilkan konten/tab tujuan
+  if (((page === 'portfolio' && location.hash) || page === 'contact') && main) {
     preloadGallery();
     document.body.classList.add('has-photo-opening');
     document.body.classList.add('photo-opening-pending');
