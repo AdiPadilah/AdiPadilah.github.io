@@ -34,7 +34,7 @@
       program: 'Sekolah Menengah Pertama',
       period: '2021 – 2024',
       meta: 'Lulus',
-      logo: 'assets/img/logos/smp-tut-wuri.png'
+      logo: 'assets/img/logos/smpn2-padaherang.png'
     },
     {
       school: 'SDN 2 Padaherang',
