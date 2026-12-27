@@ -185,10 +185,6 @@
     heroBuf.height = CH;
     var heroCtx = heroBuf.getContext('2d');
 
-    var fadeGrad = ctx.createLinearGradient(0, CH * 0.84, 0, CH);
-    fadeGrad.addColorStop(0, 'rgba(0,0,0,1)');
-    fadeGrad.addColorStop(1, 'rgba(0,0,0,0)');
-
     var baseImg = new Image();
     var heroImg = new Image();
     var baseReady = false;
@@ -226,13 +222,7 @@
       if (baseReady) {
         ctx.globalCompositeOperation = 'source-over';
         ctx.drawImage(baseImg, 0, 0, CW, CH);
-        // Apply soft bottom fade so suit melts cleanly into #070b14
-        ctx.globalCompositeOperation = 'destination-in';
-        ctx.fillStyle = '#000';
-        ctx.fillRect(0, 0, CW, CH * 0.84);
-        ctx.fillStyle = fadeGrad;
-        ctx.fillRect(0, CH * 0.84, CW, CH * 0.16);
-        ctx.globalCompositeOperation = 'source-over';
+        portraitStage.classList.add('canvas-ready');
       }
     }
 
@@ -297,17 +287,12 @@
       heroCtx.globalCompositeOperation = 'destination-in';
       heroCtx.drawImage(maskCanvas, 0, 0);
 
-      // 4. Composite onto display canvas + smooth bottom fade
+      // 4. Composite onto display canvas (bottom fade handled cleanly via CSS mask-image)
       ctx.clearRect(0, 0, CW, CH);
       ctx.globalCompositeOperation = 'source-over';
       ctx.drawImage(baseBuf, 0, 0);
       ctx.drawImage(heroBuf, 0, 0);
-      ctx.globalCompositeOperation = 'destination-in';
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, CW, CH * 0.84);
-      ctx.fillStyle = fadeGrad;
-      ctx.fillRect(0, CH * 0.84, CW, CH * 0.16);
-      ctx.globalCompositeOperation = 'source-over';
+      portraitStage.classList.add('canvas-ready');
 
       scheduleFrame();
     }
@@ -398,8 +383,15 @@
     heroImg.onload = function () {
       heroReady = true;
     };
-    baseImg.src = 'assets/img/adi-portrait-base.png?v=2';
-    heroImg.src = 'assets/img/adi-portrait-hero.png?v=2';
+    baseImg.src = 'assets/img/adi-portrait-base.png?v=4';
+    heroImg.src = 'assets/img/adi-portrait-hero.png?v=4';
+    if (baseImg.complete && baseImg.naturalWidth > 0) {
+      baseReady = true;
+      drawStaticBase();
+    }
+    if (heroImg.complete && heroImg.naturalWidth > 0) {
+      heroReady = true;
+    }
   }
 
   function positionNavPill(activeLink) {
