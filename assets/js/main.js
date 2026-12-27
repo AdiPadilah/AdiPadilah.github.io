@@ -565,10 +565,9 @@
     }
 
     if (heroWelcome) {
-      var heroShift = Math.min(scrollY * 0.48, 220);
-      var heroScale = 1 + Math.min(scrollY * 0.00042, 0.22);
+      var heroShift = Math.min(scrollY * 0.28, 120);
       var opacity = Math.max(1 - scrollY / 540, 0);
-      heroWelcome.style.transform = 'translate3d(0,-' + (heroShift * 0.36).toFixed(1) + 'px,0) scale(' + heroScale.toFixed(4) + ')';
+      heroWelcome.setAttribute('transform', 'translate(0,' + (-heroShift * 0.35).toFixed(1) + ')');
       heroWelcome.style.opacity = opacity.toFixed(3);
     }
 

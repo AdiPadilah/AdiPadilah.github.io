@@ -208,14 +208,26 @@ a {
   pointer-events: none;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .hero-base-layer,
-.hero-fg-layer {
+.hero-person-layer {
   filter: brightness(0.84) contrast(1.06);
   transition: filter 1.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-intro.is-revealed .hero-base-layer,
-.hero-intro.is-revealed .hero-fg-layer {
+.hero-intro.is-revealed .hero-person-layer {
   filter: brightness(0.98) contrast(1.08);
 }
 
@@ -250,33 +262,43 @@ a {
 }
 
 .hero-welcome-wrap {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 0 20px;
-  margin-top: -32vh;
   will-change: transform, opacity;
   pointer-events: none;
 }
 
-.hero-welcome-title {
-  margin: 0;
-  font-size: clamp(1.9rem, 5.4vw, 4.4rem);
+.hero-welcome-svg-text {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-weight: 900;
-  line-height: 1.08;
-  letter-spacing: 0.04em;
-  word-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #ffffff;
-  text-shadow: 0 16px 44px rgba(0, 0, 0, 0.55), 0 0 42px rgba(251, 191, 36, 0.24);
+  fill: #ffffff;
   opacity: 0;
-  transform: translate3d(0, 38px, 0) scale(0.95);
+  transform: translateY(42px);
   transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
 }
 
-.hero-intro.is-revealed .hero-welcome-title {
+.hero-svg-line1 {
+  font-size: 74px;
+  letter-spacing: 3.5px;
+}
+
+.hero-svg-line2 {
+  font-size: 92px;
+  letter-spacing: 5px;
+}
+
+.hero-intro.is-revealed .hero-welcome-svg-text {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translateY(0);
+}
+
+@media (max-width: 720px) {
+  .hero-svg-line1 {
+    font-size: 46px;
+    letter-spacing: 2px;
+  }
+  .hero-svg-line2 {
+    font-size: 56px;
+    letter-spacing: 3px;
+  }
 }
 
 /* =========================================================
@@ -1941,9 +1963,9 @@ a {
   }
   .hero-sunrise-group,
   .hero-sky-warm,
-  .hero-welcome-title,
+  .hero-welcome-svg-text,
   .hero-base-layer,
-  .hero-fg-layer {
+  .hero-person-layer {
     transition-duration: 0.01ms !important;
   }
   .reveal-el,

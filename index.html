@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20" />
+  <link rel="stylesheet" href="assets/css/style.css?v=21" />
 
   <script type="application/ld+json">
   {
@@ -77,44 +77,62 @@
     </nav>
   </div>
 
-  <!-- 1. Fullscreen Parallax Mountain Hero Intro (empty on load; click reveals half-sunrise & title) -->
+  <!-- 1. Fullscreen Parallax Mountain Hero Intro (empty on load; click reveals seamless half-sunrise & text behind hiker) -->
   <section class="hero-intro" id="home" role="button" tabindex="0" aria-pressed="false" aria-label="Klik latar gunung untuk memunculkan matahari terbit dan sambutan">
     <svg class="hero-scene-svg" id="heroParallaxImg" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
+        <clipPath id="skyClip">
+          <path d="M0,0L1344,0L1344,218L1340,222L1334,227L1328,232L1322,234L1316,238L1310,250L1304,256L1298,258L1292,258L1286,260L1280,266L1274,275L1268,278L1262,280L1256,283L1250,286L1244,286L1238,286L1232,291L1226,295L1220,299L1214,305L1208,310L1202,319L1196,327L1190,333L1184,335L1178,338L1172,342L1166,344L1160,344L1154,344L1148,344L1142,345L1136,344L1130,345L1124,346L1118,348L1112,352L1106,354L1100,356L1094,357L1088,359L1082,361L1076,367L1070,370L1064,373L1058,378L1052,380L1046,384L1040,374L1034,370L1028,367L1022,366L1016,365L1010,363L1004,363L998,360L992,350L986,342L980,342L974,340L968,344L962,337L956,336L950,336L944,339L938,338L932,342L926,341L920,338L914,338L908,333L902,329L896,324L890,321L884,319L878,318L872,314L866,308L860,302L854,297L848,295L842,292L836,289L830,285L824,282L818,284L812,286L806,289L800,290L794,288L788,289L782,293L776,291L770,286L764,284L758,279L752,278L746,274L740,272L734,264L728,256L722,249L716,244L710,243L704,240L698,239L692,237L686,230L680,226L674,226L668,229L662,231L656,233L650,235L644,234L638,234L632,239L626,244L620,249L614,258L608,262L602,267L596,271L590,268L584,267L578,269L572,271L566,267L560,264L554,266L548,270L542,271L536,275L530,277L524,274L518,277L512,283L506,289L500,296L494,298L488,300L482,307L476,315L470,318L464,321L458,325L452,323L446,322L440,320L434,321L428,315L422,316L416,316L410,311L404,307L398,311L392,313L386,313L380,315L374,318L368,324L362,330L356,331L350,334L344,335L338,338L332,334L326,332L320,330L314,332L308,334L302,337L296,337L290,335L284,332L278,330L272,328L266,323L260,319L254,316L248,312L242,308L236,305L230,303L224,303L218,306L212,306L206,309L200,306L194,304L188,304L182,303L176,300L170,295L164,290L158,287L152,285L146,282L140,278L134,274L128,271L122,270L116,270L110,273L104,276L98,278L92,279L86,279L80,279L74,282L68,284L62,284L56,284L50,286L44,288L38,289L32,288L26,290L20,289L14,292L8,290L2,287L0,287Z" />
+        </clipPath>
         <radialGradient id="sunriseHalo" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.92" />
-          <stop offset="28%" stop-color="#ffb85c" stop-opacity="0.62" />
-          <stop offset="58%" stop-color="#f97316" stop-opacity="0.22" />
+          <stop offset="28%" stop-color="#ffb85c" stop-opacity="0.58" />
+          <stop offset="58%" stop-color="#f97316" stop-opacity="0.2" />
           <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
         </radialGradient>
         <radialGradient id="sunDiscGrad" cx="50%" cy="42%" r="54%">
           <stop offset="0%" stop-color="#fffdf2" />
           <stop offset="55%" stop-color="#ffe799" />
           <stop offset="88%" stop-color="#ffb347" />
-          <stop offset="100%" stop-color="#f97316" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#f97316" stop-opacity="0.88" />
         </radialGradient>
-        <radialGradient id="skyWarmWash" cx="58.4%" cy="38.5%" r="56%">
-          <stop offset="0%" stop-color="#ffbe6b" stop-opacity="0.48" />
-          <stop offset="42%" stop-color="#f59e0b" stop-opacity="0.16" />
+        <radialGradient id="skyWarmWash" cx="58.4%" cy="38.5%" r="54%">
+          <stop offset="0%" stop-color="#ffbe6b" stop-opacity="0.46" />
+          <stop offset="44%" stop-color="#f59e0b" stop-opacity="0.16" />
           <stop offset="100%" stop-color="#070b14" stop-opacity="0" />
         </radialGradient>
         <filter id="sunGlowBlur" x="-40%" y="-40%" width="180%" height="180%">
           <feGaussianBlur stdDeviation="8" />
         </filter>
+        <filter id="heroTitleShadow" x="-15%" y="-25%" width="130%" height="150%">
+          <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.52" />
+        </filter>
       </defs>
+
+      <!-- Layer 1: Full mountain photo -->
       <image class="hero-base-layer" href="assets/img/hero-mountain.jpg" width="1344" height="756" />
-      <rect class="hero-sky-warm" width="1344" height="756" fill="url(#skyWarmWash)" />
-      <g class="hero-sunrise-group">
-        <circle cx="785" cy="292" r="320" fill="url(#sunriseHalo)" />
-        <circle cx="785" cy="292" r="80" fill="#ffb84d" opacity="0.52" filter="url(#sunGlowBlur)" />
-        <circle cx="785" cy="292" r="68" fill="url(#sunDiscGrad)" />
+
+      <!-- Layer 2: Half-sunrise & warm sky strictly clipped ABOVE the full-width mountain ridge (zero seam!) -->
+      <g clip-path="url(#skyClip)">
+        <rect class="hero-sky-warm" width="1344" height="756" fill="url(#skyWarmWash)" />
+        <g class="hero-sunrise-group">
+          <circle cx="785" cy="292" r="300" fill="url(#sunriseHalo)" />
+          <circle cx="785" cy="292" r="80" fill="#ffb84d" opacity="0.52" filter="url(#sunGlowBlur)" />
+          <circle cx="785" cy="292" r="68" fill="url(#sunDiscGrad)" />
+        </g>
       </g>
-      <image class="hero-fg-layer" href="assets/img/hero-mountain-fg.png?v=19" width="1344" height="756" />
+
+      <!-- Layer 3: Title tucked lower right behind the standing hiker -->
+      <g class="hero-welcome-wrap" id="heroWelcome" filter="url(#heroTitleShadow)">
+        <text class="hero-welcome-svg-text hero-svg-line1" x="672" y="346" text-anchor="middle">WELCOME TO MY</text>
+        <text class="hero-welcome-svg-text hero-svg-line2" x="672" y="442" text-anchor="middle">PORTOFOLIO</text>
+      </g>
+
+      <!-- Layer 4: Standing hiker foreground cutout (same brightness filter -> seamless!) -->
+      <image class="hero-person-layer" href="assets/img/hero-person-fg.png?v=21" width="1344" height="756" />
     </svg>
+    <h1 class="sr-only">WELCOME TO MY PORTOFOLIO — Adi Padilah A</h1>
     <div class="hero-vignette"></div>
-    <div class="hero-welcome-wrap" id="heroWelcome">
-      <h1 class="hero-welcome-title">WELCOME TO MY<br />PORTOFOLIO</h1>
-    </div>
   </section>
 
   <!-- 2. Dark Topographic World: About Me, Education, Experience & 3 Interactive Glass Folders -->
@@ -419,7 +437,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=20"></script>
-  <script src="assets/js/main.js?v=20"></script>
+  <script src="assets/js/data.js?v=21"></script>
+  <script src="assets/js/main.js?v=21"></script>
 </body>
 </html>
