@@ -657,8 +657,10 @@
       floatingNav.classList.remove('is-instant');
       setTimeout(function () {
         pillHandoffActive = false;
-        if (wantLight) floatingNav.classList.add('is-light');
-        else floatingNav.classList.remove('is-light');
+        if (!bodyEl || !bodyEl.classList || !bodyEl.classList.contains('has-zoom')) {
+          if (wantLight) floatingNav.classList.add('is-light');
+          else floatingNav.classList.remove('is-light');
+        }
         positionNavPill(activeStaticNav);
       }, landedFromLight ? 80 : 180);
     }
