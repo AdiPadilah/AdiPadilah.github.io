@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=17" />
+  <link rel="stylesheet" href="assets/css/style.css?v=18" />
 
   <script type="application/ld+json">
   {
@@ -202,12 +202,12 @@
 
   <!-- 3. Dark-to-Light Giant PORTFOLIO Horizon Morph -->
   <div class="portfolio-transition-band" id="portfolio">
-    <div class="container">
+    <div class="portfolio-morph-sticky">
       <h2 class="giant-portfolio-text" id="giantPortfolio">PORTFOLIO</h2>
     </div>
   </div>
 
-  <!-- 4. Light Topographic World: Interactive Tabs, Carousel, Fanned Highlights & Contact -->
+  <!-- 4. Light Topographic World: Interactive Tabs, Full-Bleed Carousel, Scattered Certs Burst & Contact -->
   <div class="light-world">
     <div class="container">
       <div class="portfolio-tabs-wrap reveal-el">
@@ -218,44 +218,48 @@
           <button type="button" class="ptab-btn" data-tab="awards" role="tab">Awards</button>
         </div>
       </div>
+    </div>
 
+    <div class="carousel-bleed">
       <div class="carousel-shell">
         <button type="button" class="carousel-arrow prev" id="carouselPrev" aria-label="Geser ke kiri">&lsaquo;</button>
         <div class="carousel-track" id="portfolioCarousel"></div>
         <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="Geser ke kanan">&rsaquo;</button>
       </div>
+    </div>
 
-      <!-- Interactive Fanned Certificates Deck (certificates only, scroll-bloom + hover fan, click to inspect) -->
-      <div class="highlights-deck-section" id="highlightsDeck">
-        <div class="highlights-deck-caption">Sorotan Sertifikasi Terverifikasi (Klik untuk Perbesar)</div>
-        <div class="fan-deck" id="fanDeck">
-          <div class="fan-card" data-preview-src="assets/cert/piagam-fospan-2026.jpg" data-preview-title="Medali Emas FOSPAN 2026">
-            <img src="assets/cert/piagam-fospan-2026.jpg" alt="Piagam Medali Emas FOSPAN 2026" />
-            <div class="fan-card-label">Medali Emas FOSPAN</div>
-          </div>
-          <div class="fan-card" data-preview-src="assets/cert/dicoding-dasar-pemrograman-web.jpg" data-preview-title="Belajar Dasar Pemrograman Web">
-            <img src="assets/cert/dicoding-dasar-pemrograman-web.jpg" alt="Sertifikat Belajar Dasar Pemrograman Web" />
-            <div class="fan-card-label">Pemrograman Web</div>
-          </div>
-          <div class="fan-card" data-preview-src="assets/cert/dicoding-junior-software-engineer.jpg" data-preview-title="Sertifikat Industri Junior Software Engineer">
-            <img src="assets/cert/dicoding-junior-software-engineer.jpg" alt="Sertifikat Industri Junior Software Engineer" />
-            <div class="fan-card-label">Junior Software Engineer</div>
-          </div>
-          <div class="fan-card" data-preview-src="assets/cert/dicoding-prinsip-solid.jpg" data-preview-title="Belajar Prinsip Pemrograman SOLID">
-            <img src="assets/cert/dicoding-prinsip-solid.jpg" alt="Sertifikat Belajar Prinsip Pemrograman SOLID" />
-            <div class="fan-card-label">Prinsip SOLID</div>
-          </div>
-          <div class="fan-card" data-preview-src="assets/cert/senopati-paham-ai.jpg" data-preview-title="Program Paham AI — Nilai 95">
-            <img src="assets/cert/senopati-paham-ai.jpg" alt="Sertifikat Program Paham AI" />
-            <div class="fan-card-label">Paham AI (Nilai 95)</div>
-          </div>
+    <!-- Scroll-Choreographed Scattered Certificates Burst (00:34 - 00:35, certificates only) -->
+    <div class="highlights-deck-section" id="highlightsDeck">
+      <div class="highlights-deck-caption">Sorotan Sertifikasi Terverifikasi (Klik untuk Perbesar)</div>
+      <div class="fan-deck" id="fanDeck">
+        <div class="fan-card" data-preview-src="assets/cert/piagam-fospan-2026.jpg" data-preview-title="Medali Emas FOSPAN 2026">
+          <img src="assets/cert/piagam-fospan-2026.jpg" alt="Piagam Medali Emas FOSPAN 2026" />
+          <div class="fan-card-label">Medali Emas FOSPAN</div>
+        </div>
+        <div class="fan-card" data-preview-src="assets/cert/dicoding-dasar-pemrograman-web.jpg" data-preview-title="Belajar Dasar Pemrograman Web">
+          <img src="assets/cert/dicoding-dasar-pemrograman-web.jpg" alt="Sertifikat Belajar Dasar Pemrograman Web" />
+          <div class="fan-card-label">Pemrograman Web</div>
+        </div>
+        <div class="fan-card" data-preview-src="assets/cert/dicoding-junior-software-engineer.jpg" data-preview-title="Sertifikat Industri Junior Software Engineer">
+          <img src="assets/cert/dicoding-junior-software-engineer.jpg" alt="Sertifikat Industri Junior Software Engineer" />
+          <div class="fan-card-label">Junior Software Engineer</div>
+        </div>
+        <div class="fan-card" data-preview-src="assets/cert/dicoding-prinsip-solid.jpg" data-preview-title="Belajar Prinsip Pemrograman SOLID">
+          <img src="assets/cert/dicoding-prinsip-solid.jpg" alt="Sertifikat Belajar Prinsip Pemrograman SOLID" />
+          <div class="fan-card-label">Prinsip SOLID</div>
+        </div>
+        <div class="fan-card" data-preview-src="assets/cert/senopati-paham-ai.jpg" data-preview-title="Program Paham AI — Nilai 95">
+          <img src="assets/cert/senopati-paham-ai.jpg" alt="Sertifikat Program Paham AI" />
+          <div class="fan-card-label">Paham AI (Nilai 95)</div>
         </div>
       </div>
+    </div>
 
+    <div class="container">
       <!-- Contact & Quick Credential Sharing Section -->
       <section class="contact-section" id="contact">
         <div class="contact-grid">
-          <div class="light-card reveal-el">
+          <div class="light-card reveal-el reveal-left">
             <h3>Find Me</h3>
             <p class="light-card-sub">Terhubung melalui LinkedIn, GitHub, atau email langsung.</p>
             <div class="find-me-list">
@@ -292,7 +296,7 @@
             </div>
           </div>
 
-          <div class="light-card reveal-el">
+          <div class="light-card reveal-el reveal-right">
             <h3 class="card-title-with-count">
               Tautan Web Sertifikat
               <span class="count-badge">10</span>
@@ -384,7 +388,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=17"></script>
-  <script src="assets/js/main.js?v=17"></script>
+  <script src="assets/js/data.js?v=18"></script>
+  <script src="assets/js/main.js?v=18"></script>
 </body>
 </html>
